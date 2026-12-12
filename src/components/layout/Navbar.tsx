@@ -31,18 +31,18 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-transparent pt-3">
+    <header className="sticky top-0 z-50 bg-transparent pt-[14px]">
       <div
-        className={`relative mx-auto flex h-[60px] lg:h-[64px] w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)] items-center justify-between rounded-[16px] border border-white/[0.14] pl-[18px] pr-3 backdrop-blur-md transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_18px_50px_-20px_rgba(0,0,0,0.6)] ${
-          scrolled ? "bg-[#0A1333]/[0.88]" : "bg-[#0A1333]/[0.62]"
+        className={`hero-nav-in relative mx-auto flex h-[64px] w-[min(1180px,100%-32px)] sm:w-[min(1180px,100%-48px)] items-center justify-between rounded-[14px] border border-line pl-[18px] pr-[10px] backdrop-blur-[18px] transition-colors duration-300 ${
+          scrolled ? "bg-[#0A1333]/[0.9]" : "bg-[#0A1333]/[0.78]"
         }`}
       >
         <Link
           href="/"
           aria-label="Navaan home"
-          className="rounded-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan"
+          className="rounded-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan"
         >
-          <Logo size={36} />
+          <Logo size={34} />
         </Link>
 
         <nav
@@ -59,10 +59,10 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`rounded-[10px] px-3.5 py-[9px] transition-all duration-300 ${
+                className={`rounded-[9px] px-4 py-2 transition-colors duration-200 ${
                   isActive
-                    ? "bg-white/10 text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
-                    : "text-mist hover:bg-white/[0.09] hover:text-white"
+                    ? "text-white"
+                    : "text-mist hover:bg-white/[0.07] hover:text-white"
                 }`}
               >
                 {item.label}
@@ -74,7 +74,7 @@ export function Navbar() {
             href={siteConfig.calendlyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-2 inline-flex items-center justify-center rounded-[12px] bg-brand-gradient px-[18px] py-2.5 text-[14px] font-semibold text-white shadow-[0_6px_18px_-8px_rgba(26,63,209,0.6)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-10px_rgba(26,63,209,0.75)]"
+            className="ml-3 inline-flex items-center justify-center rounded-[11px] bg-brand-gradient px-[18px] py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_22px_-10px_rgba(26,63,209,0.8)] transition-all duration-200 hover:-translate-y-px hover:brightness-110"
           >
             Book a discovery call
           </a>
@@ -85,17 +85,17 @@ export function Navbar() {
               href="/admin"
               aria-label="Login to admin"
               title="Login to admin"
-              className={`flex h-10 w-10 items-center justify-center rounded-[10px] border transition-all duration-300 ${
+              className={`flex h-10 w-10 items-center justify-center rounded-[9px] border transition-colors duration-200 ${
                 pathname === "/admin"
                   ? "border-cyan/55 bg-white/15 text-cyan"
-                  : "border-white/[0.14] bg-white/[0.04] text-mist hover:border-cyan/50 hover:bg-white/10 hover:text-white"
+                  : "border-line bg-white/[0.04] text-mist hover:border-cyan/50 hover:bg-white/10 hover:text-white"
               }`}
             >
               <Lock className="h-4 w-4" aria-hidden="true" />
             </Link>
             <span
               role="tooltip"
-              className="pointer-events-none absolute right-0 top-[calc(100%+10px)] whitespace-nowrap rounded-[8px] border border-white/[0.16] bg-[#050A1C]/95 px-3 py-1.5 text-xs font-medium text-ivory opacity-0 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.85)] backdrop-blur-md transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 -translate-y-1"
+              className="pointer-events-none absolute right-0 top-[calc(100%+10px)] -translate-y-1 whitespace-nowrap rounded-[8px] border border-white/[0.16] bg-[#050A1C]/95 px-3 py-1.5 text-xs font-medium text-ivory opacity-0 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.85)] transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
             >
               Login to admin
             </span>
@@ -108,7 +108,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-ivory lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-[10px] border border-line text-ivory lg:hidden"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -120,7 +120,7 @@ export function Navbar() {
         {mobileOpen && (
           <div
             id="mobile-navigation"
-            className="absolute left-0 right-0 top-[calc(100%+10px)] rounded-[16px] border border-white/[0.16] bg-[#050A1C]/[0.98] px-5 pb-5 pt-2 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.88)] backdrop-blur-2xl lg:hidden"
+            className="absolute left-0 right-0 top-[calc(100%+10px)] rounded-[14px] border border-line bg-[#0A1333]/[0.97] px-5 pb-5 pt-2 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.88)] lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col">
               {siteConfig.navLinks.map((item) => {
@@ -158,7 +158,7 @@ export function Navbar() {
                 href={siteConfig.calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center justify-center rounded-[12px] bg-brand-gradient px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_6px_18px_-8px_rgba(26,63,209,0.6)]"
+                className="mt-[18px] inline-flex items-center justify-center rounded-[11px] bg-brand-gradient px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_22px_-10px_rgba(26,63,209,0.8)]"
               >
                 Book a discovery call
               </a>

@@ -1,9 +1,5 @@
-export interface TrustStat {
-  kind: "text" | "counter";
-  icon: "shield" | "users" | "globe" | "layers";
-  title?: string;
-  count?: number;
-  suffix?: string;
+export interface HeroFact {
+  title: string;
   subtitle: string;
 }
 
@@ -23,10 +19,6 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/company/navaan/",
     instagram: "https://www.instagram.com/navaan.co/",
   },
-  announcement: {
-    highlight: "A U.S.-registered company",
-    rest: "serving founders worldwide",
-  },
   usRegistration: {
     badge: "Registered in the USA",
     footerLine: "Registered in the USA",
@@ -40,7 +32,7 @@ export const siteConfig = {
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Blog", href: "/blog" },
-    { label: "Let's Connect", href: "/contact" },
+    { label: "Contact", href: "/contact" },
   ],
   legalLinks: [
     { label: "Privacy Policy", href: "/privacy-policy" },
@@ -48,32 +40,22 @@ export const siteConfig = {
     { label: "Terms & Conditions", href: "/terms-and-conditions" },
     { label: "Refund Policy", href: "/refund-policy" },
   ],
-  trustStats: [
+  heroFacts: [
     {
-      kind: "text",
-      icon: "shield",
-      title: "Registered in the USA",
-      subtitle: "Global-ready operations",
+      title: "U.S.-registered",
+      subtitle: "Serving founders worldwide",
     },
     {
-      kind: "counter",
-      icon: "users",
-      count: 100,
-      suffix: "+",
-      subtitle: "Clients every year",
+      title: "7 services",
+      subtitle: "Delivered as one system",
     },
     {
-      kind: "counter",
-      icon: "globe",
-      count: 50,
-      suffix: "+",
-      subtitle: "International partners",
+      title: "One team",
+      subtitle: "Accountable for the outcome",
     },
     {
-      kind: "text",
-      icon: "layers",
-      title: "360°",
-      subtitle: "Brand and growth systems",
+      title: "30 minutes",
+      subtitle: "To map your priorities",
     },
-  ] satisfies TrustStat[],
+  ] satisfies HeroFact[],
 } as const;

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Sora } from "next/font/google";
-import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
@@ -115,10 +114,9 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        <AnnouncementBar />
         <Navbar />
         <SmoothScrollProvider>
-          <main id="main-content" className="min-h-[calc(100vh-140px)]">
+          <main id="main-content" className="min-h-screen">
             {children}
           </main>
         </SmoothScrollProvider>
