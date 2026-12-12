@@ -5,6 +5,7 @@ import { ConnectForm } from "@/components/ui/ConnectForm";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { InstagramIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { contactFaqs } from "@/data/faq";
@@ -55,15 +56,21 @@ export default function ContactPage() {
           }}
         />
         <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
-          <UsaBadge className="mb-7" />
-          <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[1.05] tracking-[-0.03em] text-ivory sm:text-6xl lg:text-7xl">
-            Let&apos;s Connect: talk to us about turning strategy into
-            measurable outcomes.
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
-            Speak directly with our leadership desk regarding brand positioning,
-            founder authority, web architecture, or performance growth.
-          </p>
+          <ScrollReveal immediate delay={0} y={16}>
+            <UsaBadge className="mb-7" />
+          </ScrollReveal>
+          <ScrollReveal immediate delay={0.08} y={24}>
+            <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[1.05] tracking-[-0.03em] text-ivory sm:text-6xl lg:text-7xl">
+              Let&apos;s Connect: talk to us about turning strategy into
+              measurable outcomes.
+            </h1>
+          </ScrollReveal>
+          <ScrollReveal immediate delay={0.18} y={20}>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
+              Speak directly with our leadership desk regarding brand positioning,
+              founder authority, web architecture, or performance growth.
+            </p>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -72,7 +79,8 @@ export default function ContactPage() {
         <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
             <div className="space-y-6 lg:col-span-5">
-              <div className="glass-card !transform-none space-y-6 p-8">
+              <ScrollReveal delay={0}>
+                <div className="glass-card !transform-none space-y-6 p-8">
                 <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
                   Direct Channels
                 </p>
@@ -159,23 +167,28 @@ export default function ContactPage() {
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </MagneticButton>
                 </div>
-              </div>
+                </div>
+              </ScrollReveal>
 
-              <div className="glass-card !transform-none p-6">
-                <p className="font-display text-xs font-semibold uppercase tracking-wider text-cyan">
-                  {siteConfig.usRegistration.footerLine}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-mist">
-                  Entity: {siteConfig.usRegistration.entityName} ·{" "}
-                  {siteConfig.usRegistration.state}
-                  <br />
-                  Address: {siteConfig.usRegistration.address}
-                </p>
-              </div>
+              <ScrollReveal delay={0.12}>
+                <div className="glass-card !transform-none p-6">
+                  <p className="font-display text-xs font-semibold uppercase tracking-wider text-cyan">
+                    {siteConfig.usRegistration.footerLine}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-mist">
+                    Entity: {siteConfig.usRegistration.entityName} ·{" "}
+                    {siteConfig.usRegistration.state}
+                    <br />
+                    Address: {siteConfig.usRegistration.address}
+                  </p>
+                </div>
+              </ScrollReveal>
             </div>
 
             <div className="lg:col-span-7">
-              <ConnectForm />
+              <ScrollReveal delay={0.1}>
+                <ConnectForm />
+              </ScrollReveal>
             </div>
           </div>
         </div>
@@ -187,16 +200,18 @@ export default function ContactPage() {
         <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
-                Engagement FAQ
-              </p>
-              <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-deep sm:text-4xl">
-                Before we speak.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-body2">
-                What to expect from your initial discovery call, proposal
-                cadence, and onboarding process.
-              </p>
+              <ScrollReveal delay={0}>
+                <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
+                  Engagement FAQ
+                </p>
+                <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-deep sm:text-4xl">
+                  Before we speak.
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-body2">
+                  What to expect from your initial discovery call, proposal
+                  cadence, and onboarding process.
+                </p>
+              </ScrollReveal>
             </div>
             <div className="lg:col-span-8">
               <FaqAccordion

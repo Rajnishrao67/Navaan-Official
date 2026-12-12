@@ -2,6 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useState } from "react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { FaqItem } from "@/data/faq";
 
 interface FaqAccordionProps {
@@ -26,7 +27,8 @@ export function FaqAccordion({
         const buttonId = `${idPrefix}-button-${idx}`;
 
         return (
-          <div key={item.question} className="glass-card !transform-none p-0">
+          <ScrollReveal key={item.question} delay={idx * 0.05} y={18}>
+            <div className="glass-card !transform-none p-0">
             <button
               id={buttonId}
               type="button"
@@ -66,7 +68,8 @@ export function FaqAccordion({
                 </p>
               </div>
             </div>
-          </div>
+            </div>
+          </ScrollReveal>
         );
       })}
     </div>

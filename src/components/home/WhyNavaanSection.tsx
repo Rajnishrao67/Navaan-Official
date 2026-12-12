@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { teamMembers } from "@/data/team";
 
 interface KpiItem {
@@ -95,64 +96,70 @@ export function WhyNavaanSection() {
       <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
-            <h2 className="font-display text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-ivory">
-              Why founders choose Navaan.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-ivory/80 sm:text-lg">
-              A founder-led firm, registered in the USA, working with growing
-              companies across the world.
-            </p>
+            <ScrollReveal delay={0}>
+              <h2 className="font-display text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-ivory">
+                Why founders choose Navaan.
+              </h2>
+            </ScrollReveal>
+            <ScrollReveal delay={0.1}>
+              <p className="mt-4 text-base leading-relaxed text-ivory/80 sm:text-lg">
+                A founder-led firm, registered in the USA, working with growing
+                companies across the world.
+              </p>
+            </ScrollReveal>
 
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {kpis.map((item) => (
-                <AnimatedKpi key={item.label} item={item} />
+              {kpis.map((item, idx) => (
+                <ScrollReveal key={item.label} delay={0.12 + idx * 0.08}>
+                  <AnimatedKpi item={item} />
+                </ScrollReveal>
               ))}
             </div>
           </div>
 
           <div className="grid gap-4">
-            {reasons.map((reason) => (
-              <div
-                key={reason.title}
-                className="glass-card flex items-start gap-4 p-5"
-              >
-                <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-cyan/[0.18] text-cyan">
-                  <Check className="h-[18px] w-[18px]" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="font-display text-[19px] font-semibold tracking-[-0.01em] text-ivory">
-                    {reason.title}
-                  </h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-ivory/80">
-                    {reason.body}
-                  </p>
+            {reasons.map((reason, idx) => (
+              <ScrollReveal key={reason.title} delay={0.06 + idx * 0.09}>
+                <div className="glass-card flex items-start gap-4 p-5">
+                  <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-cyan/[0.18] text-cyan">
+                    <Check className="h-[18px] w-[18px]" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[19px] font-semibold tracking-[-0.01em] text-ivory">
+                      {reason.title}
+                    </h3>
+                    <p className="mt-1 text-[15px] leading-relaxed text-ivory/80">
+                      {reason.body}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {teamMembers.map((member) => (
-                <Link
-                  key={member.id}
-                  href="/about"
-                  className="glass-card group flex items-center gap-4 p-[18px]"
-                >
-                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[14px] border border-white/20 bg-navy">
-                    <Image
-                      src={member.photoUrl}
-                      alt={member.name}
-                      fill
-                      sizes="48px"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-base font-semibold text-ivory">
-                      {member.name}
-                    </h3>
-                    <p className="text-[13px] text-ivory/75">{member.role}</p>
-                  </div>
-                </Link>
+              {teamMembers.map((member, idx) => (
+                <ScrollReveal key={member.id} delay={0.28 + idx * 0.08}>
+                  <Link
+                    href="/about"
+                    className="glass-card group flex items-center gap-4 p-[18px]"
+                  >
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[14px] border border-white/20 bg-navy">
+                      <Image
+                        src={member.photoUrl}
+                        alt={member.name}
+                        fill
+                        sizes="48px"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-base font-semibold text-ivory">
+                        {member.name}
+                      </h3>
+                      <p className="text-[13px] text-ivory/75">{member.role}</p>
+                    </div>
+                  </Link>
+                </ScrollReveal>
               ))}
             </div>
           </div>

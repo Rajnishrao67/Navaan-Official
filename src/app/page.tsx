@@ -8,6 +8,7 @@ import { WhyNavaanSection } from "@/components/home/WhyNavaanSection";
 import { FaqJsonLd } from "@/components/seo/StructuredData";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { homeFaqs } from "@/data/faq";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -36,9 +37,11 @@ export default function HomePage() {
         <FloatingIcons icons={["spark", "chat"]} light />
         <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="mb-12 max-w-[660px]">
-            <h2 className="font-display text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-deep">
-              Frequently asked questions.
-            </h2>
+            <ScrollReveal delay={0}>
+              <h2 className="font-display text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-deep">
+                Frequently asked questions.
+              </h2>
+            </ScrollReveal>
           </div>
           <FaqAccordion items={homeFaqs} idPrefix="home-faq" surface="light" />
         </div>

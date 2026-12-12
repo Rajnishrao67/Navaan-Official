@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { InstagramIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 import { siteConfig } from "@/data/site";
 
@@ -7,7 +8,8 @@ export function Footer() {
   return (
     <footer className="section-stacked bg-ink pb-9 pt-20">
       <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
-        <div className="grid grid-cols-1 gap-10 border-b border-line pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <ScrollReveal delay={0}>
+          <div className="grid grid-cols-1 gap-10 border-b border-line pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" aria-label="Navaan home" className="inline-block">
               <Logo size={36} />
@@ -132,6 +134,7 @@ export function Footer() {
           <span>© 2026 Navaan. All rights reserved.</span>
           <span>{siteConfig.usRegistration.footerLine}</span>
         </div>
+        </ScrollReveal>
       </div>
     </footer>
   );

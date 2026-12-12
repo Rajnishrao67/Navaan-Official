@@ -6,6 +6,7 @@ import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/seo/StructuredData";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { getServiceBySlug, services } from "@/data/services";
 import { siteConfig } from "@/data/site";
@@ -89,29 +90,37 @@ export default async function ServiceDetailPage({
           </div>
 
           <div className="max-w-4xl">
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
-              Practice {service.index} · {service.tagline}
-            </p>
-            <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.04] tracking-[-0.03em] text-ivory sm:text-6xl lg:text-7xl">
-              {service.title}
-            </h1>
-            <p className="mt-7 max-w-2xl text-base leading-relaxed text-mist sm:text-lg lg:text-xl">
-              {service.overview}
-            </p>
+            <ScrollReveal immediate delay={0} y={16}>
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
+                Practice {service.index} · {service.tagline}
+              </p>
+            </ScrollReveal>
+            <ScrollReveal immediate delay={0.08} y={24}>
+              <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.04] tracking-[-0.03em] text-ivory sm:text-6xl lg:text-7xl">
+                {service.title}
+              </h1>
+            </ScrollReveal>
+            <ScrollReveal immediate delay={0.16} y={20}>
+              <p className="mt-7 max-w-2xl text-base leading-relaxed text-mist sm:text-lg lg:text-xl">
+                {service.overview}
+              </p>
+            </ScrollReveal>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <MagneticButton
-                href={siteConfig.calendlyUrl}
-                external
-                variant="primary"
-              >
-                Book a discovery call
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </MagneticButton>
-              <MagneticButton href="/contact" variant="ghost">
-                Request scope brief
-              </MagneticButton>
-            </div>
+            <ScrollReveal immediate delay={0.24} y={16}>
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                <MagneticButton
+                  href={siteConfig.calendlyUrl}
+                  external
+                  variant="primary"
+                >
+                  Book a discovery call
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </MagneticButton>
+                <MagneticButton href="/contact" variant="ghost">
+                  Request scope brief
+                </MagneticButton>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -122,55 +131,63 @@ export default async function ServiceDetailPage({
         <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-10 border-b border-deep/10 pb-16 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
-                Who This Is Built For
-              </p>
-              <p className="mt-3 font-display text-2xl font-semibold leading-snug text-deep sm:text-3xl">
-                {service.idealFor}
-              </p>
+              <ScrollReveal delay={0}>
+                <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
+                  Who This Is Built For
+                </p>
+                <p className="mt-3 font-display text-2xl font-semibold leading-snug text-deep sm:text-3xl">
+                  {service.idealFor}
+                </p>
+              </ScrollReveal>
             </div>
 
             <div className="lg:col-span-7 lg:border-l lg:border-deep/10 lg:pl-10">
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
-                Commercial Outcomes
-              </p>
-              <ul className="mt-4 space-y-3">
-                {service.outcomes.map((outcome) => (
-                  <li key={outcome} className="flex items-start gap-3">
-                    <Check
-                      className="mt-1 h-4 w-4 shrink-0 text-royal"
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm text-deep/90 sm:text-base">
-                      {outcome}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+              <ScrollReveal delay={0.1}>
+                <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
+                  Commercial Outcomes
+                </p>
+                <ul className="mt-4 space-y-3">
+                  {service.outcomes.map((outcome) => (
+                    <li key={outcome} className="flex items-start gap-3">
+                      <Check
+                        className="mt-1 h-4 w-4 shrink-0 text-royal"
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm text-deep/90 sm:text-base">
+                        {outcome}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </ScrollReveal>
             </div>
           </div>
 
           <div className="mt-16">
-            <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
-              Execution Methodology
-            </p>
-            <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-deep sm:text-4xl">
-              Four disciplined stages from strategy to scale.
-            </h2>
+            <ScrollReveal delay={0}>
+              <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
+                Execution Methodology
+              </p>
+              <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-deep sm:text-4xl">
+                Four disciplined stages from strategy to scale.
+              </h2>
+            </ScrollReveal>
 
             <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-              {service.process.map((item) => (
-                <div key={item.step} className="glass-card relative p-7">
-                  <span className="absolute right-6 top-5 font-display text-sm font-semibold text-blue">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-4 font-display text-xl font-semibold text-deep">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-body2">
-                    {item.description}
-                  </p>
-                </div>
+              {service.process.map((item, idx) => (
+                <ScrollReveal key={item.step} delay={idx * 0.09} className="flex">
+                  <div className="glass-card relative w-full p-7">
+                    <span className="absolute right-6 top-5 font-display text-sm font-semibold text-blue">
+                      {item.step}
+                    </span>
+                    <h3 className="mt-4 font-display text-xl font-semibold text-deep">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-body2">
+                      {item.description}
+                    </p>
+                  </div>
+                </ScrollReveal>
               ))}
             </div>
           </div>
@@ -185,32 +202,33 @@ export default async function ServiceDetailPage({
         <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
-                Deliverables
-              </p>
-              <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-ivory sm:text-4xl">
-                Tangible assets and operating cadences.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-ivory/80">
-                Every deliverable is engineered for immediate commercial
-                deployment across your leadership, sales, and marketing teams.
-              </p>
+              <ScrollReveal delay={0}>
+                <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
+                  Deliverables
+                </p>
+                <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-ivory sm:text-4xl">
+                  Tangible assets and operating cadences.
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-ivory/80">
+                  Every deliverable is engineered for immediate commercial
+                  deployment across your leadership, sales, and marketing teams.
+                </p>
+              </ScrollReveal>
             </div>
 
             <div className="lg:col-span-7">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {service.deliverables.map((deliverable, idx) => (
-                  <div
-                    key={deliverable}
-                    className="glass-card flex items-start gap-4 p-5"
-                  >
-                    <span className="font-display text-xs font-semibold tracking-wider text-cyan">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-sm leading-relaxed text-ivory">
-                      {deliverable}
-                    </span>
-                  </div>
+                  <ScrollReveal key={deliverable} delay={(idx % 2) * 0.08}>
+                    <div className="glass-card flex h-full items-start gap-4 p-5">
+                      <span className="font-display text-xs font-semibold tracking-wider text-cyan">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-sm leading-relaxed text-ivory">
+                        {deliverable}
+                      </span>
+                    </div>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>

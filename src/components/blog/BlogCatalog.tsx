@@ -4,6 +4,7 @@ import { ArrowRight, Clock } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { BlogPost } from "@/data/blogFallback";
 import { urlForSanityRef } from "@/sanity/lib/image";
 
@@ -87,10 +88,11 @@ export function BlogCatalog({ posts }: { posts: BlogPost[] }) {
 
       {/* Featured Lead Article */}
       {featuredPost && (
-        <Link
-          href={`/blog/${featuredPost.slug}`}
-          className="glass-card group grid grid-cols-1 gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:items-center"
-        >
+        <ScrollReveal delay={0}>
+          <Link
+            href={`/blog/${featuredPost.slug}`}
+            className="glass-card group grid grid-cols-1 gap-8 p-7 sm:p-10 lg:grid-cols-12 lg:items-center"
+          >
           <div className="lg:col-span-7 space-y-5">
             <div className="flex flex-wrap items-center gap-3">
               <span className="rounded-full bg-brand-gradient px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
@@ -177,19 +179,20 @@ export function BlogCatalog({ posts }: { posts: BlogPost[] }) {
               </div>
             )}
           </div>
-        </Link>
+          </Link>
+        </ScrollReveal>
       )}
 
       {/* Remaining Article Cards Grid */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {restPosts.map((post) => {
+        {restPosts.map((post, idx) => {
           const imgUrl = urlForSanityRef(post.mainImage?.assetRef, 800);
           return (
-            <Link
-              key={post._id}
-              href={`/blog/${post.slug}`}
-              className="glass-card group flex flex-col justify-between p-7"
-            >
+            <ScrollReveal key={post._id} delay={(idx % 3) * 0.08} className="flex">
+              <Link
+                href={`/blog/${post.slug}`}
+                className="glass-card group flex w-full flex-col justify-between p-7"
+              >
               <div>
                 {imgUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -230,7 +233,8 @@ export function BlogCatalog({ posts }: { posts: BlogPost[] }) {
                   aria-hidden="true"
                 />
               </div>
-            </Link>
+              </Link>
+            </ScrollReveal>
           );
         })}
       </div>

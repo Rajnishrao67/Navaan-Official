@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { useEffect, useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { testimonials } from "@/data/testimonials";
 import { brandMotion } from "@/styles/brand";
 
@@ -86,7 +87,8 @@ export function TestimonialsCarousel() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative min-h-[280px] rounded-[10px] border border-line bg-ink/85 p-8 backdrop-blur-md sm:p-12">
+            <ScrollReveal delay={0.14}>
+              <div className="relative min-h-[280px] rounded-[10px] border border-line bg-ink/85 p-8 backdrop-blur-md sm:p-12">
               <Quote
                 className="mb-6 h-7 w-7 text-cyan/80"
                 aria-hidden="true"
@@ -117,8 +119,9 @@ export function TestimonialsCarousel() {
                     </span>
                   </footer>
                 </motion.blockquote>
-              </AnimatePresence>
-            </div>
+                </AnimatePresence>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </div>

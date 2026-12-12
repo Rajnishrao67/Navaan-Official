@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/StructuredData";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { services } from "@/data/services";
@@ -76,12 +77,16 @@ export default function ServicesPage() {
         <FloatingIcons icons={["trend", "pen"]} light />
         <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <Link
+            {services.map((service, idx) => (
+              <ScrollReveal
                 key={service.slug}
-                href={`/services/${service.slug}`}
-                className="glass-card group flex flex-col justify-between p-8"
+                delay={(idx % 3) * 0.09}
+                className="flex"
               >
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="glass-card group flex w-full flex-col justify-between p-8"
+                >
                 <div>
                   <div className="flex items-center justify-between border-b border-deep/10 pb-4">
                     <span className="font-display text-xs font-semibold tracking-wider text-royal">
@@ -127,7 +132,8 @@ export default function ServicesPage() {
                     aria-hidden="true"
                   />
                 </div>
-              </Link>
+                </Link>
+              </ScrollReveal>
             ))}
           </div>
         </div>

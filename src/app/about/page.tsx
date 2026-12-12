@@ -3,6 +3,7 @@ import { TestimonialsCarousel } from "@/components/home/TestimonialsCarousel";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/StructuredData";
 import { ConnectForm } from "@/components/ui/ConnectForm";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { siteConfig } from "@/data/site";
@@ -62,15 +63,21 @@ export default function AboutPage() {
         />
 
         <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
-          <UsaBadge className="mb-7" />
-          <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.04] tracking-[-0.03em] text-ivory sm:text-6xl lg:text-7xl">
-            About Navaan
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist sm:text-lg lg:text-xl">
-            A U.S.-registered growth, brand, and marketing consultancy built for
-            founders who demand institutional craft, operational clarity, and
-            compounding commercial results.
-          </p>
+          <ScrollReveal immediate delay={0} y={16}>
+            <UsaBadge className="mb-7" />
+          </ScrollReveal>
+          <ScrollReveal immediate delay={0.08} y={24}>
+            <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.04] tracking-[-0.03em] text-ivory sm:text-6xl lg:text-7xl">
+              About Navaan
+            </h1>
+          </ScrollReveal>
+          <ScrollReveal immediate delay={0.18} y={20}>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist sm:text-lg lg:text-xl">
+              A U.S.-registered growth, brand, and marketing consultancy built for
+              founders who demand institutional craft, operational clarity, and
+              compounding commercial results.
+            </p>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -80,37 +87,45 @@ export default function AboutPage() {
         <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
-                Our Story
-              </p>
-              <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-deep sm:text-4xl lg:text-[46px]">
-                Built around execution, not agency theatre.
-              </h2>
+              <ScrollReveal delay={0}>
+                <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
+                  Our Story
+                </p>
+                <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-deep sm:text-4xl lg:text-[46px]">
+                  Built around execution, not agency theatre.
+                </h2>
+              </ScrollReveal>
             </div>
 
             <div className="space-y-6 text-base leading-relaxed text-body2 sm:text-lg lg:col-span-7">
-              <p>
-                Navaan was founded on a straightforward observation: ambitious
-                companies rarely stall from a lack of ideas — they stall when
-                brand positioning, digital architecture, and performance growth
-                are scattered across disconnected vendors with competing
-                priorities.
-              </p>
-              <p>
-                We built Navaan as one integrated growth firm. From founder
-                personal branding and enterprise design systems to
-                high-converting web platforms, performance campaigns, and
-                lifecycle email engines, every discipline operates under a
-                single strategic standard and unified delivery cadence.
-              </p>
-              <p>
-                Registered in the United States (
-                {siteConfig.usRegistration.entityName},{" "}
-                {siteConfig.usRegistration.state}) and serving clients across
-                global markets with an operations team in Delhi, India, we
-                partner directly with founders to turn brand credibility into
-                durable pipeline.
-              </p>
+              <ScrollReveal delay={0.08}>
+                <p>
+                  Navaan was founded on a straightforward observation: ambitious
+                  companies rarely stall from a lack of ideas — they stall when
+                  brand positioning, digital architecture, and performance growth
+                  are scattered across disconnected vendors with competing
+                  priorities.
+                </p>
+              </ScrollReveal>
+              <ScrollReveal delay={0.16}>
+                <p>
+                  We built Navaan as one integrated growth firm. From founder
+                  personal branding and enterprise design systems to
+                  high-converting web platforms, performance campaigns, and
+                  lifecycle email engines, every discipline operates under a
+                  single strategic standard and unified delivery cadence.
+                </p>
+              </ScrollReveal>
+              <ScrollReveal delay={0.24}>
+                <p>
+                  Registered in the United States (
+                  {siteConfig.usRegistration.entityName},{" "}
+                  {siteConfig.usRegistration.state}) and serving clients across
+                  global markets with an operations team in Delhi, India, we
+                  partner directly with founders to turn brand credibility into
+                  durable pipeline.
+                </p>
+              </ScrollReveal>
             </div>
           </div>
         </div>
@@ -127,11 +142,9 @@ export default function AboutPage() {
           />
 
           <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {teamMembers.map((member) => (
-              <article
-                key={member.id}
-                className="glass-card group p-7 sm:p-9"
-              >
+            {teamMembers.map((member, idx) => (
+              <ScrollReveal key={member.id} delay={idx * 0.12}>
+                <article className="glass-card group h-full p-7 sm:p-9">
                 <div className="relative mb-7 aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-line bg-ink">
                   {member.photoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -183,7 +196,8 @@ export default function AboutPage() {
                     </li>
                   ))}
                 </ul>
-              </article>
+                </article>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -206,7 +220,9 @@ export default function AboutPage() {
               />
             </div>
             <div className="lg:col-span-7">
-              <ConnectForm />
+              <ScrollReveal delay={0.1}>
+                <ConnectForm />
+              </ScrollReveal>
             </div>
           </div>
         </div>

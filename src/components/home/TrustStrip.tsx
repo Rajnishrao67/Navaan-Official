@@ -2,6 +2,7 @@
 
 import { Globe, Layers, ShieldCheck, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { siteConfig, TrustStat } from "@/data/site";
 
 const iconMap = {
@@ -89,8 +90,10 @@ export function TrustStrip() {
     >
       <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
         <div className="grid grid-cols-2 lg:grid-cols-4">
-          {siteConfig.trustStats.map((stat) => (
-            <StatTile key={stat.subtitle} stat={stat} />
+          {siteConfig.trustStats.map((stat, idx) => (
+            <ScrollReveal key={stat.subtitle} delay={idx * 0.06} y={18}>
+              <StatTile stat={stat} />
+            </ScrollReveal>
           ))}
         </div>
       </div>

@@ -7,6 +7,7 @@ import { PortableTextRenderer } from "@/components/blog/PortableTextRenderer";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { buildPageMetadata } from "@/lib/seo";
 import {
@@ -113,33 +114,40 @@ export default async function BlogPostPage({
           </div>
 
           <div className="max-w-4xl">
-            <div className="mb-5 flex flex-wrap items-center gap-3">
-              {post.categories?.map((cat) => (
-                <span
-                  key={cat.slug}
-                  className="rounded-full border border-cyan/35 bg-cyan/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan"
-                >
-                  {cat.title}
+            <ScrollReveal immediate delay={0} y={16}>
+              <div className="mb-5 flex flex-wrap items-center gap-3">
+                {post.categories?.map((cat) => (
+                  <span
+                    key={cat.slug}
+                    className="rounded-full border border-cyan/35 bg-cyan/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan"
+                  >
+                    {cat.title}
+                  </span>
+                ))}
+                <span className="inline-flex items-center gap-1.5 text-xs text-mist">
+                  <Calendar className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
+                  {formatFullDate(post.publishedAt)}
                 </span>
-              ))}
-              <span className="inline-flex items-center gap-1.5 text-xs text-mist">
-                <Calendar className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
-                {formatFullDate(post.publishedAt)}
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-xs text-mist">
-                <Clock className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
-                {post.readTime} min read
-              </span>
-            </div>
+                <span className="inline-flex items-center gap-1.5 text-xs text-mist">
+                  <Clock className="h-3.5 w-3.5 text-cyan" aria-hidden="true" />
+                  {post.readTime} min read
+                </span>
+              </div>
+            </ScrollReveal>
 
-            <h1 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-ivory sm:text-5xl lg:text-6xl">
-              {post.title}
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
-              {post.excerpt}
-            </p>
+            <ScrollReveal immediate delay={0.08} y={24}>
+              <h1 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-ivory sm:text-5xl lg:text-6xl">
+                {post.title}
+              </h1>
+            </ScrollReveal>
+            <ScrollReveal immediate delay={0.16} y={20}>
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
+                {post.excerpt}
+              </p>
+            </ScrollReveal>
 
-            <div className="mt-8 flex items-center gap-4 border-t border-line pt-6">
+            <ScrollReveal immediate delay={0.24} y={16}>
+              <div className="mt-8 flex items-center gap-4 border-t border-line pt-6">
               {authorAvatarUrl && (
                 <div className="relative h-12 w-12 overflow-hidden rounded-[12px] border border-white/20">
                   <Image
@@ -159,7 +167,8 @@ export default async function BlogPostPage({
                   {post.author?.role ?? "Growth & Brand Practice"}
                 </div>
               </div>
-            </div>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
