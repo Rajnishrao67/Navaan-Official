@@ -1,8 +1,8 @@
 # NAVAAN — Marketing Website
 
-Institutional, U.S.-registered growth, brand, and 360° marketing firm website built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **React Three Fiber / Three.js**, **Framer Motion**, **GSAP**, and **Lenis**.
+U.S.-registered founder-focused growth, brand, and 360° marketing firm website built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, **GSAP**, and **Lenis**.
 
-See [BRAND.md](./BRAND.md) for the locked **Midnight & Champagne** colour tokens, typography, and design rules.
+See [BRAND.md](./BRAND.md) for the locked **Cyan-to-Royal Blue (`#050A1C` / `#3CCBF0` / `#2B7DF0` / `#1A3FD1`)** brand kit, typography (`Sora` + `Manrope`), and UI rules.
 
 ---
 
@@ -30,9 +30,10 @@ Open `http://localhost:3000` in your browser.
 
 ## Architecture Overview
 
-- `src/styles/brand.ts` & `src/app/globals.css` — Locked Midnight & Champagne palette, font variables, and motion curves (`cubic-bezier(0.22, 1, 0.36, 1)`).
-- `src/components/Logo.tsx` — SVG `LogoMark` & `Logo` wordmark, also mirrored into `src/app/icon.svg`, `src/app/apple-icon.tsx`, and `src/app/opengraph-image.tsx`.
-- `src/components/three/` — Dynamic `ssr: false` 3D hero monolith (`HeroCanvas.tsx`) and ambient particle field (`ParticleFieldCanvas.tsx`) with automatic static fallbacks on mobile or `prefers-reduced-motion`.
+- `src/styles/brand.ts` & `src/app/globals.css` — Locked cyan-blue palette, `Sora` & `Manrope` typography, and orbit/motion curves (`cubic-bezier(0.22, 1, 0.36, 1)`).
+- `src/components/Logo.tsx` & `public/images/navaan-logo.jpg` — Official Navaan logo mark paired with the `NAVAAN` wordmark, also mirrored into `src/app/icon.tsx`, `src/app/apple-icon.tsx`, and `src/app/opengraph-image.tsx`.
+- `src/components/home/HeroSection.tsx` & `ServicesOrbit.tsx` — Deep navy hero with `Registered in the USA` pill badge and a 120s orbiting ring of the 7 service glass tiles around the glowing Navaan core (automatically static under `prefers-reduced-motion`).
+- `src/components/home/TrustStrip.tsx` — 4-column trust strip (`Registered in the USA`, `100+` clients every year, `50+` international partners, `360°` brand and growth systems).
 - `src/data/` — Data-driven configuration for site globals (`site.ts`), the 7 growth services (`services.ts`), leadership (`team.ts`), FAQs (`faq.ts`), and testimonials (`testimonials.ts`).
 - `src/app/services/[slug]/page.tsx` — Shared detail template statically generated for all 7 practice areas.
 - `src/app/api/contact/route.ts` — Zod-validated contact submission route stub.
@@ -43,16 +44,14 @@ Open `http://localhost:3000` in your browser.
 
 1. **U.S. Registration Details (`src/data/site.ts`)**
    - Replace `[ENTITY NAME]`, `[STATE]`, and `[ADDRESS]` with verified corporate filing details.
-   - Update `LegalPageShell` / `Terms & Conditions` governing-law state once finalized.
+   - Update `Terms & Conditions` governing-law state once finalized.
 2. **Leadership Portraits (`src/data/team.ts`)**
    - Add portraits for **Kunal Garg** and **Kartik Sagar** under `public/images/team/` and set `photoUrl` on each entry in `src/data/team.ts`.
-3. **Trust Strip Review (`src/data/site.ts`)**
-   - Confirm whether **`36 Qualified Experts`** should remain as-is or be updated by the owner.
-4. **Client Testimonials (`src/data/testimonials.ts`)**
+3. **Client Testimonials (`src/data/testimonials.ts`)**
    - Replace the 3 placeholder quotes, names, roles, and companies marked `TODO` with approved client testimonials.
-5. **FAQ Answers (`src/data/faq.ts`)**
+4. **FAQ Answers (`src/data/faq.ts`)**
    - Review and finalize the `TODO`-marked answers on the Home FAQ (5 items) and Contact FAQ (5 items).
-6. **Contact API Integration (`src/app/api/contact/route.ts`)**
+5. **Contact API Integration (`src/app/api/contact/route.ts`)**
    - Wire the validated POST handler to your transactional email provider (e.g., Resend, Postmark) or CRM webhook.
-7. **Legal Policies (`src/app/privacy-policy/`, `terms-and-conditions/`, `refund-policy/`)**
+6. **Legal Policies (`src/app/privacy-policy/`, `terms-and-conditions/`, `refund-policy/`)**
    - Have legal counsel finalize policy dates, governing state, and refund/notice clauses.

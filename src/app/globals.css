@@ -1,91 +1,92 @@
 @import "tailwindcss";
 
 :root {
-  --color-ink: #070b16;
-  --color-midnight: #0c1226;
-  --color-navy: #14204a;
-  --color-royal: #2f5bff;
-  --color-gold: #c9a24b;
-  --color-gold-light: #e8d4a0;
-  --color-gold-deep: #8f6f2a;
-  --color-ivory: #f4efe6;
-  --color-mist: #9ba6bf;
-  --color-line: rgba(201, 162, 75, 0.18);
-  --gradient-gold: linear-gradient(
-    135deg,
-    #8f6f2a 0%,
-    #c9a24b 40%,
-    #e8d4a0 60%,
-    #c9a24b 100%
-  );
+  --color-ink: #050a1c;
+  --color-navy: #0a1333;
+  --color-cyan: #3ccbf0;
+  --color-blue: #2b7df0;
+  --color-royal: #1a3fd1;
+  --color-white: #f5f8ff;
+  --color-mist: #9daac8;
+  --color-line: rgba(140, 180, 255, 0.16);
+  --grad: linear-gradient(135deg, #3ccbf0 0%, #2b7df0 50%, #1a3fd1 100%);
   --ease-navaan: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-ink: var(--color-ink);
-  --color-midnight: var(--color-midnight);
   --color-navy: var(--color-navy);
+  --color-cyan: var(--color-cyan);
+  --color-blue: var(--color-blue);
   --color-royal: var(--color-royal);
-  --color-gold: var(--color-gold);
-  --color-gold-light: var(--color-gold-light);
-  --color-gold-deep: var(--color-gold-deep);
-  --color-ivory: var(--color-ivory);
+  --color-ivory: var(--color-white);
   --color-mist: var(--color-mist);
   --color-line: var(--color-line);
 
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
-  --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
+  --font-display: var(--font-sora), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-manrope), "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
   background-color: var(--color-ink);
-  color: var(--color-mist);
-  scroll-behavior: auto;
+  color: var(--color-ivory);
+  color-scheme: dark;
+  scroll-padding-top: 72px;
 }
 
 body {
   background-color: var(--color-ink);
-  color: var(--color-mist);
+  color: var(--color-ivory);
   font-family: var(--font-sans);
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: rgba(201, 162, 75, 0.28);
-  color: var(--color-ivory);
+  background-color: rgba(60, 203, 240, 0.25);
+  color: var(--color-white);
 }
 
-/* Gold gradient surface & text utilities */
-.bg-gold-gradient {
-  background-image: var(--gradient-gold);
+.bg-brand-gradient {
+  background-image: var(--grad);
 }
 
-.text-gold-gradient {
-  background-image: var(--gradient-gold);
+.text-brand-gradient {
+  background-image: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Hairline border helpers */
-.border-hairline {
-  border: 1px solid var(--color-line);
+.bg-tech-grid {
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-.divide-hairline > :not(:first-child) {
-  border-top: 1px solid var(--color-line);
-}
-
-/* Custom focus indicator for keyboard accessibility */
 :focus-visible {
-  outline: 1px solid var(--color-gold-light);
-  outline-offset: 2px;
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
 }
 
-/* Subtle horizontal scrollbar hide for showcase */
+/* Orbit animation for hero services ring */
+@keyframes navaan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit {
+  animation: navaan-spin 120s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: navaan-spin 120s linear infinite reverse;
+}
+
+/* Subtle horizontal scrollbar hide */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -95,6 +96,11 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-orbit,
+  .animate-orbit-reverse {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {

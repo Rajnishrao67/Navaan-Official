@@ -20,27 +20,29 @@ export function FaqAccordion({ items, idPrefix = "faq" }: FaqAccordionProps) {
         const buttonId = `${idPrefix}-button-${idx}`;
 
         return (
-          <div key={item.question} className="group">
+          <div key={item.question}>
             <button
               id={buttonId}
               type="button"
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-6 py-6 text-left transition-colors duration-300 hover:text-ivory focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-light"
+              className="flex w-full items-center justify-between gap-6 py-6 text-left transition-colors duration-200 hover:text-cyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan"
             >
               <div className="flex items-baseline gap-5">
-                <span className="font-mono text-xs tracking-[0.2em] text-gold/80">
+                <span className="font-display text-xs font-semibold tracking-wider text-cyan">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <span className="font-display text-xl sm:text-2xl font-medium text-ivory">
+                <span className="font-display text-lg font-semibold text-ivory sm:text-xl">
                   {item.question}
                 </span>
               </div>
               <span
                 aria-hidden="true"
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-line text-gold transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isOpen ? "rotate-45 border-gold/50 bg-navy/40" : ""
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-line text-cyan transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isOpen
+                    ? "rotate-45 border-cyan/50 bg-cyan/10"
+                    : "bg-white/[0.02]"
                 }`}
               >
                 <Plus className="h-4 w-4" />
@@ -53,12 +55,12 @@ export function FaqAccordion({ items, idPrefix = "faq" }: FaqAccordionProps) {
               aria-labelledby={buttonId}
               className={`grid transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isOpen
-                  ? "grid-rows-[1fr] opacity-100 pb-6"
+                  ? "grid-rows-[1fr] pb-6 opacity-100"
                   : "grid-rows-[0fr] opacity-0"
               }`}
             >
               <div className="overflow-hidden pl-0 sm:pl-10">
-                <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-mist">
+                <p className="max-w-3xl text-sm leading-relaxed text-mist sm:text-base">
                   {item.answer}
                 </p>
               </div>

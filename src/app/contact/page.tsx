@@ -17,10 +17,18 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="border-b border-line bg-ink py-24 sm:py-32">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+      <section className="relative isolate overflow-hidden border-b border-line bg-ink py-24 sm:py-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-20"
+          style={{
+            background:
+              "radial-gradient(50% 55% at 85% 30%, rgba(43, 125, 240, 0.24), transparent 70%)",
+          }}
+        />
+        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <UsaBadge className="mb-7" />
-          <h1 className="max-w-4xl font-display text-5xl font-medium leading-[1.05] text-ivory sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-4xl font-display text-5xl font-semibold leading-[1.05] tracking-[-0.03em] text-ivory sm:text-6xl lg:text-7xl">
             Let&apos;s Connect: talk to us about turning strategy into
             measurable outcomes.
           </h1>
@@ -31,26 +39,26 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="border-b border-line bg-midnight/60 py-20 sm:py-28">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+      <section className="border-b border-line bg-navy/40 py-20 sm:py-28">
+        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Left column: Direct contact + Calendly */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-[2px] border border-line bg-midnight p-8 space-y-6">
-                <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold-light">
+            <div className="space-y-6 lg:col-span-5">
+              <div className="space-y-6 rounded-[10px] border border-line bg-navy/70 p-8 backdrop-blur-md">
+                <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
                   Direct Channels
                 </p>
 
                 <div className="space-y-4 border-y border-line py-6">
                   <a
                     href={siteConfig.phoneHref}
-                    className="flex items-center gap-4 text-ivory transition-colors hover:text-gold-light"
+                    className="flex items-center gap-4 text-ivory transition-colors hover:text-cyan"
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-line bg-ink">
-                      <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
+                    <span className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-line bg-ink">
+                      <Phone className="h-4 w-4 text-cyan" aria-hidden="true" />
                     </span>
                     <div>
-                      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-mist">
                         Telephone
                       </div>
                       <div className="text-base font-medium">
@@ -61,13 +69,13 @@ export default function ContactPage() {
 
                   <a
                     href={siteConfig.emailHref}
-                    className="flex items-center gap-4 text-ivory transition-colors hover:text-gold-light"
+                    className="flex items-center gap-4 text-ivory transition-colors hover:text-cyan"
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-line bg-ink">
-                      <Mail className="h-4 w-4 text-gold" aria-hidden="true" />
+                    <span className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-line bg-ink">
+                      <Mail className="h-4 w-4 text-cyan" aria-hidden="true" />
                     </span>
                     <div>
-                      <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
+                      <div className="text-[11px] font-medium uppercase tracking-wider text-mist">
                         Email
                       </div>
                       <div className="text-base font-medium">
@@ -80,10 +88,10 @@ export default function ContactPage() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-2.5">
                     <Calendar
-                      className="h-4 w-4 text-gold"
+                      className="h-4 w-4 text-cyan"
                       aria-hidden="true"
                     />
-                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ivory">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-ivory">
                       30-Minute Discovery Call
                     </span>
                   </div>
@@ -95,17 +103,17 @@ export default function ContactPage() {
                   <MagneticButton
                     href={siteConfig.calendlyUrl}
                     external
-                    variant="gold"
+                    variant="primary"
                     className="w-full"
                   >
-                    Schedule via Calendly
+                    Book a discovery call
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </MagneticButton>
                 </div>
               </div>
 
-              <div className="rounded-[2px] border border-line bg-ink/85 p-6">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold-light">
+              <div className="rounded-[10px] border border-line bg-ink/85 p-6">
+                <p className="font-display text-xs font-semibold uppercase tracking-wider text-cyan">
                   {siteConfig.usRegistration.footerLine}
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-mist">
@@ -127,7 +135,7 @@ export default function ContactPage() {
 
       {/* Contact FAQ */}
       <section className="bg-ink py-20 sm:py-28">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
               <SectionHeading

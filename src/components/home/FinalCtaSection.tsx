@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
-import { ParticleFieldScene } from "@/components/three/ParticleFieldScene";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { UsaBadge } from "@/components/ui/UsaBadge";
 import { siteConfig } from "@/data/site";
 
 interface FinalCtaSectionProps {
@@ -13,26 +13,29 @@ export function FinalCtaSection({
   subtitle = "Schedule a 30-minute discovery call to align brand authority, demand generation, and web execution into one disciplined growth roadmap.",
 }: FinalCtaSectionProps) {
   return (
-    <section className="relative overflow-hidden bg-ink py-24 sm:py-32">
-      <div className="pointer-events-none absolute inset-0">
-        <ParticleFieldScene />
-      </div>
-
+    <section className="relative isolate overflow-hidden bg-ink py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 -z-20"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(20, 32, 74, 0.32) 0%, rgba(7, 11, 22, 0.85) 75%)",
+            "radial-gradient(60% 60% at 50% 50%, rgba(43, 125, 240, 0.24), rgba(26, 63, 209, 0.14) 45%, transparent 75%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="bg-tech-grid pointer-events-none absolute inset-0 -z-10 opacity-40"
+        style={{
+          WebkitMaskImage:
+            "radial-gradient(60% 60% at 50% 50%, #000, transparent)",
+          maskImage: "radial-gradient(60% 60% at 50% 50%, #000, transparent)",
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-5 text-center sm:px-8">
+      <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)] text-center">
         <div className="mx-auto max-w-2xl">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.28em] text-gold-light">
-            {siteConfig.usRegistration.badge}
-          </p>
-          <h2 className="mt-5 font-display text-4xl font-medium leading-[1.06] text-ivory sm:text-5xl lg:text-6xl">
+          <UsaBadge compact className="mb-6" />
+          <h2 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-ivory sm:text-5xl lg:text-6xl">
             {title}
           </h2>
           <p className="mt-5 text-base leading-relaxed text-mist sm:text-lg">
@@ -42,13 +45,13 @@ export function FinalCtaSection({
             <MagneticButton
               href={siteConfig.calendlyUrl}
               external
-              variant="gold"
+              variant="primary"
             >
-              Book a Discovery Call
+              Book a discovery call
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </MagneticButton>
             <MagneticButton href="/contact" variant="ghost">
-              Send a Brief
+              Send a brief
             </MagneticButton>
           </div>
         </div>

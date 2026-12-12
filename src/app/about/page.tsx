@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { TestimonialsCarousel } from "@/components/home/TestimonialsCarousel";
-import { ParticleFieldScene } from "@/components/three/ParticleFieldScene";
 import { ConnectForm } from "@/components/ui/ConnectForm";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { UsaBadge } from "@/components/ui/UsaBadge";
@@ -17,22 +16,28 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line bg-ink py-24 sm:py-32">
-        <div className="pointer-events-none absolute inset-0">
-          <ParticleFieldScene />
-        </div>
+      <section className="relative isolate overflow-hidden border-b border-line bg-ink py-24 sm:py-32">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 -z-20"
           style={{
             background:
-              "radial-gradient(circle at 75% 25%, rgba(47, 91, 255, 0.14) 0%, rgba(7, 11, 22, 0.85) 65%)",
+              "radial-gradient(55% 60% at 80% 30%, rgba(43, 125, 240, 0.24), transparent 70%), radial-gradient(40% 40% at 10% 0%, rgba(60, 203, 240, 0.14), transparent 70%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="bg-tech-grid pointer-events-none absolute inset-0 -z-10 opacity-40"
+          style={{
+            WebkitMaskImage:
+              "radial-gradient(70% 70% at 60% 45%, #000, transparent)",
+            maskImage: "radial-gradient(70% 70% at 60% 45%, #000, transparent)",
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <UsaBadge className="mb-7" />
-          <h1 className="max-w-3xl font-display text-5xl font-medium leading-[1.04] text-ivory sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.04] tracking-[-0.03em] text-ivory sm:text-6xl lg:text-7xl">
             About Navaan
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist sm:text-lg lg:text-xl">
@@ -44,8 +49,8 @@ export default function AboutPage() {
       </section>
 
       {/* Our Story */}
-      <section className="border-b border-line bg-midnight py-20 sm:py-28">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+      <section className="border-b border-line bg-navy/45 py-20 sm:py-28">
+        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <SectionHeading
@@ -54,7 +59,7 @@ export default function AboutPage() {
               />
             </div>
 
-            <div className="lg:col-span-7 space-y-6 text-base leading-relaxed text-mist sm:text-lg">
+            <div className="space-y-6 text-base leading-relaxed text-mist sm:text-lg lg:col-span-7">
               <p>
                 Navaan was founded on a straightforward observation: ambitious
                 companies rarely stall from a lack of ideas — they stall when
@@ -82,7 +87,7 @@ export default function AboutPage() {
 
       {/* Leadership */}
       <section className="border-b border-line bg-ink py-20 sm:py-28 lg:py-32">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <SectionHeading
             eyebrow="Leadership"
             title="Hands-on partners, accountable for every mandate."
@@ -93,25 +98,31 @@ export default function AboutPage() {
             {teamMembers.map((member) => (
               <article
                 key={member.id}
-                className="group rounded-[2px] border border-line bg-midnight p-7 sm:p-9 transition-colors duration-500 hover:border-gold/50"
+                className="group rounded-[10px] border border-line bg-navy/55 p-7 backdrop-blur-md transition-colors duration-300 hover:border-cyan/50 sm:p-9"
               >
                 {/* Portrait Frame (grayscale-to-colour hover) */}
-                <div className="relative mb-7 aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-line bg-ink">
+                <div className="relative mb-7 aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-line bg-ink">
                   {member.photoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={member.photoUrl}
                       alt={`${member.name}, ${member.role}`}
-                      className="h-full w-full object-cover grayscale transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grayscale-0 group-hover:scale-[1.02]"
+                      className="h-full w-full object-cover grayscale transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] group-hover:grayscale-0"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-navy/60 via-midnight to-ink grayscale transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grayscale-0">
-                      <div className="flex h-20 w-20 items-center justify-center rounded-[2px] border border-gold/40 bg-midnight/90">
-                        <span className="font-display text-3xl tracking-widest text-gold-light">
+                    <div
+                      className="flex h-full w-full flex-col items-center justify-center grayscale transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grayscale-0"
+                      style={{
+                        background:
+                          "radial-gradient(circle at 50% 35%, rgba(43, 125, 240, 0.25), rgba(10, 19, 51, 0.9) 65%, #050A1C 100%)",
+                      }}
+                    >
+                      <div className="flex h-20 w-20 items-center justify-center rounded-[16px] border border-cyan/40 bg-ink/80">
+                        <span className="font-display text-3xl font-semibold tracking-wider text-cyan">
                           {member.initials}
                         </span>
                       </div>
-                      <span className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-mist/80">
+                      <span className="mt-4 text-[11px] font-medium uppercase tracking-wider text-mist/85">
                         TODO: Executive Portrait Placeholder
                       </span>
                     </div>
@@ -119,15 +130,15 @@ export default function AboutPage() {
                 </div>
 
                 <div className="border-b border-line pb-4">
-                  <h3 className="font-display text-3xl font-medium text-ivory">
+                  <h3 className="font-display text-3xl font-semibold text-ivory">
                     {member.name}
                   </h3>
-                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-gold-light">
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-cyan">
                     {member.role}
                   </p>
                 </div>
 
-                <p className="mt-5 text-sm sm:text-base leading-relaxed text-mist">
+                <p className="mt-5 text-sm leading-relaxed text-mist sm:text-base">
                   {member.bio}
                 </p>
 
@@ -135,7 +146,7 @@ export default function AboutPage() {
                   {member.highlights.map((item) => (
                     <li
                       key={item}
-                      className="rounded-[2px] border border-line bg-ink/70 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/85"
+                      className="rounded-full border border-line bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-ivory/90"
                     >
                       {item}
                     </li>
@@ -151,7 +162,7 @@ export default function AboutPage() {
 
       {/* Let's Connect on About */}
       <section className="border-b border-line bg-ink py-20 sm:py-28">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <SectionHeading

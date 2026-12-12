@@ -1,7 +1,7 @@
-# NAVAAN — Brand Kit ("Midnight & Champagne")
+# NAVAAN — Brand Kit (Cyan-to-Royal Blue)
 
 > **Positioning:** Founder-focused growth, brand, and marketing firm — **Registered in the USA**, serving founders worldwide.
-> **Tone:** International, institutional, restrained, and ultra-premium — closer to a private bank or global management consultancy than a traditional agency.
+> **Palette Source:** Derived directly from the official Navaan logo's cyan-to-royal-blue gradient.
 
 ---
 
@@ -9,19 +9,18 @@
 
 | Token | Value | Role |
 |---|---|---|
-| `ink` | `#070B16` | Default page background |
-| `midnight` | `#0C1226` | Elevated sections, cards, blurred sticky header |
-| `navy` | `#14204A` | Accent panels, subtle depth gradients |
-| `royal` | `#2F5BFF` | Sparse rim lighting, subtle interactive glow, 3D specular accent |
-| `gold` | `#C9A24B` | Primary accent, hairline dividers, active states, single primary CTA |
-| `gold-light` | `#E8D4A0` | Gold gradient highlight, hover accents |
-| `ivory` | `#F4EFE6` | Primary headlines, wordmark, high-contrast labels |
-| `mist` | `#9BA6BF` | Body copy, descriptions, secondary labels on dark surfaces |
-| `line` | `rgba(201, 162, 75, 0.18)` | Hairline borders (`1px`) replacing drop shadows |
+| `ink` | `#050A1C` | Deep navy page base |
+| `navy` | `#0A1333` | Elevated sections, trust strip, glass cards |
+| `cyan` | `#3CCBF0` | Gradient start, icons, focus rings, badge accents |
+| `blue` | `#2B7DF0` | Gradient midpoint, ambient hero glow |
+| `royal` | `#1A3FD1` | Gradient end, deep radial ground |
+| `white` | `#F5F8FF` | Headings, wordmark, high-contrast labels |
+| `mist` | `#9DAAC8` | Body copy, descriptions, secondary nav links |
+| `line` | `rgba(140, 180, 255, 0.16)` | Hairline borders and grid lines |
 
-### Gold Gradient
+### Brand Gradient
 ```css
-linear-gradient(135deg, #8F6F2A 0%, #C9A24B 40%, #E8D4A0 60%, #C9A24B 100%)
+linear-gradient(135deg, #3CCBF0 0%, #2B7DF0 50%, #1A3FD1 100%)
 ```
 
 ---
@@ -30,27 +29,14 @@ linear-gradient(135deg, #8F6F2A 0%, #C9A24B 40%, #E8D4A0 60%, #C9A24B 100%)
 
 | Role | Family | Weights | CSS Variable |
 |---|---|---|---|
-| Display / Headlines | **Cormorant Garamond** | `500`, `600` | `--font-display` |
-| Body / UI | **Manrope** | `400`, `500`, `600` | `--font-sans` |
-| Labels / Numerals / Badges | **IBM Plex Mono** | `500` | `--font-mono` |
-
-- `IBM Plex Mono` is always **uppercase** with wide letter-spacing (`tracking-widest` / `0.18em–0.28em`) and used sparingly for institutional badges, indices, and metrics.
+| Display / Headlines | **Sora** | `500`, `600`, `700` | `--font-sora` |
+| Body / UI | **Manrope** | `400`, `500`, `600` | `--font-manrope` |
 
 ---
 
-## 3. Rules & Guardrails
+## 3. Logo & UI Language
 
-1. **No gold body text:** Gold (`#C9A24B` / `#E8D4A0`) is reserved for lines, accents, numerals, icons, and primary CTAs — never paragraph copy.
-2. **One gold CTA per viewport:** Only one high-emphasis gold-filled CTA is visible per viewport; secondary actions use ghost/hairline styles.
-3. **Sharp geometry:** Use sharp (`0px`) or `2px` corners (`rounded-[2px]`). **Never** use pill buttons (`rounded-full`).
-4. **Hairlines over shadows:** Use `1px` `line` (`rgba(201, 162, 75, 0.18)`) borders for elevation instead of heavy drop shadows.
-5. **Grid & Whitespace:** 12-column grid, `1280px` max container width, generous vertical rhythm, dark theme by default.
-6. **Motion:** Calm, weighted easing `cubic-bezier(0.22, 1, 0.36, 1)` over `600–900ms`. Respect `prefers-reduced-motion`.
-
----
-
-## 4. Logo System (`src/components/Logo.tsx`)
-
-- **LogoMark:** Square-framed geometric `"N"` with a rising diagonal and a rotated champagne-gold diamond at the upper right, rendered in the locked gold gradient.
-- **Wordmark:** `"NAVAAN"` in `Cormorant Garamond`, `0.32em` letter-spacing, `#F4EFE6` (`ivory`).
-- **Favicon & OG:** Generated directly from the `LogoMark` geometry and Midnight & Champagne tokens via `src/app/icon.svg`, `src/app/apple-icon.tsx`, and `src/app/opengraph-image.tsx`.
+- **Logo Asset:** Official Navaan mark (`public/images/navaan-logo.jpg`) paired with the **NAVAAN** wordmark in `Sora` (`font-semibold`, `tracking-[0.26em]`, `#F5F8FF`).
+- **Buttons & Cards:** Clean `10px` radius (`rounded-[10px]`), glassmorphic surfaces (`rgba(255,255,255,0.03)` with `backdrop-blur`), and gradient primary CTAs.
+- **USA Registration Badge:** Pill badge (`rounded-full`) with cyan border (`rgba(60, 203, 240, 0.35)`) and cyan glass tint (`rgba(60, 203, 240, 0.08)`).
+- **Motion:** Calm `cubic-bezier(0.22, 1, 0.36, 1)` transitions and a 120s hero service orbit that pauses automatically under `prefers-reduced-motion: reduce`.

@@ -25,7 +25,7 @@ export default function HomePage() {
 
       {/* Why Navaan / FAQ */}
       <section className="border-b border-line bg-ink py-20 sm:py-28 lg:py-32">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
               <SectionHeading

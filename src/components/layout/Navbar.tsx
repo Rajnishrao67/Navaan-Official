@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,17 +9,7 @@ import { siteConfig } from "@/data/site";
 
 export function Navbar() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -31,25 +21,19 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        scrolled
-          ? "border-b border-line bg-midnight/88 backdrop-blur-md"
-          : "border-b border-transparent bg-ink/35 backdrop-blur-[2px]"
-      }`}
-    >
-      <div className="mx-auto flex h-20 max-w-[1280px] items-center justify-between px-5 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-line bg-ink/75 backdrop-blur-xl">
+      <div className="mx-auto flex h-[72px] w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)] items-center justify-between">
         <Link
           href="/"
-          aria-label="Navaan Home"
-          className="focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-light"
+          aria-label="Navaan home"
+          className="rounded-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan"
         >
-          <Logo size={36} />
+          <Logo size={38} />
         </Link>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-8 lg:flex"
+          className="hidden items-center gap-9 text-[15px] text-mist lg:flex"
         >
           {siteConfig.navLinks.map((item) => {
             const isActive =
@@ -60,7 +44,8 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] transition-colors duration-300 ${
+                aria-current={isActive ? "page" : undefined}
+                className={`relative py-1.5 transition-colors duration-200 ${
                   isActive ? "text-ivory" : "text-mist hover:text-ivory"
                 }`}
               >
@@ -68,33 +53,29 @@ export function Navbar() {
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-px bg-gold-gradient"
+                    className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-[2px] bg-brand-gradient"
                   />
                 )}
               </Link>
             );
           })}
-        </nav>
-
-        <div className="hidden items-center gap-4 lg:flex">
           <a
             href={siteConfig.calendlyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-[2px] border border-gold-light/60 bg-gold-gradient px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110"
+            className="inline-flex items-center justify-center rounded-[10px] bg-brand-gradient px-[18px] py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_28px_-8px_rgba(43,125,240,0.7)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-8px_rgba(60,203,240,0.6)]"
           >
-            Book a Discovery Call
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            Book a discovery call
           </a>
-        </div>
+        </nav>
 
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-line bg-midnight/80 text-ivory lg:hidden"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-ivory lg:hidden"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -107,39 +88,37 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-line bg-midnight/98 px-5 py-6 backdrop-blur-md lg:hidden"
+          className="border-t border-line bg-[#050A1C]/97 px-6 pb-6 pt-2 backdrop-blur-xl lg:hidden"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+          <nav aria-label="Mobile navigation" className="flex flex-col">
             {siteConfig.navLinks.map((item) => {
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
-                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                  : pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`border-b border-line/70 py-3.5 font-mono text-xs uppercase tracking-[0.22em] transition-colors ${
-                    isActive ? "text-gold-light" : "text-ivory/85 hover:text-ivory"
+                  className={`border-b border-line py-4 text-[17px] transition-colors ${
+                    isActive ? "font-semibold text-cyan" : "text-mist hover:text-ivory"
                   }`}
                 >
                   {item.label}
                 </Link>
               );
             })}
-          </nav>
-          <div className="mt-6">
             <a
               href={siteConfig.calendlyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-[2px] border border-gold-light/60 bg-gold-gradient px-5 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink"
+              className="mt-5 inline-flex items-center justify-center rounded-[10px] bg-brand-gradient px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_28px_-8px_rgba(43,125,240,0.7)]"
             >
-              Book a Discovery Call
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              Book a discovery call
             </a>
-          </div>
+          </nav>
         </div>
       )}
     </header>

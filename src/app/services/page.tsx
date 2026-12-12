@@ -15,8 +15,16 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="border-b border-line bg-ink py-24 sm:py-32">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+      <section className="relative isolate overflow-hidden border-b border-line bg-ink py-24 sm:py-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-20"
+          style={{
+            background:
+              "radial-gradient(50% 55% at 85% 30%, rgba(43, 125, 240, 0.24), transparent 70%)",
+          }}
+        />
+        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <UsaBadge className="mb-7" />
           <SectionHeading
             eyebrow="Practice Areas"
@@ -26,29 +34,29 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="border-b border-line bg-midnight py-20 sm:py-28">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+      <section className="border-b border-line bg-navy/40 py-20 sm:py-28">
+        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <Link
                 key={service.slug}
                 href={`/services/${service.slug}`}
-                className="group flex flex-col justify-between rounded-[2px] border border-line bg-ink/85 p-8 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-gold/60 hover:bg-navy/25"
+                className="group flex flex-col justify-between rounded-[10px] border border-line bg-ink/85 p-8 backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-cyan/55 hover:bg-navy/70"
               >
                 <div>
                   <div className="flex items-center justify-between border-b border-line pb-4">
-                    <span className="font-mono text-xs tracking-[0.24em] text-gold">
+                    <span className="font-display text-xs font-semibold tracking-wider text-cyan">
                       {service.index}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-mist group-hover:text-gold-light">
+                    <span className="text-[11px] font-medium uppercase tracking-wider text-mist transition-colors group-hover:text-cyan">
                       Practice
                     </span>
                   </div>
 
-                  <h2 className="mt-6 font-display text-2xl sm:text-3xl font-medium text-ivory">
+                  <h2 className="mt-6 font-display text-2xl font-semibold text-ivory">
                     {service.title}
                   </h2>
-                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-gold-light/90">
+                  <p className="mt-2 text-xs font-medium uppercase tracking-wider text-cyan/90">
                     {service.tagline}
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-mist">
@@ -59,11 +67,11 @@ export default function ServicesPage() {
                     {service.deliverables.slice(0, 3).map((del) => (
                       <li
                         key={del}
-                        className="flex items-center gap-2.5 text-xs text-ivory/80"
+                        className="flex items-center gap-2.5 text-xs text-ivory/85"
                       >
                         <span
                           aria-hidden="true"
-                          className="h-1 w-1 shrink-0 bg-gold"
+                          className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan"
                         />
                         <span>{del}</span>
                       </li>
@@ -72,11 +80,11 @@ export default function ServicesPage() {
                 </div>
 
                 <div className="mt-8 flex items-center justify-between border-t border-line pt-4">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ivory group-hover:text-gold-light">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-ivory transition-colors group-hover:text-cyan">
                     View Scope & Process
                   </span>
                   <ArrowRight
-                    className="h-4 w-4 text-gold transition-transform duration-500 group-hover:translate-x-1.5"
+                    className="h-4 w-4 text-cyan transition-transform duration-300 group-hover:translate-x-1.5"
                     aria-hidden="true"
                   />
                 </div>

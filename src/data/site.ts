@@ -1,8 +1,10 @@
-export interface TrustMetric {
-  value: number;
-  suffix: string;
-  label: string;
-  reviewNote?: string;
+export interface TrustStat {
+  kind: "text" | "counter";
+  icon: "shield" | "users" | "globe" | "layers";
+  title?: string;
+  count?: number;
+  suffix?: string;
+  subtitle: string;
 }
 
 export const siteConfig = {
@@ -18,11 +20,11 @@ export const siteConfig = {
   emailHref: "mailto:hello@navaan.co",
   calendlyUrl: "https://calendly.com/navaan-marketing/30min",
   announcement: {
-    primary: "A U.S.-Registered Company",
-    secondary: "Serving founders worldwide",
+    highlight: "A U.S.-registered company",
+    rest: "serving founders worldwide",
   },
   usRegistration: {
-    badge: "REGISTERED IN THE USA",
+    badge: "Registered in the USA",
     footerLine: "Registered in the USA",
     // TODO: Replace placeholders with verified U.S. corporate filing details.
     entityName: "[ENTITY NAME]",
@@ -41,23 +43,32 @@ export const siteConfig = {
     { label: "Terms & Conditions", href: "/terms-and-conditions" },
     { label: "Refund Policy", href: "/refund-policy" },
   ],
-  trustMetrics: [
+  trustStats: [
     {
-      value: 100,
+      kind: "text",
+      icon: "shield",
+      title: "Registered in the USA",
+      subtitle: "Global-ready operations",
+    },
+    {
+      kind: "counter",
+      icon: "users",
+      count: 100,
       suffix: "+",
-      label: "Clients every year",
+      subtitle: "Clients every year",
     },
     {
-      value: 50,
+      kind: "counter",
+      icon: "globe",
+      count: 50,
       suffix: "+",
-      label: "International Partners",
+      subtitle: "International partners",
     },
     {
-      // TODO(owner-review): Confirm whether "36 Qualified Experts" should remain as-is or be updated.
-      value: 36,
-      suffix: "",
-      label: "Qualified Experts",
-      reviewNote: "TODO: Owner review requested for 36 Qualified Experts figure",
+      kind: "text",
+      icon: "layers",
+      title: "360°",
+      subtitle: "Brand and growth systems",
     },
-  ] satisfies TrustMetric[],
+  ] satisfies TrustStat[],
 } as const;

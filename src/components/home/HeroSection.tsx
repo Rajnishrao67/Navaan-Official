@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Globe, ShieldCheck } from "lucide-react";
-import { HeroScene } from "@/components/three/HeroScene";
+import { ArrowRight } from "lucide-react";
+import { ServicesOrbit } from "@/components/home/ServicesOrbit";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { siteConfig } from "@/data/site";
@@ -10,57 +10,58 @@ import { brandMotion } from "@/styles/brand";
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-[calc(100vh-116px)] flex-col justify-between overflow-hidden border-b border-line bg-ink">
-      {/* 3D Interactive Monolith Backdrop */}
-      <div className="pointer-events-none absolute inset-0 lg:left-[26%]">
-        <HeroScene />
-      </div>
-
-      {/* Institutional Left-to-Right Contrast Scrim + Royal Rim Glow */}
+    <section className="relative isolate overflow-hidden bg-ink">
+      {/* Radial Cyan / Blue / Royal Glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 -z-20"
         style={{
-          background:
-            "linear-gradient(90deg, #070B16 0%, rgba(7, 11, 22, 0.92) 42%, rgba(7, 11, 22, 0.48) 74%, rgba(7, 11, 22, 0.25) 100%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 80% 25%, rgba(47, 91, 255, 0.14) 0%, rgba(47, 91, 255, 0) 52%)",
+          background: [
+            "radial-gradient(55% 55% at 82% 45%, rgba(43, 125, 240, 0.32), transparent 70%)",
+            "radial-gradient(40% 40% at 8% 0%, rgba(60, 203, 240, 0.16), transparent 70%)",
+            "radial-gradient(50% 40% at 50% 110%, rgba(26, 63, 209, 0.35), transparent 70%)",
+          ].join(", "),
         }}
       />
 
-      {/* Main Hero Content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-5 py-16 sm:px-8 lg:py-24">
-        <div className="max-w-3xl">
+      {/* Masked Architectural Grid */}
+      <div
+        aria-hidden="true"
+        className="bg-tech-grid pointer-events-none absolute inset-0 -z-10 opacity-50"
+        style={{
+          WebkitMaskImage:
+            "radial-gradient(70% 70% at 60% 45%, #000, transparent)",
+          maskImage: "radial-gradient(70% 70% at 60% 45%, #000, transparent)",
+        }}
+      />
+
+      <div className="mx-auto grid w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)] grid-cols-1 items-center gap-12 py-12 lg:min-h-[min(760px,calc(100svh-110px))] lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
+        <div>
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: brandMotion.ease }}
+            transition={{ duration: 0.55, ease: brandMotion.ease }}
             className="mb-7"
           >
             <UsaBadge />
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.1, ease: brandMotion.ease }}
-            className="font-display text-5xl font-medium leading-[1.02] tracking-[-0.015em] text-ivory sm:text-6xl lg:text-[78px]"
+            transition={{ duration: 0.75, delay: 0.08, ease: brandMotion.ease }}
+            className="font-display text-[clamp(40px,5.6vw,76px)] font-semibold leading-[1.04] tracking-[-0.03em] text-ivory"
           >
             Built to Scale.
-            <span className="block text-ivory/95">Designed to Execute.</span>
+            <br />
+            Designed to Execute.
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.22, ease: brandMotion.ease }}
-            className="mt-7 max-w-2xl text-base leading-relaxed text-mist sm:text-lg lg:text-xl"
+            transition={{ duration: 0.7, delay: 0.18, ease: brandMotion.ease }}
+            className="mt-6 max-w-[540px] text-[clamp(16px,1.5vw,19px)] leading-relaxed text-mist"
           >
             From brand and 360° marketing to performance growth, we deliver
             structured solutions that help businesses scale sustainably and
@@ -68,13 +69,13 @@ export function HeroSection() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.34, ease: brandMotion.ease }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+            transition={{ duration: 0.65, delay: 0.28, ease: brandMotion.ease }}
+            className="mt-9 flex flex-wrap gap-3.5"
           >
-            <MagneticButton href="/services" variant="gold">
-              Explore Services
+            <MagneticButton href="/services" variant="primary">
+              Explore services
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </MagneticButton>
             <MagneticButton
@@ -82,36 +83,18 @@ export function HeroSection() {
               external
               variant="ghost"
             >
-              Book a Discovery Call
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              Book a discovery call
             </MagneticButton>
           </motion.div>
         </div>
-      </div>
 
-      {/* Repeated Thin Trust Strip Anchored at Hero Base */}
-      <div className="relative z-10 border-t border-line bg-midnight/75 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-          <div className="flex items-center gap-2.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-ivory">
-              {siteConfig.usRegistration.badge}
-            </span>
-          </div>
-
-          <div className="hidden h-3 w-px bg-line sm:block" aria-hidden="true" />
-
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-mist">
-            Growth · Brand Strategy · Performance Marketing · Web Systems
-          </p>
-
-          <div className="hidden items-center gap-2 md:flex">
-            <Globe className="h-3.5 w-3.5 text-gold/80" aria-hidden="true" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-mist">
-              North America · Europe · Middle East · APAC
-            </span>
-          </div>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.85, delay: 0.15, ease: brandMotion.ease }}
+        >
+          <ServicesOrbit />
+        </motion.div>
       </div>
     </section>
   );

@@ -1,45 +1,55 @@
 "use client";
 
+import { Globe, Layers, ShieldCheck, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { siteConfig, TrustMetric } from "@/data/site";
+import { siteConfig, TrustStat } from "@/data/site";
 
-function CountUpMetric({ metric }: { metric: TrustMetric }) {
-  const [displayValue, setDisplayValue] = useState<number>(metric.value);
-  const hasAnimatedRef = useRef(false);
+const iconMap = {
+  shield: ShieldCheck,
+  users: Users,
+  globe: Globe,
+  layers: Layers,
+} as const;
+
+function StatTile({ stat }: { stat: TrustStat }) {
+  const Icon = iconMap[stat.icon];
+  const [displayCount, setDisplayCount] = useState(stat.count ?? 0);
+  const animatedRef = useRef(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (stat.kind !== "counter" || typeof stat.count !== "number") return;
     const el = ref.current;
-    if (!el || hasAnimatedRef.current) return;
+    if (!el || animatedRef.current) return;
 
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (reduced) {
-      hasAnimatedRef.current = true;
+      animatedRef.current = true;
       return;
     }
 
+    const targetCount = stat.count;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries[0]?.isIntersecting || hasAnimatedRef.current) return;
-        hasAnimatedRef.current = true;
+        if (!entries[0]?.isIntersecting || animatedRef.current) return;
+        animatedRef.current = true;
         observer.disconnect();
 
-        const duration = 900;
+        const duration = 850;
         const start = performance.now();
 
         const tick = (now: number) => {
           const progress = Math.min(1, (now - start) / duration);
-          // Calm ease-out cubic
           const eased = 1 - Math.pow(1 - progress, 3);
-          setDisplayValue(Math.round(eased * metric.value));
+          setDisplayCount(Math.round(eased * targetCount));
           if (progress < 1) {
             requestAnimationFrame(tick);
           }
         };
 
-        setDisplayValue(0);
+        setDisplayCount(0);
         requestAnimationFrame(tick);
       },
       { threshold: 0.35 }
@@ -47,19 +57,25 @@ function CountUpMetric({ metric }: { metric: TrustMetric }) {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [metric.value]);
+  }, [stat.kind, stat.count]);
 
   return (
     <div
       ref={ref}
-      className="flex flex-col justify-between gap-3 px-6 py-8 sm:px-8 lg:py-10"
+      className="flex items-center gap-4 border-t border-line px-3 py-5 first:border-t-0 md:border-l md:border-t-0 md:px-6 md:py-7 md:first:border-l-0 md:first:pl-0 [&:nth-child(2)]:border-t-0 [&:nth-child(odd)]:border-l-0 md:[&:nth-child(odd)]:border-l md:[&:nth-child(1)]:border-l-0"
     >
-      <div className="font-display text-5xl font-medium tracking-tight text-gold sm:text-6xl">
-        {displayValue}
-        <span className="text-gold-light">{metric.suffix}</span>
-      </div>
-      <div className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-ivory/90">
-        {metric.label}
+      <Icon
+        className="h-[26px] w-[26px] shrink-0 text-cyan"
+        strokeWidth={1.7}
+        aria-hidden="true"
+      />
+      <div>
+        <b className="block font-display text-[19px] font-semibold tracking-[-0.01em] text-ivory sm:text-[22px]">
+          {stat.kind === "counter"
+            ? `${displayCount}${stat.suffix ?? ""}`
+            : stat.title}
+        </b>
+        <small className="text-sm text-mist">{stat.subtitle}</small>
       </div>
     </div>
   );
@@ -68,13 +84,13 @@ function CountUpMetric({ metric }: { metric: TrustMetric }) {
 export function TrustStrip() {
   return (
     <section
-      aria-label="Firm scale and track record"
-      className="border-b border-line bg-midnight"
+      aria-label="Firm scale and U.S. registration"
+      className="border-y border-line bg-navy/55 backdrop-blur-sm"
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0 border-x border-line">
-          {siteConfig.trustMetrics.map((metric) => (
-            <CountUpMetric key={metric.label} metric={metric} />
+      <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
+        <div className="grid grid-cols-2 lg:grid-cols-4">
+          {siteConfig.trustStats.map((stat) => (
+            <StatTile key={stat.subtitle} stat={stat} />
           ))}
         </div>
       </div>

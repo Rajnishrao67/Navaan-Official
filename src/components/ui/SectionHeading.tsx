@@ -22,20 +22,23 @@ export function SectionHeading({
   return (
     <div className={`max-w-3xl ${alignment} ${className}`.trim()}>
       <div
-        className={`inline-flex items-center gap-3 mb-4 ${
+        className={`mb-4 inline-flex items-center gap-2.5 ${
           align === "center" ? "justify-center" : ""
         }`}
       >
-        <span className="h-px w-7 bg-gold/60" aria-hidden="true" />
-        <span className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-gold-light">
+        <span
+          className="h-[2px] w-6 rounded-full bg-brand-gradient"
+          aria-hidden="true"
+        />
+        <span className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
           {eyebrow}
         </span>
       </div>
-      <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.08] tracking-[-0.01em] text-ivory">
+      <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-ivory sm:text-4xl lg:text-[46px]">
         {title}
       </h2>
       {description && (
-        <p className="mt-5 text-base sm:text-lg leading-relaxed text-mist">
+        <p className="mt-5 text-base leading-relaxed text-mist sm:text-lg">
           {description}
         </p>
       )}

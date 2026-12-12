@@ -14,7 +14,7 @@ const approachPillars = [
   {
     index: "02",
     title: "Brand & Performance Unified",
-    body: "High-craft identity, founder authority, web engineering, and paid acquisition operate inside one cadence — eliminating the handoff friction between creative and revenue teams.",
+    body: "High-craft identity, founder authority, web engineering, and paid demand operate inside one cadence — eliminating handoff friction between creative and revenue teams.",
   },
   {
     index: "03",
@@ -33,15 +33,15 @@ export function IntegratedApproach() {
 
     const ctx = gsap.context(() => {
       gsap.from("[data-approach-reveal]", {
-        y: 26,
+        y: 24,
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.14,
+        duration: 0.8,
+        stagger: 0.12,
         ease: "power3.out",
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 75%",
+          start: "top 78%",
           once: true,
         },
       });
@@ -55,7 +55,7 @@ export function IntegratedApproach() {
       ref={sectionRef}
       className="border-b border-line bg-ink py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+      <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5" data-approach-reveal>
             <SectionHeading
@@ -64,8 +64,8 @@ export function IntegratedApproach() {
               description="Disjointed vendors create disjointed perception. Navaan replaces fragmented retainers with a single growth architecture spanning brand positioning, executive presence, web systems, and measurable demand."
             />
 
-            <div className="mt-10 border-t border-line pt-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold-light">
+            <div className="mt-10 rounded-[10px] border border-line bg-navy/50 p-6">
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
                 Operating Standard
               </p>
               <p className="mt-2.5 text-sm leading-relaxed text-mist">
@@ -84,15 +84,15 @@ export function IntegratedApproach() {
                   className="grid grid-cols-1 gap-4 py-8 sm:grid-cols-12 sm:gap-6"
                 >
                   <div className="sm:col-span-2">
-                    <span className="font-mono text-xs uppercase tracking-[0.24em] text-gold">
+                    <span className="font-display text-sm font-semibold tracking-wider text-cyan">
                       {pillar.index}
                     </span>
                   </div>
-                  <div className="sm:col-span-10 space-y-2.5">
-                    <h3 className="font-display text-2xl sm:text-3xl font-medium text-ivory">
+                  <div className="space-y-2.5 sm:col-span-10">
+                    <h3 className="font-display text-2xl font-semibold text-ivory">
                       {pillar.title}
                     </h3>
-                    <p className="text-sm sm:text-base leading-relaxed text-mist">
+                    <p className="text-sm leading-relaxed text-mist sm:text-base">
                       {pillar.body}
                     </p>
                   </div>

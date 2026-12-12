@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ReactNode, useRef, useState } from "react";
 
-type Variant = "gold" | "ghost";
+type Variant = "primary" | "ghost";
 
 interface MagneticButtonProps {
   children: ReactNode;
@@ -21,7 +21,7 @@ export function MagneticButton({
   children,
   href,
   external = false,
-  variant = "gold",
+  variant = "primary",
   className = "",
   onClick,
   type = "button",
@@ -41,8 +41,8 @@ export function MagneticButton({
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const relX = (e.clientX - rect.left - rect.width / 2) * 0.14;
-    const relY = (e.clientY - rect.top - rect.height / 2) * 0.18;
+    const relX = (e.clientX - rect.left - rect.width / 2) * 0.12;
+    const relY = (e.clientY - rect.top - rect.height / 2) * 0.16;
     setOffset({ x: relX, y: relY });
   };
 
@@ -51,12 +51,12 @@ export function MagneticButton({
   };
 
   const baseStyles =
-    "inline-flex items-center justify-center gap-2.5 rounded-[2px] px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.18em] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-light disabled:opacity-50 disabled:pointer-events-none";
+    "inline-flex items-center justify-center gap-2.5 rounded-[10px] px-6 py-3.5 text-[15px] font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan disabled:opacity-50 disabled:pointer-events-none";
 
   const variantStyles =
-    variant === "gold"
-      ? "bg-gold-gradient text-ink hover:brightness-110 border border-gold-light/60"
-      : "bg-midnight/60 text-ivory border border-gold/30 hover:border-gold-light/70 hover:bg-navy/50";
+    variant === "primary"
+      ? "bg-brand-gradient text-white border border-transparent shadow-[0_8px_28px_-8px_rgba(43,125,240,0.7)] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-8px_rgba(60,203,240,0.6)]"
+      : "border border-line bg-white/[0.03] text-ivory hover:bg-white/[0.08] hover:border-cyan/45";
 
   const combined = `${baseStyles} ${variantStyles} ${className}`.trim();
 
@@ -64,8 +64,8 @@ export function MagneticButton({
     transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
     transition:
       offset.x === 0 && offset.y === 0
-        ? "transform 600ms cubic-bezier(0.22, 1, 0.36, 1)"
-        : "transform 160ms ease-out",
+        ? "transform 500ms cubic-bezier(0.22, 1, 0.36, 1)"
+        : "transform 140ms ease-out",
   };
 
   if (href) {

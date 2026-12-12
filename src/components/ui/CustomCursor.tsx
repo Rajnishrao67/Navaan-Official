@@ -48,8 +48,8 @@ export function CustomCursor() {
       <div
         className={`-translate-x-1/2 -translate-y-1/2 rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           hoverInteractive
-            ? "h-10 w-10 border-gold-light/70 bg-gold/10"
-            : "h-6 w-6 border-gold/45 bg-transparent"
+            ? "h-10 w-10 border-cyan/70 bg-cyan/10"
+            : "h-6 w-6 border-cyan/40 bg-transparent"
         }`}
       />
     </div>

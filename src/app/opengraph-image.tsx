@@ -1,10 +1,17 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "NAVAAN — Built to Scale. Designed to Execute.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const logoBuffer = await readFile(
+    path.join(process.cwd(), "public", "images", "navaan-logo.jpg")
+  );
+  const dataUri = `data:image/jpeg;base64,${logoBuffer.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -12,13 +19,13 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           background:
-            "radial-gradient(circle at 75% 25%, rgba(47, 91, 255, 0.16) 0%, #0C1226 42%, #070B16 100%)",
+            "radial-gradient(circle at 82% 45%, rgba(43, 125, 240, 0.34), transparent 65%), radial-gradient(circle at 10% 0%, rgba(60, 203, 240, 0.18), transparent 55%), #050A1C",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          border: "1px solid rgba(201, 162, 75, 0.28)",
-          color: "#F4EFE6",
+          border: "1px solid rgba(140, 180, 255, 0.22)",
+          color: "#F5F8FF",
         }}
       >
         <div
@@ -28,51 +35,21 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-            <svg width="56" height="56" viewBox="0 0 48 48" fill="none">
-              <defs>
-                <linearGradient
-                  id="ogGold"
-                  x1="0"
-                  y1="0"
-                  x2="48"
-                  y2="48"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop offset="0" stopColor="#8F6F2A" />
-                  <stop offset="0.45" stopColor="#E8D4A0" />
-                  <stop offset="1" stopColor="#C9A24B" />
-                </linearGradient>
-              </defs>
-              <rect
-                x="1"
-                y="1"
-                width="46"
-                height="46"
-                stroke="url(#ogGold)"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M13 36V12L35 36V12"
-                stroke="url(#ogGold)"
-                strokeWidth="2.5"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-              />
-              <rect
-                x="33"
-                y="8"
-                width="5"
-                height="5"
-                transform="rotate(45 35.5 10.5)"
-                fill="url(#ogGold)"
-              />
-            </svg>
+          <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={dataUri}
+              alt=""
+              width={56}
+              height={56}
+              style={{ borderRadius: "14px" }}
+            />
             <span
               style={{
-                fontSize: "28px",
-                letterSpacing: "0.34em",
-                color: "#F4EFE6",
+                fontSize: "24px",
+                fontWeight: 600,
+                letterSpacing: "0.26em",
+                color: "#F5F8FF",
               }}
             >
               NAVAAN
@@ -83,15 +60,16 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               alignItems: "center",
-              border: "1px solid rgba(201, 162, 75, 0.4)",
-              background: "rgba(12, 18, 38, 0.8)",
-              padding: "10px 18px",
-              fontSize: "14px",
-              letterSpacing: "0.22em",
-              color: "#E8D4A0",
+              borderRadius: "999px",
+              border: "1px solid rgba(60, 203, 240, 0.4)",
+              background: "rgba(60, 203, 240, 0.1)",
+              padding: "10px 20px",
+              fontSize: "15px",
+              fontWeight: 600,
+              color: "#3CCBF0",
             }}
           >
-            REGISTERED IN THE USA
+            Registered in the USA
           </div>
         </div>
 
@@ -99,9 +77,11 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "68px",
+              fontWeight: 600,
               lineHeight: 1.05,
-              color: "#F4EFE6",
-              maxWidth: "900px",
+              letterSpacing: "-0.03em",
+              color: "#F5F8FF",
+              maxWidth: "880px",
             }}
           >
             Built to Scale. Designed to Execute.
@@ -109,13 +89,13 @@ export default function OpenGraphImage() {
           <div
             style={{
               fontSize: "24px",
-              lineHeight: 1.45,
-              color: "#9BA6BF",
+              lineHeight: 1.5,
+              color: "#9DAAC8",
               maxWidth: "820px",
             }}
           >
-            Founder-focused growth, brand, and 360° marketing — operated as one
-            integrated system for businesses worldwide.
+            From brand and 360° marketing to performance growth, we deliver
+            structured solutions that help businesses scale sustainably.
           </div>
         </div>
 
@@ -124,15 +104,15 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid rgba(201, 162, 75, 0.22)",
+            borderTop: "1px solid rgba(140, 180, 255, 0.18)",
             paddingTop: "24px",
             fontSize: "16px",
-            letterSpacing: "0.18em",
-            color: "#C9A24B",
+            letterSpacing: "0.14em",
+            color: "#3CCBF0",
           }}
         >
           <span>GROWTH · BRAND · PERFORMANCE</span>
-          <span>NAVAAN.CO</span>
+          <span style={{ color: "#9DAAC8" }}>NAVAAN.CO</span>
         </div>
       </div>
     ),

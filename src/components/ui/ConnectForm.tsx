@@ -15,7 +15,10 @@ export const contactSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(10, "Please share a few details about your goals (min 10 characters)."),
+    .min(
+      10,
+      "Please share a few details about your goals (min 10 characters)."
+    ),
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
@@ -37,9 +40,9 @@ export function ConnectForm({
     message: "",
   });
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
-    "idle"
-  );
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
   const [serverMessage, setServerMessage] = useState("");
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -98,15 +101,15 @@ export function ConnectForm({
   };
 
   const inputBase =
-    "w-full rounded-[2px] border border-line bg-ink/85 px-4 py-3 text-sm text-ivory placeholder:text-mist/50 transition-colors duration-300 focus:border-gold-light focus:outline-none";
+    "w-full rounded-[10px] border border-line bg-ink/85 px-4 py-3 text-sm text-ivory placeholder:text-mist/50 transition-colors duration-200 focus:border-cyan focus:outline-none";
 
   return (
-    <div className="rounded-[2px] border border-line bg-midnight p-7 sm:p-10">
+    <div className="rounded-[10px] border border-line bg-navy/70 p-7 backdrop-blur-md sm:p-10">
       <div className="mb-8 border-b border-line pb-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-gold-light">
+        <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
           Direct Inquiry
         </p>
-        <h3 className="mt-2 font-display text-3xl font-medium text-ivory">
+        <h3 className="mt-2 font-display text-2xl font-semibold text-ivory sm:text-3xl">
           {heading}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-mist">{subtext}</p>
@@ -115,11 +118,11 @@ export function ConnectForm({
       {status === "success" ? (
         <div
           role="status"
-          className="rounded-[2px] border border-gold/40 bg-ink/80 p-6 space-y-3"
+          className="space-y-3 rounded-[10px] border border-cyan/40 bg-ink/80 p-6"
         >
           <div className="flex items-center gap-3 text-ivory">
-            <CheckCircle2 className="h-5 w-5 text-gold" aria-hidden="true" />
-            <span className="font-display text-2xl font-medium">
+            <CheckCircle2 className="h-5 w-5 text-cyan" aria-hidden="true" />
+            <span className="font-display text-xl font-semibold">
               Inquiry Received
             </span>
           </div>
@@ -127,7 +130,7 @@ export function ConnectForm({
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="pt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-gold-light hover:text-ivory"
+            className="pt-2 text-xs font-semibold uppercase tracking-wider text-cyan hover:text-ivory"
           >
             Send another message
           </button>
@@ -138,7 +141,7 @@ export function ConnectForm({
             <div>
               <label
                 htmlFor="connect-name"
-                className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-ivory/90"
+                className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ivory/90"
               >
                 Name
               </label>
@@ -156,14 +159,14 @@ export function ConnectForm({
                 className={inputBase}
               />
               {errors.name && (
-                <p className="mt-1.5 text-xs text-gold-light">{errors.name}</p>
+                <p className="mt-1.5 text-xs text-cyan">{errors.name}</p>
               )}
             </div>
 
             <div>
               <label
                 htmlFor="connect-email"
-                className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-ivory/90"
+                className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ivory/90"
               >
                 Email
               </label>
@@ -181,7 +184,7 @@ export function ConnectForm({
                 className={inputBase}
               />
               {errors.email && (
-                <p className="mt-1.5 text-xs text-gold-light">{errors.email}</p>
+                <p className="mt-1.5 text-xs text-cyan">{errors.email}</p>
               )}
             </div>
           </div>
@@ -189,7 +192,7 @@ export function ConnectForm({
           <div>
             <label
               htmlFor="connect-subject"
-              className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-ivory/90"
+              className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ivory/90"
             >
               Subject
             </label>
@@ -206,14 +209,14 @@ export function ConnectForm({
               className={inputBase}
             />
             {errors.subject && (
-              <p className="mt-1.5 text-xs text-gold-light">{errors.subject}</p>
+              <p className="mt-1.5 text-xs text-cyan">{errors.subject}</p>
             )}
           </div>
 
           <div>
             <label
               htmlFor="connect-message"
-              className="mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-ivory/90"
+              className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ivory/90"
             >
               Message
             </label>
@@ -230,14 +233,14 @@ export function ConnectForm({
               className={inputBase}
             />
             {errors.message && (
-              <p className="mt-1.5 text-xs text-gold-light">{errors.message}</p>
+              <p className="mt-1.5 text-xs text-cyan">{errors.message}</p>
             )}
           </div>
 
           {status === "error" && serverMessage && (
             <p
               role="alert"
-              className="rounded-[2px] border border-gold/40 bg-ink/80 px-4 py-3 text-xs text-gold-light"
+              className="rounded-[10px] border border-cyan/40 bg-ink/80 px-4 py-3 text-xs text-cyan"
             >
               {serverMessage}
             </p>
@@ -246,7 +249,7 @@ export function ConnectForm({
           <div className="pt-2">
             <MagneticButton
               type="submit"
-              variant="gold"
+              variant="primary"
               disabled={status === "submitting"}
             >
               {status === "submitting" ? "Sending Brief..." : "Submit Inquiry"}

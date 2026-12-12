@@ -12,7 +12,8 @@ export function ScrollProgressBar() {
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      const pct =
+        docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
       setProgress(pct);
     };
 
@@ -38,7 +39,7 @@ export function ScrollProgressBar() {
       className="pointer-events-none fixed left-0 top-0 z-[80] h-[2px] w-full bg-transparent"
     >
       <div
-        className="h-full origin-left bg-gold-gradient"
+        className="h-full origin-left bg-brand-gradient"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>
