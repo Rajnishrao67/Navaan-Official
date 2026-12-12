@@ -79,39 +79,39 @@ const orbitServices = [
 export function ServicesOrbit() {
   return (
     <div
-      className="relative mx-auto aspect-square w-[min(100%,540px)]"
+      className="relative mx-auto aspect-square w-[min(100%,540px)] [contain:layout_style]"
       aria-label="Navaan services"
     >
-      {/* Two Translucent Floating Glass Orbs */}
+      {/* Two Translucent Floating Glass Orbs (no backdrop-blur on moving layers for 60fps scroll) */}
       <div
         aria-hidden="true"
-        className="animate-orb pointer-events-none absolute -right-[12%] -top-[6%] aspect-square w-[34%] rounded-full border border-white/[0.18] backdrop-blur-[10px]"
+        className="animate-orb pointer-events-none absolute -right-[12%] -top-[6%] aspect-square w-[34%] rounded-full border border-white/[0.16] will-change-transform"
         style={{
           background:
-            "linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02))",
+            "radial-gradient(circle at 30% 25%, rgba(255,255,255,0.22), rgba(60,203,240,0.08) 45%, rgba(10,19,51,0.35) 100%)",
           boxShadow:
-            "inset 0 1px 0 rgba(255,255,255,0.25), 0 30px 60px -30px rgba(0,0,0,0.6)",
+            "inset 0 1px 0 rgba(255,255,255,0.28), 0 24px 48px -26px rgba(0,0,0,0.55)",
         }}
       />
       <div
         aria-hidden="true"
-        className="animate-orb pointer-events-none absolute -left-[10%] bottom-[2%] aspect-square w-[20%] rounded-full border border-white/[0.18] backdrop-blur-[10px]"
+        className="animate-orb pointer-events-none absolute -left-[10%] bottom-[2%] aspect-square w-[20%] rounded-full border border-white/[0.16] will-change-transform"
         style={{
           animationDelay: "-4s",
           background:
-            "linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02))",
+            "radial-gradient(circle at 30% 25%, rgba(255,255,255,0.2), rgba(43,125,240,0.09) 50%, rgba(10,19,51,0.35) 100%)",
           boxShadow:
-            "inset 0 1px 0 rgba(255,255,255,0.25), 0 30px 60px -30px rgba(0,0,0,0.6)",
+            "inset 0 1px 0 rgba(255,255,255,0.25), 0 20px 40px -24px rgba(0,0,0,0.55)",
         }}
       />
 
-      {/* Lighter Area Behind the Icon Ring */}
+      {/* Lighter Area Behind the Icon Ring (pure radial gradient, no expensive filter:blur) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[22%] rounded-full blur-[30px]"
+        className="pointer-events-none absolute inset-[14%] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(43, 125, 240, 0.2), transparent 70%)",
+            "radial-gradient(circle, rgba(43, 125, 240, 0.22) 0%, rgba(60, 203, 240, 0.08) 42%, transparent 72%)",
         }}
       />
 
@@ -129,8 +129,8 @@ export function ServicesOrbit() {
         className="pointer-events-none absolute inset-[31%] rounded-full border border-line"
       />
 
-      {/* Rotating Ring of 7 Service Glass Tiles */}
-      <div className="animate-orbit absolute inset-0">
+      {/* Rotating Ring of 7 Service Glass Tiles (GPU-composited layer) */}
+      <div className="animate-orbit absolute inset-0 will-change-transform">
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox="0 0 100 100"
@@ -157,14 +157,14 @@ export function ServicesOrbit() {
             style={{ left, top }}
             className="group absolute -translate-x-1/2 -translate-y-1/2 focus-visible:outline-none"
           >
-            <div className="animate-orbit-reverse flex flex-col items-center gap-2">
+            <div className="animate-orbit-reverse flex flex-col items-center gap-2 will-change-transform">
               <div
-                className="grid aspect-square w-[clamp(46px,9vw,60px)] place-items-center rounded-[16px] border border-line text-cyan backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-cyan/60 group-focus-visible:ring-2 group-focus-visible:ring-cyan"
+                className="grid aspect-square w-[clamp(46px,9vw,60px)] place-items-center rounded-[16px] border border-white/[0.16] text-cyan transition-all duration-300 group-hover:scale-105 group-hover:border-cyan/60 group-focus-visible:ring-2 group-focus-visible:ring-cyan"
                 style={{
                   background:
-                    "linear-gradient(160deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03))",
+                    "linear-gradient(160deg, rgba(32,56,118,0.88), rgba(10,19,51,0.92))",
                   boxShadow:
-                    "0 14px 34px -14px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.12)",
+                    "0 12px 28px -12px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.16)",
                 }}
               >
                 <Icon

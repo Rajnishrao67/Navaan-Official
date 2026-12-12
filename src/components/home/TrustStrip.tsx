@@ -86,7 +86,7 @@ export function TrustStrip() {
   return (
     <section
       aria-label="Firm scale and U.S. registration"
-      className="border-y border-line bg-navy/55 backdrop-blur-sm"
+      className="border-y border-line bg-[#0A1333]/90"
     >
       <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
         <div className="grid grid-cols-2 lg:grid-cols-4">

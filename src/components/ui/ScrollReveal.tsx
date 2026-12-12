@@ -16,21 +16,20 @@ interface ScrollRevealProps {
 export function ScrollReveal({
   children,
   delay = 0,
-  y = 26,
-  duration = 0.78,
+  y = 24,
+  duration = 0.68,
   immediate = false,
   className = "",
 }: ScrollRevealProps) {
+  // Pure transform + opacity (GPU-composited, avoids per-frame filter:blur repaints during scroll)
   const hidden = {
     opacity: 0,
     y,
-    filter: "blur(6px)",
   };
 
   const visible = {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
   };
 
   const transition = {
@@ -56,7 +55,7 @@ export function ScrollReveal({
     <motion.div
       initial={hidden}
       whileInView={visible}
-      viewport={{ once: true, margin: "0px 0px -48px 0px" }}
+      viewport={{ once: true, margin: "0px 0px -40px 0px" }}
       transition={transition}
       className={className}
     >

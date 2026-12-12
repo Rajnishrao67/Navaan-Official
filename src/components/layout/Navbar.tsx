@@ -33,8 +33,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-transparent pt-3">
       <div
-        className={`relative mx-auto flex h-[60px] lg:h-[64px] w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)] items-center justify-between rounded-[16px] border border-white/[0.14] pl-[18px] pr-3 backdrop-blur-[22px] backdrop-saturate-[160%] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_18px_50px_-20px_rgba(0,0,0,0.6)] ${
-          scrolled ? "bg-[#0A1333]/[0.86]" : "bg-[#0A1333]/[0.55]"
+        className={`relative mx-auto flex h-[60px] lg:h-[64px] w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)] items-center justify-between rounded-[16px] border border-white/[0.14] pl-[18px] pr-3 backdrop-blur-md transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_18px_50px_-20px_rgba(0,0,0,0.6)] ${
+          scrolled ? "bg-[#0A1333]/[0.88]" : "bg-[#0A1333]/[0.62]"
         }`}
       >
         <Link

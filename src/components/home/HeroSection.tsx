@@ -11,11 +11,11 @@ import { brandMotion } from "@/styles/brand";
 
 export function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-ink pb-10">
-      {/* Deep Navy Gradient with Soft Blue & Cyan Light */}
+    <section className="relative isolate overflow-hidden bg-ink pb-10 [contain:layout_paint]">
+      {/* Deep Navy Gradient with Soft Blue & Cyan Light (GPU-promoted static layer) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20"
+        className="pointer-events-none absolute inset-0 -z-20 transform-gpu"
         style={{
           background: [
             "radial-gradient(50% 55% at 78% 42%, rgba(43, 125, 240, 0.3), transparent 70%)",
@@ -29,7 +29,7 @@ export function HeroSection() {
       {/* Faint Fine 72px Architectural Grid */}
       <div
         aria-hidden="true"
-        className="bg-fine-grid pointer-events-none absolute inset-0 -z-10 opacity-50"
+        className="bg-fine-grid pointer-events-none absolute inset-0 -z-10 transform-gpu opacity-50"
         style={{
           WebkitMaskImage:
             "radial-gradient(70% 70% at 60% 45%, #000, transparent)",
@@ -40,18 +40,18 @@ export function HeroSection() {
       <div className="mx-auto grid w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)] grid-cols-1 items-center gap-12 py-12 lg:min-h-[min(760px,calc(100svh-110px))] lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
         <div>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: brandMotion.ease }}
+            transition={{ duration: 0.6, ease: brandMotion.ease }}
             className="mb-7"
           >
             <UsaBadge />
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 26 }}
+            initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.1, ease: brandMotion.ease }}
+            transition={{ duration: 0.75, delay: 0.08, ease: brandMotion.ease }}
             className="font-display text-[clamp(40px,5.6vw,76px)] font-semibold leading-[1.04] tracking-[-0.03em] text-ivory"
           >
             Built to Scale.
@@ -60,9 +60,9 @@ export function HeroSection() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 22 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: brandMotion.ease }}
+            transition={{ duration: 0.7, delay: 0.16, ease: brandMotion.ease }}
             className="mt-6 max-w-[540px] text-[clamp(16px,1.5vw,19px)] leading-relaxed text-mist"
           >
             From brand and 360° marketing to performance growth, we deliver
@@ -71,9 +71,9 @@ export function HeroSection() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.3, ease: brandMotion.ease }}
+            transition={{ duration: 0.65, delay: 0.24, ease: brandMotion.ease }}
             className="mt-9 flex flex-wrap gap-3.5"
           >
             <MagneticButton href="#services" variant="primary">
@@ -96,7 +96,7 @@ export function HeroSection() {
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.0, delay: 0.2, ease: brandMotion.ease }}
+          transition={{ duration: 0.85, delay: 0.15, ease: brandMotion.ease }}
         >
           <ServicesOrbit />
         </motion.div>

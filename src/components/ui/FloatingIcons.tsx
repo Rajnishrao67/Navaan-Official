@@ -60,10 +60,10 @@ export function FloatingIcons({ icons, light = false }: FloatingIconsProps) {
               animationDuration: pos.duration,
               animationDelay: `${-idx * 1.7}s`,
             }}
-            className={`animate-chip-float absolute grid aspect-square w-[54px] place-items-center rounded-[16px] backdrop-blur-md opacity-55 ${
+            className={`animate-chip-float absolute grid aspect-square w-[54px] place-items-center rounded-[16px] will-change-transform opacity-55 ${
               light
-                ? "border border-white bg-white/75 text-royal shadow-[0_18px_40px_-16px_rgba(26,63,209,0.4)]"
-                : "border border-white/[0.14] bg-gradient-to-br from-white/[0.14] to-white/[0.03] text-cyan shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)]"
+                ? "border border-white bg-white/90 text-royal shadow-[0_18px_40px_-16px_rgba(26,63,209,0.35)]"
+                : "border border-white/[0.14] bg-gradient-to-br from-[#192B63] to-[#0A1333] text-cyan shadow-[0_18px_40px_-16px_rgba(0,0,0,0.6)]"
             }`}
           >
             <Icon className="h-6 w-6" strokeWidth={1.7} />

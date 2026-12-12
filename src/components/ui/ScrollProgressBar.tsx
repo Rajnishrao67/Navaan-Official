@@ -1,20 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export function ScrollProgressBar() {
-  const [progress, setProgress] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let rafId = 0;
 
     const update = () => {
+      if (!barRef.current) return;
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       const pct =
         docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-      setProgress(pct);
+      barRef.current.style.transform = `scaleX(${pct})`;
     };
 
     const onScroll = () => {
@@ -39,8 +40,9 @@ export function ScrollProgressBar() {
       className="pointer-events-none fixed left-0 top-0 z-[80] h-[2px] w-full bg-transparent"
     >
       <div
-        className="h-full origin-left bg-brand-gradient"
-        style={{ transform: `scaleX(${progress})` }}
+        ref={barRef}
+        className="h-full origin-left bg-brand-gradient will-change-transform"
+        style={{ transform: "scaleX(0)" }}
       />
     </div>
   );
