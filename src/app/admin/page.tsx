@@ -4,13 +4,16 @@ import { cookies } from "next/headers";
 import { Suspense } from "react";
 import { AdminLoginPanel } from "@/components/admin/AdminLoginPanel";
 import { UsaBadge } from "@/components/ui/UsaBadge";
+import { buildPageMetadata } from "@/lib/seo";
 import { isSanityConfigured, sanityEnv } from "@/sanity/env";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Admin Login",
-  description: "Authorized administration login for Navaan editorial and CMS operations.",
-  robots: { index: false, follow: false },
-};
+  description:
+    "Authorized administration login for Navaan editorial and CMS operations.",
+  path: "/admin",
+  noIndex: true,
+});
 
 async function AdminAuthContent() {
   const cookieStore = await cookies();

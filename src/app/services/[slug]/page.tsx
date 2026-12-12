@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+import { BreadcrumbJsonLd, ServiceJsonLd } from "@/components/seo/StructuredData";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { getServiceBySlug, services } from "@/data/services";
 import { siteConfig } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -24,10 +26,11 @@ export async function generateMetadata({
     return { title: "Service Not Found" };
   }
 
-  return {
+  return buildPageMetadata({
     title: service.title,
     description: `${service.title} — ${service.tagline}. ${service.summary}`,
-  };
+    path: `/services/${service.slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -46,6 +49,14 @@ export default async function ServiceDetailPage({
 
   return (
     <>
+      <ServiceJsonLd service={service} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: service.title, path: `/services/${service.slug}` },
+        ]}
+      />
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-ink pb-24 pt-16 sm:pb-32 sm:pt-24">
         <div

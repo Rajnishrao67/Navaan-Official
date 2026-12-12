@@ -1,0 +1,36 @@
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/data/site";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "NAVAAN — Built to Scale. Designed to Execute.",
+    short_name: "NAVAAN",
+    description: siteConfig.description,
+    start_url: "/",
+    display: "standalone",
+    background_color: "#050A1C",
+    theme_color: "#050A1C",
+    icons: [
+      {
+        src: "/favicon-16x16.png",
+        sizes: "16x16",
+        type: "image/png",
+      },
+      {
+        src: "/favicon-32x32.png",
+        sizes: "32x32",
+        type: "image/png",
+      },
+      {
+        src: "/icon-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        src: "/icon-512x512.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
+  };
+}

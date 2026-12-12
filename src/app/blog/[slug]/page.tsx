@@ -5,8 +5,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortableTextRenderer } from "@/components/blog/PortableTextRenderer";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/seo/StructuredData";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { UsaBadge } from "@/components/ui/UsaBadge";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   getAllBlogPosts,
   getAllBlogSlugs,
@@ -30,10 +32,14 @@ export async function generateMetadata({
     return { title: "Article Not Found" };
   }
 
-  return {
+  return buildPageMetadata({
     title: post.seoTitle ?? post.title,
     description: post.seoDescription ?? post.excerpt,
-  };
+    path: `/blog/${post.slug}`,
+    type: "article",
+    publishedTime: post.publishedAt,
+    authors: post.author?.name ? [post.author.name] : undefined,
+  });
 }
 
 function formatFullDate(dateString: string): string {
@@ -67,6 +73,14 @@ export default async function BlogPostPage({
 
   return (
     <>
+      <BlogPostingJsonLd post={post} imageUrl={coverUrl} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ]}
+      />
       <section className="relative isolate overflow-hidden bg-ink pb-24 pt-16 sm:pb-32 sm:pt-24">
         <div
           aria-hidden="true"

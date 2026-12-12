@@ -1,22 +1,41 @@
 import type { Metadata } from "next";
 import { BlogCatalog } from "@/components/blog/BlogCatalog";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/StructuredData";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { UsaBadge } from "@/components/ui/UsaBadge";
+import { siteConfig } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 import { getAllBlogPosts } from "@/sanity/lib/client";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Journal & Insights",
   description:
     "Executive perspectives from Navaan on founder personal branding, integrated growth architecture, performance marketing, and high-trust web systems.",
-};
+  path: "/blog",
+});
 
 export default async function BlogPage() {
   const { posts, source } = await getAllBlogPosts();
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+        ]}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          name: "NAVAAN Journal",
+          url: `${siteConfig.siteUrl}/blog`,
+          publisher: { "@id": `${siteConfig.siteUrl}/#organization` },
+        }}
+      />
       <section className="relative isolate overflow-hidden bg-ink pb-24 pt-20 sm:pb-32 sm:pt-28">
         <div
           aria-hidden="true"

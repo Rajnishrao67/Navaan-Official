@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPageShell } from "@/components/layout/LegalPageShell";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Accessibility Statement",
-  description: "Digital accessibility commitment and WCAG AA standards for Navaan.",
-};
+  description:
+    "Digital accessibility commitment and WCAG AA standards for Navaan.",
+  path: "/accessibility-statement",
+});
 
 export default function AccessibilityStatementPage() {
   return (

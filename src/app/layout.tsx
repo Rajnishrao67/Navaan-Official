@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope, Sora } from "next/font/google";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
@@ -24,8 +24,16 @@ const manrope = Manrope({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#050A1C",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
+  applicationName: "NAVAAN",
   title: {
     default: "NAVAAN | Built to Scale. Designed to Execute.",
     template: "%s | NAVAAN",
@@ -36,6 +44,7 @@ export const metadata: Metadata = {
     "growth firm",
     "founder branding",
     "personal branding",
+    "social media management",
     "performance marketing",
     "brand design",
     "enterprise branding",
@@ -43,6 +52,25 @@ export const metadata: Metadata = {
     "email marketing",
     "U.S. registered marketing consultancy",
   ],
+  authors: [{ name: "NAVAAN", url: siteConfig.siteUrl }],
+  creator: "NAVAAN",
+  publisher: "NAVAAN",
+  category: "Marketing & Growth Consultancy",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon.png", sizes: "48x48", type: "image/png" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -59,6 +87,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 

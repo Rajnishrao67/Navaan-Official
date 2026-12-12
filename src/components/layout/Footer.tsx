@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer className="section-stacked bg-ink pb-9 pt-20">
       <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
-        <div className="grid grid-cols-1 gap-12 border-b border-line pb-10 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-10 border-b border-line pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" aria-label="Navaan home" className="inline-block">
               <Logo size={36} />
@@ -45,6 +45,29 @@ export function Footer() {
 
           <div>
             <h4 className="mb-3.5 font-display text-[15px] font-semibold text-ivory">
+              Explore
+            </h4>
+            <div className="flex flex-col">
+              {siteConfig.navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link
+                href="/admin"
+                className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
+              >
+                Admin Portal
+              </Link>
+            </div>
+          </div>
+
+          <div>
+            <h4 className="mb-3.5 font-display text-[15px] font-semibold text-ivory">
               Contact
             </h4>
             <div className="flex flex-col">
@@ -76,26 +99,22 @@ export function Footer() {
               >
                 Instagram
               </a>
+              <a
+                href={siteConfig.calendlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-1 text-[15px] text-cyan transition-colors duration-300 hover:text-ivory"
+              >
+                Book a discovery call
+              </a>
             </div>
           </div>
 
           <div>
             <h4 className="mb-3.5 font-display text-[15px] font-semibold text-ivory">
-              Company
+              Legal
             </h4>
             <div className="flex flex-col">
-              <Link
-                href="/blog"
-                className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
-              >
-                Journal &amp; Blog
-              </Link>
-              <Link
-                href="/admin"
-                className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
-              >
-                Admin Portal
-              </Link>
               {siteConfig.legalLinks.map((legal) => (
                 <Link
                   key={legal.href}

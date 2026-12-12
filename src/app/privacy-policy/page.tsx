@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPageShell } from "@/components/layout/LegalPageShell";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
-  description: "Privacy Policy for Navaan, a U.S.-registered growth, brand, and marketing firm.",
-};
+  description:
+    "Privacy Policy for Navaan, a U.S.-registered growth, brand, and marketing firm.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

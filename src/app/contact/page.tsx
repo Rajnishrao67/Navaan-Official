@@ -1,5 +1,6 @@
 import { ArrowUpRight, Calendar, Mail, Phone } from "lucide-react";
 import type { Metadata } from "next";
+import { BreadcrumbJsonLd, FaqJsonLd, JsonLd } from "@/components/seo/StructuredData";
 import { ConnectForm } from "@/components/ui/ConnectForm";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
@@ -8,16 +9,33 @@ import { InstagramIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { contactFaqs } from "@/data/faq";
 import { siteConfig } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Let's Connect",
   description:
     "Talk to Navaan about turning strategy into measurable outcomes. Book a 30-minute discovery call or send us your brief.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Let's Connect", path: "/contact" },
+        ]}
+      />
+      <FaqJsonLd items={contactFaqs} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Let's Connect | NAVAAN",
+          url: `${siteConfig.siteUrl}/contact`,
+        }}
+      />
       <section className="relative isolate overflow-hidden bg-ink pb-24 pt-20 sm:pb-32 sm:pt-28">
         <div
           aria-hidden="true"

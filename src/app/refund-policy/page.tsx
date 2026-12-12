@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPageShell } from "@/components/layout/LegalPageShell";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Refund Policy",
-  description: "Engagement billing and refund policy terms for Navaan growth and marketing mandates.",
-};
+  description:
+    "Engagement billing and refund policy terms for Navaan growth and marketing mandates.",
+  path: "/refund-policy",
+});
 
 export default function RefundPolicyPage() {
   return (

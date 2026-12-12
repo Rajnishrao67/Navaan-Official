@@ -2,20 +2,47 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/StructuredData";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { services } from "@/data/services";
+import { siteConfig } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Services",
   description:
     "Explore Navaan's seven integrated growth, brand, and marketing services: Personal Branding, Social Media Management, Performance Marketing, Brand Design, Enterprise Branding, Website Creation, and Email Marketing.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ]}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "NAVAAN Services",
+          url: `${siteConfig.siteUrl}/services`,
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: services.map((s, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: s.title,
+              url: `${siteConfig.siteUrl}/services/${s.slug}`,
+            })),
+          },
+        }}
+      />
       <section className="relative isolate overflow-hidden bg-ink pb-24 pt-20 sm:pb-32 sm:pt-28">
         <div
           aria-hidden="true"

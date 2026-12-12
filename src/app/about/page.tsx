@@ -1,21 +1,46 @@
 import type { Metadata } from "next";
 import { TestimonialsCarousel } from "@/components/home/TestimonialsCarousel";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/seo/StructuredData";
 import { ConnectForm } from "@/components/ui/ConnectForm";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { siteConfig } from "@/data/site";
 import { teamMembers } from "@/data/team";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
     "Learn about Navaan, a U.S.-registered growth, brand, and marketing firm led by Kunal Garg and Kartik Sagar.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ]}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About NAVAAN",
+          url: `${siteConfig.siteUrl}/about`,
+          mainEntity: teamMembers.map((m) => ({
+            "@type": "Person",
+            name: m.name,
+            jobTitle: m.role,
+            description: m.bio,
+            image: `${siteConfig.siteUrl}${m.photoUrl}`,
+            worksFor: { "@id": `${siteConfig.siteUrl}/#organization` },
+          })),
+        }}
+      />
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-ink pb-24 pt-20 sm:pb-32 sm:pt-28">
         <div

@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPageShell } from "@/components/layout/LegalPageShell";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Terms & Conditions",
-  description: "Terms and Conditions governing use of the Navaan website and advisory inquiries.",
-};
+  description:
+    "Terms and Conditions governing use of the Navaan website and advisory inquiries.",
+  path: "/terms-and-conditions",
+});
 
 export default function TermsAndConditionsPage() {
   return (
