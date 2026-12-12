@@ -1,127 +1,117 @@
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { UsaBadge } from "@/components/ui/UsaBadge";
-import { services } from "@/data/services";
+import { InstagramIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 import { siteConfig } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-navy/60">
-      <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)] py-16 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4 space-y-6">
-            <Link href="/" aria-label="Navaan home">
-              <Logo size={38} />
+    <footer className="section-stacked bg-ink pb-9 pt-20">
+      <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
+        <div className="grid grid-cols-1 gap-12 border-b border-line pb-10 lg:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <Link href="/" aria-label="Navaan home" className="inline-block">
+              <Logo size={36} />
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-mist">
-              Founder-focused growth, brand, and 360° marketing firm —
-              structured as one integrated system for businesses worldwide.
+            <p className="mt-4 max-w-[340px] text-[15px] leading-relaxed text-mist">
+              A founder-focused growth firm. Built to scale. Designed to
+              execute.
             </p>
-            <UsaBadge compact />
+            <div className="mt-5 flex items-center gap-3">
+              <a
+                href={siteConfig.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Navaan on LinkedIn"
+                className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-line bg-white/[0.03] text-mist transition-all duration-300 hover:border-cyan/50 hover:bg-white/[0.08] hover:text-cyan"
+              >
+                <LinkedInIcon className="h-4 w-4" />
+              </a>
+              <a
+                href={siteConfig.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Navaan on Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-line bg-white/[0.03] text-mist transition-all duration-300 hover:border-cyan/50 hover:bg-white/[0.08] hover:text-cyan"
+              >
+                <InstagramIcon className="h-4 w-4" />
+              </a>
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-mist/75">
+              {siteConfig.usRegistration.entityName} ·{" "}
+              {siteConfig.usRegistration.state} ·{" "}
+              {siteConfig.usRegistration.address}
+            </p>
           </div>
 
-          <div className="lg:col-span-2 space-y-4">
-            <h3 className="font-display text-sm font-semibold tracking-wide text-ivory">
-              Navigation
-            </h3>
-            <ul className="space-y-3 text-sm">
-              {siteConfig.navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-mist transition-colors duration-200 hover:text-cyan"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-display text-sm font-semibold tracking-wide text-ivory">
-              Services
-            </h3>
-            <ul className="space-y-2.5 text-sm">
-              {services.map((service) => (
-                <li key={service.slug}>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="text-mist transition-colors duration-200 hover:text-cyan"
-                  >
-                    {service.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3 space-y-5">
-            <h3 className="font-display text-sm font-semibold tracking-wide text-ivory">
-              Direct Desk
-            </h3>
-            <div className="space-y-3 text-sm">
+          <div>
+            <h4 className="mb-3.5 font-display text-[15px] font-semibold text-ivory">
+              Contact
+            </h4>
+            <div className="flex flex-col">
               <a
                 href={siteConfig.phoneHref}
-                className="flex items-center gap-3 text-ivory transition-colors hover:text-cyan"
+                className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
               >
-                <Phone className="h-4 w-4 text-cyan" aria-hidden="true" />
-                <span>{siteConfig.phone}</span>
+                {siteConfig.phone}
               </a>
               <a
                 href={siteConfig.emailHref}
-                className="flex items-center gap-3 text-ivory transition-colors hover:text-cyan"
+                className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
               >
-                <Mail className="h-4 w-4 text-cyan" aria-hidden="true" />
-                <span>{siteConfig.email}</span>
+                {siteConfig.email}
               </a>
               <a
-                href={siteConfig.calendlyUrl}
+                href={siteConfig.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-cyan transition-colors hover:text-ivory"
+                className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
               >
-                Book a discovery call
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                LinkedIn
+              </a>
+              <a
+                href={siteConfig.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
+              >
+                Instagram
               </a>
             </div>
+          </div>
 
-            <div className="rounded-[10px] border border-line bg-ink/70 p-4">
-              <p className="font-display text-xs font-semibold uppercase tracking-wider text-cyan">
-                {siteConfig.usRegistration.footerLine}
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-mist">
-                Entity: {siteConfig.usRegistration.entityName}
-                <br />
-                State: {siteConfig.usRegistration.state}
-                <br />
-                Address: {siteConfig.usRegistration.address}
-              </p>
+          <div>
+            <h4 className="mb-3.5 font-display text-[15px] font-semibold text-ivory">
+              Company
+            </h4>
+            <div className="flex flex-col">
+              <Link
+                href="/blog"
+                className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
+              >
+                Journal &amp; Blog
+              </Link>
+              <Link
+                href="/admin"
+                className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
+              >
+                Admin Portal
+              </Link>
+              {siteConfig.legalLinks.map((legal) => (
+                <Link
+                  key={legal.href}
+                  href={legal.href}
+                  className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
+                >
+                  {legal.label}
+                </Link>
+              ))}
             </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-mist">
-            <span>© 2026 Navaan. All rights reserved.</span>
-            <span className="font-medium text-ivory/90">
-              {siteConfig.usRegistration.footerLine}
-            </span>
-          </div>
-
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
-            {siteConfig.legalLinks.map((legal) => (
-              <li key={legal.href}>
-                <Link
-                  href={legal.href}
-                  className="text-mist transition-colors duration-200 hover:text-ivory"
-                >
-                  {legal.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-6 text-sm text-mist">
+          <span>© 2026 Navaan. All rights reserved.</span>
+          <span>{siteConfig.usRegistration.footerLine}</span>
         </div>
       </div>
     </footer>

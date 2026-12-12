@@ -19,6 +19,10 @@ export const siteConfig = {
   email: "hello@navaan.co",
   emailHref: "mailto:hello@navaan.co",
   calendlyUrl: "https://calendly.com/navaan-marketing/30min",
+  socials: {
+    linkedin: "https://www.linkedin.com/company/navaan/",
+    instagram: "https://www.instagram.com/navaan.co/",
+  },
   announcement: {
     highlight: "A U.S.-registered company",
     rest: "serving founders worldwide",
@@ -35,6 +39,7 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
+    { label: "Blog", href: "/blog" },
     { label: "Let's Connect", href: "/contact" },
   ],
   legalLinks: [

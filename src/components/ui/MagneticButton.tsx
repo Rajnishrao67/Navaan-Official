@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ReactNode, useRef, useState } from "react";
+import { ReactNode } from "react";
 
 type Variant = "primary" | "ghost";
 
@@ -10,6 +10,8 @@ interface MagneticButtonProps {
   href?: string;
   external?: boolean;
   variant?: Variant;
+  surface?: "dark" | "light";
+  size?: "md" | "sm";
   className?: string;
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
@@ -22,107 +24,70 @@ export function MagneticButton({
   href,
   external = false,
   variant = "primary",
+  surface = "dark",
+  size = "md",
   className = "",
   onClick,
   type = "button",
   disabled = false,
   ariaLabel,
 }: MagneticButtonProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const relX = (e.clientX - rect.left - rect.width / 2) * 0.12;
-    const relY = (e.clientY - rect.top - rect.height / 2) * 0.16;
-    setOffset({ x: relX, y: relY });
-  };
-
-  const handleMouseLeave = () => {
-    setOffset({ x: 0, y: 0 });
-  };
+  const sizeClass =
+    size === "sm" ? "px-[18px] py-2.5 text-[14px]" : "px-6 py-3.5 text-[15px]";
 
   const baseStyles =
-    "inline-flex items-center justify-center gap-2.5 rounded-[10px] px-6 py-3.5 text-[15px] font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan disabled:opacity-50 disabled:pointer-events-none";
+    "group relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-[12px] border font-semibold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan disabled:opacity-50 disabled:pointer-events-none";
 
   const variantStyles =
     variant === "primary"
-      ? "bg-brand-gradient text-white border border-transparent shadow-[0_8px_28px_-8px_rgba(43,125,240,0.7)] hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-8px_rgba(60,203,240,0.6)]"
-      : "border border-line bg-white/[0.03] text-ivory hover:bg-white/[0.08] hover:border-cyan/45";
+      ? "border-transparent bg-brand-gradient text-white shadow-[0_6px_18px_-8px_rgba(26,63,209,0.6)] hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-10px_rgba(26,63,209,0.75)]"
+      : surface === "light"
+        ? "border-[rgba(26,63,209,0.25)] bg-white/60 text-deep hover:-translate-y-0.5 hover:bg-white/90 hover:border-[rgba(26,63,209,0.45)]"
+        : "border-line bg-white/[0.03] text-ivory hover:-translate-y-[3px] hover:border-[rgba(140,180,255,0.4)] hover:bg-white/[0.14] hover:backdrop-blur-md hover:shadow-[0_14px_40px_-12px_rgba(60,203,240,0.45),inset_0_1px_0_rgba(255,255,255,0.3)]";
 
-  const combined = `${baseStyles} ${variantStyles} ${className}`.trim();
+  const combined = `${baseStyles} ${sizeClass} ${variantStyles} ${className}`.trim();
 
-  const innerStyle = {
-    transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-    transition:
-      offset.x === 0 && offset.y === 0
-        ? "transform 500ms cubic-bezier(0.22, 1, 0.36, 1)"
-        : "transform 140ms ease-out",
-  };
+  const sheen = (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute top-0 -left-[120%] -z-10 h-full w-[55%] -skew-x-[20deg] bg-gradient-to-r from-transparent via-white/45 to-transparent transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:left-[150%]"
+    />
+  );
 
   if (href) {
     if (external) {
       return (
-        <div
-          ref={ref}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          className="inline-block"
-          style={innerStyle}
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={combined}
+          aria-label={ariaLabel}
         >
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={combined}
-            aria-label={ariaLabel}
-          >
-            {children}
-          </a>
-        </div>
+          {sheen}
+          {children}
+        </a>
       );
     }
 
     return (
-      <div
-        ref={ref}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="inline-block"
-        style={innerStyle}
-      >
-        <Link href={href} className={combined} aria-label={ariaLabel}>
-          {children}
-        </Link>
-      </div>
+      <Link href={href} className={combined} aria-label={ariaLabel}>
+        {sheen}
+        {children}
+      </Link>
     );
   }
 
   return (
-    <div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="inline-block"
-      style={innerStyle}
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      className={combined}
+      aria-label={ariaLabel}
     >
-      <button
-        type={type}
-        onClick={onClick}
-        disabled={disabled}
-        className={combined}
-        aria-label={ariaLabel}
-      >
-        {children}
-      </button>
-    </div>
+      {sheen}
+      {children}
+    </button>
   );
 }

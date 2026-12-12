@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TestimonialsCarousel } from "@/components/home/TestimonialsCarousel";
 import { ConnectForm } from "@/components/ui/ConnectForm";
+import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { siteConfig } from "@/data/site";
@@ -16,18 +17,18 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden border-b border-line bg-ink py-24 sm:py-32">
+      <section className="relative isolate overflow-hidden bg-ink pb-24 pt-20 sm:pb-32 sm:pt-28">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-20"
           style={{
             background:
-              "radial-gradient(55% 60% at 80% 30%, rgba(43, 125, 240, 0.24), transparent 70%), radial-gradient(40% 40% at 10% 0%, rgba(60, 203, 240, 0.14), transparent 70%)",
+              "radial-gradient(50% 55% at 78% 40%, rgba(43, 125, 240, 0.28), transparent 70%), radial-gradient(38% 40% at 8% 4%, rgba(60, 203, 240, 0.14), transparent 70%), linear-gradient(160deg, #070D26 0%, #0A1333 55%, #0C1A4A 100%)",
           }}
         />
         <div
           aria-hidden="true"
-          className="bg-tech-grid pointer-events-none absolute inset-0 -z-10 opacity-40"
+          className="bg-fine-grid pointer-events-none absolute inset-0 -z-10 opacity-45"
           style={{
             WebkitMaskImage:
               "radial-gradient(70% 70% at 60% 45%, #000, transparent)",
@@ -48,18 +49,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Our Story */}
-      <section className="border-b border-line bg-navy/45 py-20 sm:py-28">
-        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
+      {/* Our Story (Light stacked section) */}
+      <section className="section-stacked section-light bg-paper py-20 pb-28 text-deep sm:py-28 sm:pb-36">
+        <FloatingIcons icons={["compass", "spark"]} light />
+        <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
-              <SectionHeading
-                eyebrow="Our Story"
-                title="Built around execution, not agency theatre."
-              />
+              <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
+                Our Story
+              </p>
+              <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-deep sm:text-4xl lg:text-[46px]">
+                Built around execution, not agency theatre.
+              </h2>
             </div>
 
-            <div className="space-y-6 text-base leading-relaxed text-mist sm:text-lg lg:col-span-7">
+            <div className="space-y-6 text-base leading-relaxed text-body2 sm:text-lg lg:col-span-7">
               <p>
                 Navaan was founded on a straightforward observation: ambitious
                 companies rarely stall from a lack of ideas — they stall when
@@ -75,19 +79,22 @@ export default function AboutPage() {
                 single strategic standard and unified delivery cadence.
               </p>
               <p>
-                Registered in the United States ({siteConfig.usRegistration.entityName},{" "}
+                Registered in the United States (
+                {siteConfig.usRegistration.entityName},{" "}
                 {siteConfig.usRegistration.state}) and serving clients across
-                global markets, we partner directly with founders and executive
-                teams to turn brand credibility into durable pipeline.
+                global markets with an operations team in Delhi, India, we
+                partner directly with founders to turn brand credibility into
+                durable pipeline.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Leadership */}
-      <section className="border-b border-line bg-ink py-20 sm:py-28 lg:py-32">
-        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
+      {/* Leadership (Dark stacked section) */}
+      <section className="section-stacked bg-navy py-20 pb-28 text-ivory sm:py-28 sm:pb-36">
+        <FloatingIcons icons={["shield", "target"]} />
+        <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <SectionHeading
             eyebrow="Leadership"
             title="Hands-on partners, accountable for every mandate."
@@ -98,16 +105,15 @@ export default function AboutPage() {
             {teamMembers.map((member) => (
               <article
                 key={member.id}
-                className="group rounded-[10px] border border-line bg-navy/55 p-7 backdrop-blur-md transition-colors duration-300 hover:border-cyan/50 sm:p-9"
+                className="glass-card group p-7 sm:p-9"
               >
-                {/* Portrait Frame (grayscale-to-colour hover) */}
                 <div className="relative mb-7 aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-line bg-ink">
                   {member.photoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={member.photoUrl}
                       alt={`${member.name}, ${member.role}`}
-                      className="h-full w-full object-cover grayscale transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] group-hover:grayscale-0"
+                      className="h-full w-full object-cover object-top grayscale transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] group-hover:grayscale-0"
                     />
                   ) : (
                     <div
@@ -117,8 +123,8 @@ export default function AboutPage() {
                           "radial-gradient(circle at 50% 35%, rgba(43, 125, 240, 0.25), rgba(10, 19, 51, 0.9) 65%, #050A1C 100%)",
                       }}
                     >
-                      <div className="flex h-20 w-20 items-center justify-center rounded-[16px] border border-cyan/40 bg-ink/80">
-                        <span className="font-display text-3xl font-semibold tracking-wider text-cyan">
+                      <div className="flex h-20 w-20 items-center justify-center rounded-[16px] bg-brand-gradient shadow-[0_10px_28px_-8px_rgba(26,63,209,0.65)]">
+                        <span className="font-display text-3xl font-semibold tracking-wider text-white">
                           {member.initials}
                         </span>
                       </div>
@@ -146,7 +152,7 @@ export default function AboutPage() {
                   {member.highlights.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full border border-line bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-ivory/90"
+                      className="rounded-full border border-line bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-ivory/90"
                     >
                       {item}
                     </li>
@@ -160,9 +166,12 @@ export default function AboutPage() {
 
       <TestimonialsCarousel />
 
-      {/* Let's Connect on About */}
-      <section className="border-b border-line bg-ink py-20 sm:py-28">
-        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
+      {/* Let's Connect on About (Royal dark stacked section) */}
+      <section
+        className="section-stacked py-20 pb-28 text-ivory sm:py-28 sm:pb-36"
+        style={{ background: "linear-gradient(160deg, #0A1333, #101F52)" }}
+      >
+        <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <SectionHeading

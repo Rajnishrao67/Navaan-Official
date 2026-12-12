@@ -104,7 +104,7 @@ export function ConnectForm({
     "w-full rounded-[10px] border border-line bg-ink/85 px-4 py-3 text-sm text-ivory placeholder:text-mist/50 transition-colors duration-200 focus:border-cyan focus:outline-none";
 
   return (
-    <div className="rounded-[10px] border border-line bg-navy/70 p-7 backdrop-blur-md sm:p-10">
+    <div className="glass-card !transform-none p-7 sm:p-10">
       <div className="mb-8 border-b border-line pb-6">
         <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
           Direct Inquiry

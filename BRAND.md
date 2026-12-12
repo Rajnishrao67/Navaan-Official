@@ -1,7 +1,7 @@
-# NAVAAN — Brand Kit (Cyan-to-Royal Blue)
+# NAVAAN — Brand Kit (Deep Navy, Royal Blue & Cyan Frosted Glass)
 
 > **Positioning:** Founder-focused growth, brand, and marketing firm — **Registered in the USA**, serving founders worldwide.
-> **Palette Source:** Derived directly from the official Navaan logo's cyan-to-royal-blue gradient.
+> **Palette Source:** Derived directly from the official Navaan logo (`public/images/navaan-logo.jpg`).
 
 ---
 
@@ -9,18 +9,21 @@
 
 | Token | Value | Role |
 |---|---|---|
-| `ink` | `#050A1C` | Deep navy page base |
-| `navy` | `#0A1333` | Elevated sections, trust strip, glass cards |
-| `cyan` | `#3CCBF0` | Gradient start, icons, focus rings, badge accents |
-| `blue` | `#2B7DF0` | Gradient midpoint, ambient hero glow |
-| `royal` | `#1A3FD1` | Gradient end, deep radial ground |
-| `white` | `#F5F8FF` | Headings, wordmark, high-contrast labels |
-| `mist` | `#9DAAC8` | Body copy, descriptions, secondary nav links |
-| `line` | `rgba(140, 180, 255, 0.16)` | Hairline borders and grid lines |
+| `ink` | `#050A1C` | Deep navy page & footer base |
+| `navy` | `#0A1333` | Elevated dark sections, frosted navbar |
+| `paper` | `#F6F8FD` | Alternating light editorial sections |
+| `deep` | `#0A1333` | Headings & primary copy on light sections |
+| `body2` | `#4A5778` | Secondary copy on light sections |
+| `cyan` | `#3CCBF0` | Orbit tiles, stat icons, checkmarks, shield badge |
+| `blue` | `#2B7DF0` | Ambient radial lighting, step numerals |
+| `royal` | `#1A3FD1` | Primary CTA gradient end, light-section icon accents |
+| `white` | `#F5F8FF` | Headings & primary text on dark sections |
+| `mist` | `#9DAAC8` | Body copy & nav links on dark sections |
+| `line` | `rgba(140, 180, 255, 0.16)` | Hairlines and fine grid lines |
 
-### Brand Gradient
+### Primary CTA Gradient
 ```css
-linear-gradient(135deg, #3CCBF0 0%, #2B7DF0 50%, #1A3FD1 100%)
+linear-gradient(135deg, #2D6CEA 0%, #1A3FD1 100%)
 ```
 
 ---
@@ -34,9 +37,9 @@ linear-gradient(135deg, #3CCBF0 0%, #2B7DF0 50%, #1A3FD1 100%)
 
 ---
 
-## 3. Logo & UI Language
+## 3. Navigation, Surfaces & Motion
 
-- **Logo Asset:** Official Navaan mark (`public/images/navaan-logo.jpg`) paired with the **NAVAAN** wordmark in `Sora` (`font-semibold`, `tracking-[0.26em]`, `#F5F8FF`).
-- **Buttons & Cards:** Clean `10px` radius (`rounded-[10px]`), glassmorphic surfaces (`rgba(255,255,255,0.03)` with `backdrop-blur`), and gradient primary CTAs.
-- **USA Registration Badge:** Pill badge (`rounded-full`) with cyan border (`rgba(60, 203, 240, 0.35)`) and cyan glass tint (`rgba(60, 203, 240, 0.08)`).
-- **Motion:** Calm `cubic-bezier(0.22, 1, 0.36, 1)` transitions and a 120s hero service orbit that pauses automatically under `prefers-reduced-motion: reduce`.
+- **Floating Frosted-Glass Navbar:** Rounded `16px` container sitting below the announcement bar with `backdrop-filter: blur(22px) saturate(160%)`, subtle inner highlight, active glass chip (`rgba(255,255,255,0.1)`), and darker solidifying tint (`rgba(10,19,51,0.86)`) upon scroll so it remains readable over `#F6F8FD` light sections.
+- **Hero Stage:** Deep navy gradient with fine `72px` architectural grid, two slowly bobbing translucent glass orbs, and the 7 service glass tiles orbiting the glowing Navaan core.
+- **Stacked Sections:** Alternating light (`#F6F8FD`) and dark/royal (`#0A1333` / `#101F52`) sections with `40px` top rounded corners overlapping seamlessly.
+- **Accessibility:** Reduced motion disables orbit, bobbing orbs, and scroll-reveal blur transitions automatically.

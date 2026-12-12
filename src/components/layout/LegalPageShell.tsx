@@ -24,7 +24,7 @@ export function LegalPageShell({
   sections,
 }: LegalPageShellProps) {
   return (
-    <article className="bg-ink py-20 sm:py-28">
+    <article className="bg-ink pb-28 pt-20 sm:pb-36 sm:pt-28">
       <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link

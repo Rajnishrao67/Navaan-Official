@@ -1,158 +1,140 @@
 "use client";
 
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  ArrowRight,
+  Building2,
+  Mail,
+  MessageSquare,
+  Monitor,
+  PenTool,
+  TrendingUp,
+  User,
+} from "lucide-react";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ServiceItem, services } from "@/data/services";
+import { services } from "@/data/services";
+import { siteConfig } from "@/data/site";
 
-function ServiceTiltCard({ service }: { service: ServiceItem }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({
-    rotateX: 0,
-    rotateY: 0,
-    glowX: 50,
-    glowY: 50,
-  });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const el = cardRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
-    setTilt({
-      rotateX: (0.5 - y) * 6,
-      rotateY: (x - 0.5) * 6,
-      glowX: x * 100,
-      glowY: y * 100,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rotateX: 0, rotateY: 0, glowX: 50, glowY: 50 });
-  };
-
-  return (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="group relative w-[84vw] shrink-0 snap-start sm:w-[360px] lg:w-[380px]"
-      style={{ perspective: "1000px" }}
-    >
-      <Link
-        href={`/services/${service.slug}`}
-        className="relative flex h-full min-h-[360px] flex-col justify-between overflow-hidden rounded-[10px] border border-line bg-navy/65 p-8 backdrop-blur-md transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-cyan/50"
-        style={{
-          transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-          transition:
-            tilt.rotateX === 0 && tilt.rotateY === 0
-              ? "transform 600ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease"
-              : "transform 140ms ease-out, border-color 300ms ease",
-        }}
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{
-            background: `radial-gradient(280px circle at ${tilt.glowX}% ${tilt.glowY}%, rgba(60, 203, 240, 0.14), rgba(43, 125, 240, 0.08) 45%, transparent 75%)`,
-          }}
-        />
-
-        <div className="relative z-10">
-          <div className="flex items-center justify-between border-b border-line pb-4">
-            <span className="font-display text-xs font-semibold tracking-wider text-cyan">
-              {service.index}
-            </span>
-            <span className="text-[11px] font-medium uppercase tracking-wider text-mist transition-colors group-hover:text-cyan">
-              Practice
-            </span>
-          </div>
-
-          <h3 className="mt-6 font-display text-2xl font-semibold leading-snug text-ivory">
-            {service.title}
-          </h3>
-          <p className="mt-2 text-xs font-medium uppercase tracking-wider text-cyan/90">
-            {service.tagline}
-          </p>
-          <p className="mt-4 text-sm leading-relaxed text-mist">
-            {service.summary}
-          </p>
-        </div>
-
-        <div className="relative z-10 mt-8 flex items-center justify-between border-t border-line pt-4">
-          <span className="text-xs font-semibold uppercase tracking-wider text-ivory transition-colors group-hover:text-cyan">
-            Inspect Practice
-          </span>
-          <ArrowRight
-            className="h-4 w-4 text-cyan transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
-            aria-hidden="true"
-          />
-        </div>
-      </Link>
-    </div>
-  );
-}
+const serviceIcons = {
+  "personal-branding": User,
+  "social-media-management": MessageSquare,
+  "performance-marketing": TrendingUp,
+  "brand-design-creative-strategy": PenTool,
+  "enterprise-branding": Building2,
+  "website-creation-management": Monitor,
+  "email-marketing": Mail,
+} as const;
 
 export function ServicesPreview() {
-  const railRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
-  const scrollRail = (direction: "prev" | "next") => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const step = Math.min(400, rail.clientWidth * 0.8);
-    rail.scrollBy({
-      left: direction === "next" ? step : -step,
-      behavior: "smooth",
-    });
-  };
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      gsap.from("[data-service-reveal]", {
+        y: 26,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section className="border-b border-line bg-navy/35 py-20 sm:py-28 lg:py-32">
-      <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading
-            eyebrow="Capabilities"
-            title="Seven disciplines, orchestrated as one."
-            description="Every engagement is built around brand authority, conversion architecture, and measurable pipeline growth."
-          />
+    <section
+      ref={sectionRef}
+      id="services"
+      className="section-stacked bg-navy py-20 pb-28 text-ivory sm:py-28 sm:pb-36"
+    >
+      <FloatingIcons icons={["trend", "pen"]} />
 
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => scrollRail("prev")}
-              aria-label="Scroll services left"
-              className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line bg-white/[0.03] text-ivory transition-colors hover:border-cyan/60 hover:text-cyan"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollRail("next")}
-              aria-label="Scroll services right"
-              className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-line bg-white/[0.03] text-ivory transition-colors hover:border-cyan/60 hover:text-cyan"
-            >
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <MagneticButton href="/services" variant="ghost" className="ml-2">
-              All Services
-            </MagneticButton>
-          </div>
+      <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
+        <div className="mb-14 max-w-[660px]" data-service-reveal>
+          <h2 className="font-display text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-ivory">
+            Services built for founders who want to scale.
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-mist sm:text-lg">
+            Seven integrated services, delivered as one system instead of
+            separate vendor relationships.
+          </p>
         </div>
-      </div>
 
-      <div className="mt-12">
-        <div
-          ref={railRef}
-          aria-label="Navaan services showcase"
-          className="no-scrollbar mx-auto flex w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)] snap-x snap-mandatory gap-6 overflow-x-auto pb-4"
-        >
-          {services.map((service) => (
-            <ServiceTiltCard key={service.slug} service={service} />
-          ))}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((service) => {
+            const Icon =
+              serviceIcons[service.slug as keyof typeof serviceIcons] ?? User;
+            return (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                data-service-reveal
+                className="glass-card group flex flex-col justify-between p-7"
+              >
+                <div>
+                  <div className="mb-5 grid h-[52px] w-[52px] place-items-center rounded-[12px] bg-brand-gradient text-white shadow-[0_6px_14px_-6px_rgba(26,63,209,0.5)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:scale-[1.04]">
+                    <Icon className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-[19px] font-semibold leading-snug tracking-[-0.01em] text-ivory">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-mist">
+                    {service.tagline}.
+                  </p>
+                </div>
+
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan">
+                  Learn more
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            );
+          })}
+
+          {/* 8th Royal Blue CTA Card */}
+          <div
+            data-service-reveal
+            className="glass-card flex flex-col justify-between border-transparent bg-brand-gradient p-7"
+          >
+            <div>
+              <h3 className="font-display text-[19px] font-semibold tracking-[-0.01em] text-white">
+                Not sure where to start?
+              </h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-white/90">
+                Tell us your goals on a 30-minute call and get a candid view of
+                priorities.
+              </p>
+            </div>
+            <div className="mt-6">
+              <MagneticButton
+                href={siteConfig.calendlyUrl}
+                external
+                variant="ghost"
+                size="sm"
+                className="border-white/30 bg-white/10 text-white hover:bg-white/20"
+              >
+                Book a call
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </MagneticButton>
+            </div>
+          </div>
         </div>
       </div>
     </section>

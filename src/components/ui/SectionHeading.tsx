@@ -5,6 +5,7 @@ interface SectionHeadingProps {
   title: string;
   description?: string;
   align?: "left" | "center";
+  as?: "h1" | "h2";
   className?: string;
   children?: ReactNode;
 }
@@ -14,10 +15,12 @@ export function SectionHeading({
   title,
   description,
   align = "left",
+  as = "h2",
   className = "",
   children,
 }: SectionHeadingProps) {
   const alignment = align === "center" ? "text-center mx-auto" : "text-left";
+  const HeadingTag = as;
 
   return (
     <div className={`max-w-3xl ${alignment} ${className}`.trim()}>
@@ -34,9 +37,15 @@ export function SectionHeading({
           {eyebrow}
         </span>
       </div>
-      <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-ivory sm:text-4xl lg:text-[46px]">
+      <HeadingTag
+        className={`font-display font-semibold tracking-[-0.025em] text-ivory ${
+          as === "h1"
+            ? "text-5xl leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-7xl"
+            : "text-3xl leading-[1.1] sm:text-4xl lg:text-[46px]"
+        }`}
+      >
         {title}
-      </h2>
+      </HeadingTag>
       {description && (
         <p className="mt-5 text-base leading-relaxed text-mist sm:text-lg">
           {description}

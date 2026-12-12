@@ -1,8 +1,8 @@
 import {
   Building2,
+  Mail,
   MessageSquare,
   Monitor,
-  Mail,
   PenTool,
   TrendingUp,
   User,
@@ -82,13 +82,36 @@ export function ServicesOrbit() {
       className="relative mx-auto aspect-square w-[min(100%,540px)]"
       aria-label="Navaan services"
     >
-      {/* Ambient Cyan Core Glow */}
+      {/* Two Translucent Floating Glass Orbs */}
+      <div
+        aria-hidden="true"
+        className="animate-orb pointer-events-none absolute -right-[12%] -top-[6%] aspect-square w-[34%] rounded-full border border-white/[0.18] backdrop-blur-[10px]"
+        style={{
+          background:
+            "linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02))",
+          boxShadow:
+            "inset 0 1px 0 rgba(255,255,255,0.25), 0 30px 60px -30px rgba(0,0,0,0.6)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="animate-orb pointer-events-none absolute -left-[10%] bottom-[2%] aspect-square w-[20%] rounded-full border border-white/[0.18] backdrop-blur-[10px]"
+        style={{
+          animationDelay: "-4s",
+          background:
+            "linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02))",
+          boxShadow:
+            "inset 0 1px 0 rgba(255,255,255,0.25), 0 30px 60px -30px rgba(0,0,0,0.6)",
+        }}
+      />
+
+      {/* Lighter Area Behind the Icon Ring */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-[22%] rounded-full blur-[30px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(60, 203, 240, 0.3), transparent 70%)",
+            "radial-gradient(circle, rgba(43, 125, 240, 0.2), transparent 70%)",
         }}
       />
 
@@ -106,7 +129,7 @@ export function ServicesOrbit() {
         className="pointer-events-none absolute inset-[31%] rounded-full border border-line"
       />
 
-      {/* Rotating Ring of 7 Service Icon Tiles */}
+      {/* Rotating Ring of 7 Service Glass Tiles */}
       <div className="animate-orbit absolute inset-0">
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
@@ -163,7 +186,7 @@ export function ServicesOrbit() {
         className="absolute left-1/2 top-1/2 aspect-square w-[25%] -translate-x-1/2 -translate-y-1/2 rounded-[24%]"
         style={{
           boxShadow:
-            "0 0 0 10px rgba(60, 203, 240, 0.08), 0 0 0 22px rgba(60, 203, 240, 0.05), 0 24px 70px -10px rgba(43, 125, 240, 0.8)",
+            "0 0 0 10px rgba(255, 255, 255, 0.05), 0 24px 50px -14px rgba(0, 0, 0, 0.6)",
         }}
       >
         <Image

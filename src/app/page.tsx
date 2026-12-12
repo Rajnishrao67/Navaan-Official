@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { IntegratedApproach } from "@/components/home/IntegratedApproach";
+import { ProcessSection } from "@/components/home/ProcessSection";
 import { ServicesPreview } from "@/components/home/ServicesPreview";
-import { TestimonialsCarousel } from "@/components/home/TestimonialsCarousel";
-import { TrustStrip } from "@/components/home/TrustStrip";
+import { WhyNavaanSection } from "@/components/home/WhyNavaanSection";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { homeFaqs } from "@/data/faq";
 
 export const metadata: Metadata = {
@@ -19,29 +19,27 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <TrustStrip />
       <IntegratedApproach />
       <ServicesPreview />
+      <ProcessSection />
+      <WhyNavaanSection />
 
-      {/* Why Navaan / FAQ */}
-      <section className="border-b border-line bg-ink py-20 sm:py-28 lg:py-32">
-        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-4">
-              <SectionHeading
-                eyebrow="Why Navaan"
-                title="Clarity before commitment."
-                description="Direct answers on how our integrated growth practice operates for startups and consulting firms worldwide."
-              />
-            </div>
-            <div className="lg:col-span-8">
-              <FaqAccordion items={homeFaqs} idPrefix="home-faq" />
-            </div>
+      {/* FAQ (Light stacked paper section) */}
+      <section
+        id="faq"
+        className="section-stacked section-light bg-paper py-20 pb-28 text-deep sm:py-28 sm:pb-36"
+      >
+        <FloatingIcons icons={["spark", "chat"]} light />
+        <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
+          <div className="mb-12 max-w-[660px]">
+            <h2 className="font-display text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-deep">
+              Frequently asked questions.
+            </h2>
           </div>
+          <FaqAccordion items={homeFaqs} idPrefix="home-faq" surface="light" />
         </div>
       </section>
 
-      <TestimonialsCarousel />
       <FinalCtaSection />
     </>
   );

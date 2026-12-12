@@ -1,12 +1,16 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/data/services";
 import { siteConfig } from "@/data/site";
+import { getAllBlogSlugs } from "@/sanity/lib/client";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const blogSlugs = await getAllBlogSlugs();
+
   const staticRoutes = [
     "",
     "/about",
     "/services",
+    "/blog",
     "/contact",
     "/privacy-policy",
     "/accessibility-statement",
@@ -26,5 +30,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...serviceRoutes];
+  const blogRoutes = blogSlugs.map((slug) => ({
+    url: `${siteConfig.siteUrl}/blog/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.75,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
 }

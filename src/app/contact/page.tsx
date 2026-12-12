@@ -2,8 +2,9 @@ import { ArrowUpRight, Calendar, Mail, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { ConnectForm } from "@/components/ui/ConnectForm";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
+import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { InstagramIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { contactFaqs } from "@/data/faq";
 import { siteConfig } from "@/data/site";
@@ -17,13 +18,22 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden border-b border-line bg-ink py-24 sm:py-32">
+      <section className="relative isolate overflow-hidden bg-ink pb-24 pt-20 sm:pb-32 sm:pt-28">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-20"
           style={{
             background:
-              "radial-gradient(50% 55% at 85% 30%, rgba(43, 125, 240, 0.24), transparent 70%)",
+              "radial-gradient(50% 55% at 78% 40%, rgba(43, 125, 240, 0.28), transparent 70%), linear-gradient(160deg, #070D26 0%, #0A1333 55%, #0C1A4A 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="bg-fine-grid pointer-events-none absolute inset-0 -z-10 opacity-45"
+          style={{
+            WebkitMaskImage:
+              "radial-gradient(70% 70% at 60% 45%, #000, transparent)",
+            maskImage: "radial-gradient(70% 70% at 60% 45%, #000, transparent)",
           }}
         />
         <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
@@ -39,12 +49,12 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="border-b border-line bg-navy/40 py-20 sm:py-28">
-        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
+      <section className="section-stacked bg-navy py-20 pb-28 text-ivory sm:py-28 sm:pb-36">
+        <FloatingIcons icons={["mail", "chat"]} />
+        <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-            {/* Left column: Direct contact + Calendly */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="space-y-6 rounded-[10px] border border-line bg-navy/70 p-8 backdrop-blur-md">
+              <div className="glass-card !transform-none space-y-6 p-8">
                 <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
                   Direct Channels
                 </p>
@@ -83,6 +93,27 @@ export default function ContactPage() {
                       </div>
                     </div>
                   </a>
+
+                  <div className="flex items-center gap-3 pt-2">
+                    <a
+                      href={siteConfig.socials.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-[10px] border border-line bg-ink/80 px-3.5 py-2 text-xs font-semibold text-ivory transition-colors hover:border-cyan/50 hover:text-cyan"
+                    >
+                      <LinkedInIcon className="h-3.5 w-3.5 text-cyan" />
+                      LinkedIn
+                    </a>
+                    <a
+                      href={siteConfig.socials.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-[10px] border border-line bg-ink/80 px-3.5 py-2 text-xs font-semibold text-ivory transition-colors hover:border-cyan/50 hover:text-cyan"
+                    >
+                      <InstagramIcon className="h-3.5 w-3.5 text-cyan" />
+                      Instagram
+                    </a>
+                  </div>
                 </div>
 
                 <div className="space-y-4">
@@ -112,7 +143,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="rounded-[10px] border border-line bg-ink/85 p-6">
+              <div className="glass-card !transform-none p-6">
                 <p className="font-display text-xs font-semibold uppercase tracking-wider text-cyan">
                   {siteConfig.usRegistration.footerLine}
                 </p>
@@ -125,7 +156,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Right column: Inquiry Form */}
             <div className="lg:col-span-7">
               <ConnectForm />
             </div>
@@ -133,19 +163,29 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Contact FAQ */}
-      <section className="bg-ink py-20 sm:py-28">
-        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
+      {/* Contact FAQ (Light stacked section) */}
+      <section className="section-stacked section-light bg-paper py-20 pb-28 text-deep sm:py-28 sm:pb-36">
+        <FloatingIcons icons={["spark", "globe"]} light />
+        <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <SectionHeading
-                eyebrow="Engagement FAQ"
-                title="Before we speak."
-                description="What to expect from your initial discovery call, proposal cadence, and onboarding process."
-              />
+              <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
+                Engagement FAQ
+              </p>
+              <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-deep sm:text-4xl">
+                Before we speak.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-body2">
+                What to expect from your initial discovery call, proposal
+                cadence, and onboarding process.
+              </p>
             </div>
             <div className="lg:col-span-8">
-              <FaqAccordion items={contactFaqs} idPrefix="contact-faq" />
+              <FaqAccordion
+                items={contactFaqs}
+                idPrefix="contact-faq"
+                surface="light"
+              />
             </div>
           </div>
         </div>

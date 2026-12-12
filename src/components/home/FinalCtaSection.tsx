@@ -1,6 +1,6 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
+import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { UsaBadge } from "@/components/ui/UsaBadge";
 import { siteConfig } from "@/data/site";
 
 interface FinalCtaSectionProps {
@@ -10,48 +10,38 @@ interface FinalCtaSectionProps {
 
 export function FinalCtaSection({
   title = "Let's grow together.",
-  subtitle = "Schedule a 30-minute discovery call to align brand authority, demand generation, and web execution into one disciplined growth roadmap.",
+  subtitle = "Talk to us about turning strategy into measurable outcomes.",
 }: FinalCtaSectionProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink py-24 sm:py-32">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20"
-        style={{
-          background:
-            "radial-gradient(60% 60% at 50% 50%, rgba(43, 125, 240, 0.24), rgba(26, 63, 209, 0.14) 45%, transparent 75%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="bg-tech-grid pointer-events-none absolute inset-0 -z-10 opacity-40"
-        style={{
-          WebkitMaskImage:
-            "radial-gradient(60% 60% at 50% 50%, #000, transparent)",
-          maskImage: "radial-gradient(60% 60% at 50% 50%, #000, transparent)",
-        }}
-      />
+    <section
+      id="contact-cta"
+      className="section-stacked bg-navy py-20 pb-28 text-ivory sm:py-28 sm:pb-36"
+    >
+      <FloatingIcons icons={["rocket", "mail"]} />
 
-      <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)] text-center">
-        <div className="mx-auto max-w-2xl">
-          <UsaBadge compact className="mb-6" />
-          <h2 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.025em] text-ivory sm:text-5xl lg:text-6xl">
+      <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
+        <div className="glass-card !transform-none rounded-[16px] px-6 py-14 text-center sm:px-10 sm:py-[72px]">
+          <h2 className="font-display text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-ivory">
             {title}
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-mist sm:text-lg">
+          <p className="mx-auto mt-3.5 mb-8 max-w-[520px] text-base leading-relaxed text-mist sm:text-lg">
             {subtitle}
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3.5">
             <MagneticButton
               href={siteConfig.calendlyUrl}
               external
               variant="primary"
             >
               Book a discovery call
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </MagneticButton>
-            <MagneticButton href="/contact" variant="ghost">
-              Send a brief
+            <MagneticButton href={siteConfig.emailHref} variant="ghost">
+              <Mail className="h-4 w-4 text-cyan" aria-hidden="true" />
+              {siteConfig.email}
             </MagneticButton>
           </div>
         </div>

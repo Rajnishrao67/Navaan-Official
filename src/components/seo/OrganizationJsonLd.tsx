@@ -17,7 +17,11 @@ export function OrganizationJsonLd() {
       addressCountry: "US",
     },
     areaServed: "Worldwide",
-    sameAs: [siteConfig.calendlyUrl],
+    sameAs: [
+      siteConfig.socials.linkedin,
+      siteConfig.socials.instagram,
+      siteConfig.calendlyUrl,
+    ],
   };
 
   return (

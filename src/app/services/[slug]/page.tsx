@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { UsaBadge } from "@/components/ui/UsaBadge";
 import { getServiceBySlug, services } from "@/data/services";
 import { siteConfig } from "@/data/site";
@@ -47,13 +47,22 @@ export default async function ServiceDetailPage({
   return (
     <>
       {/* Hero */}
-      <section className="relative isolate overflow-hidden border-b border-line bg-ink py-20 sm:py-28 lg:py-32">
+      <section className="relative isolate overflow-hidden bg-ink pb-24 pt-16 sm:pb-32 sm:pt-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-20"
           style={{
             background:
-              "radial-gradient(50% 55% at 85% 25%, rgba(43, 125, 240, 0.24), transparent 70%)",
+              "radial-gradient(50% 55% at 78% 40%, rgba(43, 125, 240, 0.28), transparent 70%), linear-gradient(160deg, #070D26 0%, #0A1333 55%, #0C1A4A 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="bg-fine-grid pointer-events-none absolute inset-0 -z-10 opacity-45"
+          style={{
+            WebkitMaskImage:
+              "radial-gradient(70% 70% at 60% 45%, #000, transparent)",
+            maskImage: "radial-gradient(70% 70% at 60% 45%, #000, transparent)",
           }}
         />
         <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
@@ -96,31 +105,32 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      {/* Overview & Ideal For */}
-      <section className="border-b border-line bg-navy/45 py-16 sm:py-20">
-        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      {/* Overview & Ideal For + 4-Step Process (Light section) */}
+      <section className="section-stacked section-light bg-paper py-20 pb-28 text-deep sm:py-28 sm:pb-36">
+        <FloatingIcons icons={["compass", "target"]} light />
+        <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
+          <div className="grid grid-cols-1 gap-10 border-b border-deep/10 pb-16 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
                 Who This Is Built For
               </p>
-              <p className="mt-3 font-display text-2xl font-semibold leading-snug text-ivory sm:text-3xl">
+              <p className="mt-3 font-display text-2xl font-semibold leading-snug text-deep sm:text-3xl">
                 {service.idealFor}
               </p>
             </div>
 
-            <div className="border-t border-line pt-6 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
+            <div className="lg:col-span-7 lg:border-l lg:border-deep/10 lg:pl-10">
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
                 Commercial Outcomes
               </p>
               <ul className="mt-4 space-y-3">
                 {service.outcomes.map((outcome) => (
                   <li key={outcome} className="flex items-start gap-3">
                     <Check
-                      className="mt-1 h-4 w-4 shrink-0 text-cyan"
+                      className="mt-1 h-4 w-4 shrink-0 text-royal"
                       aria-hidden="true"
                     />
-                    <span className="text-sm text-ivory/90 sm:text-base">
+                    <span className="text-sm text-deep/90 sm:text-base">
                       {outcome}
                     </span>
                   </li>
@@ -128,50 +138,52 @@ export default async function ServiceDetailPage({
               </ul>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 4-Step Process */}
-      <section className="border-b border-line bg-ink py-20 sm:py-28">
-        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
-          <SectionHeading
-            eyebrow="Execution Methodology"
-            title="Four disciplined stages from strategy to scale."
-          />
+          <div className="mt-16">
+            <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-royal">
+              Execution Methodology
+            </p>
+            <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-deep sm:text-4xl">
+              Four disciplined stages from strategy to scale.
+            </h2>
 
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {service.process.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-[10px] border border-line bg-navy/55 p-7"
-              >
-                <div className="border-b border-line pb-4">
-                  <span className="font-display text-xs font-semibold tracking-wider text-cyan">
-                    STEP {item.step}
+            <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {service.process.map((item) => (
+                <div key={item.step} className="glass-card relative p-7">
+                  <span className="absolute right-6 top-5 font-display text-sm font-semibold text-blue">
+                    {item.step}
                   </span>
+                  <h3 className="mt-4 font-display text-xl font-semibold text-deep">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-body2">
+                    {item.description}
+                  </p>
                 </div>
-                <h3 className="mt-5 font-display text-xl font-semibold text-ivory">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-mist">
-                  {item.description}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Deliverables */}
-      <section className="border-b border-line bg-navy/40 py-20 sm:py-28">
-        <div className="mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
+      {/* Deliverables & Pagination (Royal dark section) */}
+      <section
+        className="section-stacked py-20 pb-28 text-ivory sm:py-28 sm:pb-36"
+        style={{ background: "linear-gradient(160deg, #0A1333, #101F52)" }}
+      >
+        <div className="relative z-10 mx-auto w-[min(1200px,100%-32px)] sm:w-[min(1200px,100%-48px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <SectionHeading
-                eyebrow="Deliverables"
-                title="Tangible assets and operating cadences."
-                description="Every deliverable is engineered for immediate commercial deployment across your leadership, sales, and marketing teams."
-              />
+              <p className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.18em] text-cyan">
+                Deliverables
+              </p>
+              <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-ivory sm:text-4xl">
+                Tangible assets and operating cadences.
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-ivory/80">
+                Every deliverable is engineered for immediate commercial
+                deployment across your leadership, sales, and marketing teams.
+              </p>
             </div>
 
             <div className="lg:col-span-7">
@@ -179,7 +191,7 @@ export default async function ServiceDetailPage({
                 {service.deliverables.map((deliverable, idx) => (
                   <div
                     key={deliverable}
-                    className="flex items-start gap-4 rounded-[10px] border border-line bg-ink/85 p-5"
+                    className="glass-card flex items-start gap-4 p-5"
                   >
                     <span className="font-display text-xs font-semibold tracking-wider text-cyan">
                       {String(idx + 1).padStart(2, "0")}
@@ -193,11 +205,10 @@ export default async function ServiceDetailPage({
             </div>
           </div>
 
-          {/* Service Pagination */}
           <div className="mt-16 grid grid-cols-1 gap-4 border-t border-line pt-10 sm:grid-cols-2">
             <Link
               href={`/services/${prevService.slug}`}
-              className="group flex items-center justify-between rounded-[10px] border border-line bg-ink/75 p-6 transition-colors hover:border-cyan/55"
+              className="glass-card group flex items-center justify-between p-6"
             >
               <div>
                 <span className="text-[11px] font-medium uppercase tracking-wider text-mist">
@@ -215,7 +226,7 @@ export default async function ServiceDetailPage({
 
             <Link
               href={`/services/${nextService.slug}`}
-              className="group flex items-center justify-between rounded-[10px] border border-line bg-ink/75 p-6 transition-colors hover:border-cyan/55"
+              className="glass-card group flex items-center justify-between p-6"
             >
               <div>
                 <span className="text-[11px] font-medium uppercase tracking-wider text-mist">
