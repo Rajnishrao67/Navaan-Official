@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #070b16;
+  --color-midnight: #0c1226;
+  --color-navy: #14204a;
+  --color-royal: #2f5bff;
+  --color-gold: #c9a24b;
+  --color-gold-light: #e8d4a0;
+  --color-gold-deep: #8f6f2a;
+  --color-ivory: #f4efe6;
+  --color-mist: #9ba6bf;
+  --color-line: rgba(201, 162, 75, 0.18);
+  --gradient-gold: linear-gradient(
+    135deg,
+    #8f6f2a 0%,
+    #c9a24b 40%,
+    #e8d4a0 60%,
+    #c9a24b 100%
+  );
+  --ease-navaan: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-midnight: var(--color-midnight);
+  --color-navy: var(--color-navy);
+  --color-royal: var(--color-royal);
+  --color-gold: var(--color-gold);
+  --color-gold-light: var(--color-gold-light);
+  --color-gold-deep: var(--color-gold-deep);
+  --color-ivory: var(--color-ivory);
+  --color-mist: var(--color-mist);
+  --color-line: var(--color-line);
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
+}
+
+html {
+  background-color: var(--color-ink);
+  color: var(--color-mist);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-mist);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(201, 162, 75, 0.28);
+  color: var(--color-ivory);
+}
+
+/* Gold gradient surface & text utilities */
+.bg-gold-gradient {
+  background-image: var(--gradient-gold);
+}
+
+.text-gold-gradient {
+  background-image: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline border helpers */
+.border-hairline {
+  border: 1px solid var(--color-line);
+}
+
+.divide-hairline > :not(:first-child) {
+  border-top: 1px solid var(--color-line);
+}
+
+/* Custom focus indicator for keyboard accessibility */
+:focus-visible {
+  outline: 1px solid var(--color-gold-light);
+  outline-offset: 2px;
+}
+
+/* Subtle horizontal scrollbar hide for showcase */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

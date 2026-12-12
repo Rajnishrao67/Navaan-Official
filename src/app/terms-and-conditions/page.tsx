@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { LegalPageShell } from "@/components/layout/LegalPageShell";
+
+export const metadata: Metadata = {
+  title: "Terms & Conditions",
+  description: "Terms and Conditions governing use of the Navaan website and advisory inquiries.",
+};
+
+export default function TermsAndConditionsPage() {
+  return (
+    <LegalPageShell
+      eyebrow="Legal & Governance"
+      title="Terms & Conditions"
+      effectiveDate="2026 (TODO: Legal counsel review)"
+      summary="These Terms & Conditions govern access to the Navaan website. Client engagements are additionally governed by executed Statements of Work (SOWs) and Master Services Agreements (MSAs)."
+      sections={[
+        {
+          heading: "Scope of Website Content",
+          body: [
+            "Materials published on this website are provided for general informational purposes regarding Navaan's growth, brand, creative, web, and marketing capabilities and do not constitute a binding commercial offer.",
+          ],
+        },
+        {
+          heading: "Intellectual Property",
+          body: [
+            "All trademarks, the NAVAAN wordmark and geometric emblem, editorial copy, and bespoke visual code assets displayed on this site remain the intellectual property of Navaan unless expressly licensed in writing.",
+          ],
+        },
+        {
+          heading: "Governing Law",
+          body: [
+            "TODO: Specify governing U.S. state law corresponding to [ENTITY NAME] and [STATE] registration.",
+          ],
+        },
+      ]}
+    />
+  );
+}
