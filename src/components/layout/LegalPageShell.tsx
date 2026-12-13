@@ -74,9 +74,9 @@ export function LegalPageShell({
           <span className="font-semibold uppercase tracking-wider text-cyan">
             Corporate Notice:
           </span>{" "}
-          {siteConfig.usRegistration.entityName} (
-          {siteConfig.usRegistration.state}), {siteConfig.usRegistration.address}.
-          For legal or compliance notices, write to {siteConfig.email}.
+          {siteConfig.usRegistration.entityName},{" "}
+          {siteConfig.usRegistration.address}. For legal or compliance notices,
+          write to {siteConfig.email}.
         </div>
       </div>
     </article>

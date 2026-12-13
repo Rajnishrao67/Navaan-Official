@@ -53,9 +53,8 @@ When your Sanity account is ready:
 
 ## Pre-Launch TODO Checklist
 
-1. **U.S. Registration Details (`src/data/site.ts`)**
-   - Replace `[ENTITY NAME]`, `[STATE]`, and `[ADDRESS]` with verified corporate filing details.
-   - Update `Terms & Conditions` governing-law state once finalized.
+1. **Entity & Address Details (`src/data/site.ts`)**
+   - Configured to `WestMount Solutions` (`K-27, Kalkaji New Delhi, 110019`). Review `Terms & Conditions` governing-law state once finalized.
 2. **Sanity CMS & Admin Env Vars (`.env.local`)**
    - Add `NEXT_PUBLIC_SANITY_PROJECT_ID`, `SANITY_API_READ_TOKEN`, `ADMIN_LOGIN_ID`, `ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET`.
 3. **Client Testimonials (`src/data/testimonials.ts`)**

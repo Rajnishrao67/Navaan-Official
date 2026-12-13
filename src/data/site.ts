@@ -22,10 +22,8 @@ export const siteConfig = {
   usRegistration: {
     badge: "Registered in the USA",
     footerLine: "Registered in the USA",
-    // TODO: Replace placeholders with verified U.S. corporate filing details.
-    entityName: "[ENTITY NAME]",
-    state: "[STATE]",
-    address: "[ADDRESS]",
+    entityName: "WestMount Solutions",
+    address: "K-27, Kalkaji New Delhi, 110019",
   },
   navLinks: [
     { label: "Home", href: "/" },

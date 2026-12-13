@@ -39,8 +39,8 @@ export function Footer() {
               </a>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-mist/75">
-              {siteConfig.usRegistration.entityName} ·{" "}
-              {siteConfig.usRegistration.state} ·{" "}
+              {siteConfig.usRegistration.entityName}
+              <br />
               {siteConfig.usRegistration.address}
             </p>
           </div>

@@ -21,9 +21,10 @@ export function OrganizationJsonLd() {
         description: `${siteConfig.description} Registered in the USA.`,
         address: {
           "@type": "PostalAddress",
-          streetAddress: siteConfig.usRegistration.address,
-          addressRegion: siteConfig.usRegistration.state,
-          addressCountry: "US",
+          streetAddress: "K-27, Kalkaji",
+          addressLocality: "New Delhi",
+          postalCode: "110019",
+          addressCountry: "IN",
         },
         contactPoint: [
           {

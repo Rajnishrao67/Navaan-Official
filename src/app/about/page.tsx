@@ -118,12 +118,10 @@ export default function AboutPage() {
               </ScrollReveal>
               <ScrollReveal delay={0.24}>
                 <p>
-                  Registered in the United States (
-                  {siteConfig.usRegistration.entityName},{" "}
-                  {siteConfig.usRegistration.state}) and serving clients across
-                  global markets with an operations team in Delhi, India, we
-                  partner directly with founders to turn brand credibility into
-                  durable pipeline.
+                  Registered in the United States under{" "}
+                  {siteConfig.usRegistration.entityName} and operating globally
+                  from {siteConfig.usRegistration.address}, we partner directly
+                  with founders to turn brand credibility into durable pipeline.
                 </p>
               </ScrollReveal>
             </div>

@@ -176,8 +176,7 @@ export default function ContactPage() {
                     {siteConfig.usRegistration.footerLine}
                   </p>
                   <p className="mt-2 text-xs leading-relaxed text-mist">
-                    Entity: {siteConfig.usRegistration.entityName} ·{" "}
-                    {siteConfig.usRegistration.state}
+                    Entity: {siteConfig.usRegistration.entityName}
                     <br />
                     Address: {siteConfig.usRegistration.address}
                   </p>

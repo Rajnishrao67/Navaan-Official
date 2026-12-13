@@ -32,7 +32,7 @@ export default function TermsAndConditionsPage() {
         {
           heading: "Governing Law",
           body: [
-            "TODO: Specify governing U.S. state law corresponding to [ENTITY NAME] and [STATE] registration.",
+            "Services are operated by WestMount Solutions (K-27, Kalkaji New Delhi, 110019). Governing law and jurisdiction are specified in each executed Master Services Agreement.",
           ],
         },
       ]}
