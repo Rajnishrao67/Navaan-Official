@@ -12,8 +12,8 @@ export const siteConfig = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://navaan.co",
   phone: "+91 99719 73223",
   phoneHref: "tel:+919971973223",
-  email: "info@westmountsolutions.in",
-  emailHref: "mailto:info@westmountsolutions.in",
+  email: "info@westmountsolutions.co",
+  emailHref: "mailto:info@westmountsolutions.co",
   calendlyUrl: "https://calendly.com/navaan-marketing/30min",
   socials: {
     linkedin: "https://www.linkedin.com/company/navaan/",

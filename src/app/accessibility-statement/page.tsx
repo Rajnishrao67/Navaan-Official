@@ -27,7 +27,7 @@ export default function AccessibilityStatementPage() {
         {
           heading: "Feedback & Assistance",
           body: [
-            "If you encounter any accessibility barrier or require information in an alternative format, please email info@westmountsolutions.in or call +91 99719 73223.",
+            "If you encounter any accessibility barrier or require information in an alternative format, please email info@westmountsolutions.co or call +91 99719 73223.",
           ],
         },
       ]}

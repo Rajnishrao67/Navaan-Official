@@ -27,7 +27,7 @@ export default function RefundPolicyPage() {
           heading: "Unused Prepayments & Disputes",
           body: [
             "TODO: Insert finalized refund eligibility window, notice period (e.g., 15 or 30 days prior to next billing cycle), and third-party ad spend pass-through terms.",
-            "For any billing clarification, please write to info@westmountsolutions.in.",
+            "For any billing clarification, please write to info@westmountsolutions.co.",
           ],
         },
       ]}

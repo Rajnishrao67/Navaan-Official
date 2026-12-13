@@ -81,7 +81,7 @@ export function ConnectForm({
         setStatus("error");
         setServerMessage(
           payload.message ??
-            "Unable to submit right now. Please write directly to info@westmountsolutions.in."
+            "Unable to submit right now. Please write directly to info@westmountsolutions.co."
         );
         return;
       }
@@ -95,7 +95,7 @@ export function ConnectForm({
     } catch {
       setStatus("error");
       setServerMessage(
-        "Network interruption. Please email info@westmountsolutions.in or book directly via Calendly."
+        "Network interruption. Please email info@westmountsolutions.co or book directly via Calendly."
       );
     }
   };
