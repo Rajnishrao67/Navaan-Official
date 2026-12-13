@@ -25,7 +25,7 @@ export async function POST(request: Request) {
 
     // TODO: Wire this API stub to your transactional email provider (Resend/Postmark)
     // or CRM webhook (HubSpot/Pipedrive) with environment variables in production.
-    console.info("[Navaan Contact Stub]", {
+    console.info("[WestMount Solutions Contact Stub]", {
       receivedAt: new Date().toISOString(),
       subject: parsed.data.subject,
       emailDomain: parsed.data.email.split("@")[1] ?? "unknown",

@@ -12,7 +12,7 @@ import { getAllBlogPosts } from "@/sanity/lib/client";
 export const metadata: Metadata = buildPageMetadata({
   title: "Journal & Insights",
   description:
-    "Executive perspectives from Navaan on founder personal branding, integrated growth architecture, performance marketing, and high-trust web systems.",
+    "Executive perspectives from WestMount Solutions on founder personal branding, integrated growth architecture, performance marketing, and high-trust web systems.",
   path: "/blog",
 });
 
@@ -31,7 +31,7 @@ export default async function BlogPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "Blog",
-          name: "NAVAAN Journal",
+          name: "WestMount Solutions Journal",
           url: `${siteConfig.siteUrl}/blog`,
           publisher: { "@id": `${siteConfig.siteUrl}/#organization` },
         }}
@@ -66,9 +66,9 @@ export default async function BlogPage() {
           </div>
           <SectionHeading
             as="h1"
-            eyebrow="Navaan Journal"
+            eyebrow="WestMount Solutions Journal"
             title="Sharp thinking on brand, demand, and founder growth."
-            description="Playbooks and executive briefs from Navaan leadership — powered by Sanity CMS and structured for founders scaling internationally."
+            description="Playbooks and executive briefs from WestMount Solutions leadership — powered by Sanity CMS and structured for founders scaling internationally."
           />
         </div>
       </section>

@@ -1,7 +1,7 @@
-# NAVAAN — Brand Kit (Deep Navy, Royal Blue & Cyan Frosted Glass)
+# WestMount Solutions — Brand Kit (Deep Navy, Royal Blue & Cyan Frosted Glass)
 
 > **Positioning:** Founder-focused growth, brand, and marketing firm — **Registered in the USA**, serving founders worldwide.
-> **Palette Source:** Derived directly from the official Navaan logo (`public/images/navaan-logo.jpg`).
+> **Palette Source:** Derived from the animated WestMount Solutions monogram (`src/components/Logo.tsx` & `public/images/westmount-logo.svg`).
 
 ---
 
@@ -40,6 +40,6 @@ linear-gradient(135deg, #2D6CEA 0%, #1A3FD1 100%)
 ## 3. Navigation, Surfaces & Motion
 
 - **Floating Frosted-Glass Navbar:** Rounded `16px` container sitting below the announcement bar with `backdrop-filter: blur(22px) saturate(160%)`, subtle inner highlight, active glass chip (`rgba(255,255,255,0.1)`), and darker solidifying tint (`rgba(10,19,51,0.86)`) upon scroll so it remains readable over `#F6F8FD` light sections.
-- **Hero Stage:** Deep navy gradient with fine `72px` architectural grid, two slowly bobbing translucent glass orbs, and the 7 service glass tiles orbiting the glowing Navaan core.
+- **Hero Stage:** Deep navy gradient with fine `72px` architectural grid, drifting aurora spheres, and the 7 service glass tiles orbiting the animated WestMount Solutions core.
 - **Stacked Sections:** Alternating light (`#F6F8FD`) and dark/royal (`#0A1333` / `#101F52`) sections with `40px` top rounded corners overlapping seamlessly.
 - **Accessibility:** Reduced motion disables orbit, bobbing orbs, and scroll-reveal blur transitions automatically.

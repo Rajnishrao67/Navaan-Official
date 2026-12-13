@@ -7,7 +7,7 @@ export function OrganizationJsonLd() {
       {
         "@type": "Organization",
         "@id": `${siteConfig.siteUrl}/#organization`,
-        name: "NAVAAN",
+        name: "WestMount Solutions",
         legalName: siteConfig.usRegistration.entityName,
         url: siteConfig.siteUrl,
         logo: {
@@ -47,7 +47,7 @@ export function OrganizationJsonLd() {
         "@type": "WebSite",
         "@id": `${siteConfig.siteUrl}/#website`,
         url: siteConfig.siteUrl,
-        name: "NAVAAN",
+        name: "WestMount Solutions",
         description: siteConfig.description,
         publisher: {
           "@id": `${siteConfig.siteUrl}/#organization`,

@@ -4,11 +4,11 @@ export interface HeroFact {
 }
 
 export const siteConfig = {
-  name: "NAVAAN",
-  legalDisplay: "Navaan",
+  name: "WestMount Solutions",
+  legalDisplay: "WestMount Solutions",
   tagline: "Built to Scale. Designed to Execute.",
   description:
-    "Navaan is a U.S.-registered, founder-focused growth, brand, and marketing firm helping startups and consulting businesses scale sustainably worldwide.",
+    "WestMount Solutions is a U.S.-registered, founder-focused growth, brand, and marketing firm helping startups and consulting businesses scale sustainably worldwide.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://navaan.co",
   phone: "+91 99719 73223",
   phoneHref: "tel:+919971973223",

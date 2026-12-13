@@ -1,4 +1,4 @@
-# NAVAAN — Marketing Website
+# WestMount Solutions — Marketing Website
 
 U.S.-registered founder-focused growth, brand, and 360° marketing firm website built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Sanity CMS Blog**, **Framer Motion**, **GSAP**, and **Lenis**.
 
@@ -31,7 +31,7 @@ Open `http://localhost:3000` in your browser.
 
 All Sanity schemas, GROQ queries, CDN image helpers, and starter editorial articles are pre-built:
 
-- `sanity.config.ts` & `sanity.cli.ts` — Sanity Studio v3 configuration (`Navaan Editorial Studio`)
+- `sanity.config.ts` & `sanity.cli.ts` — Sanity Studio v3 configuration (`WestMount Solutions Editorial Studio`)
 - `src/sanity/schemaTypes/` — Document schemas (`post`, `author`, `category`, `blockContent`)
 - `src/sanity/lib/queries.ts` & `src/sanity/lib/client.ts` — Typed GROQ client with automatic starter articles (`src/data/blogFallback.ts`) until `NEXT_PUBLIC_SANITY_PROJECT_ID` is configured
 - `src/app/blog/page.tsx` & `src/app/blog/[slug]/page.tsx` — Editorial Journal index (with category filters + featured essay) and article detail view

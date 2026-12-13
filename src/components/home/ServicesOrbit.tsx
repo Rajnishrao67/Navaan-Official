@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState, type CSSProperties, type ReactNode } from "react";
+import { LogoMark } from "@/components/Logo";
 
 interface OrbitItem {
   label: string;
@@ -124,7 +124,7 @@ export function ServicesOrbit({ stageRef }: ServicesOrbitProps) {
       <div
         ref={stageRef}
         id="stage"
-        aria-label="Navaan logo surrounded by its seven services"
+        aria-label="WestMount Solutions logo surrounded by its seven services"
         className="relative mx-auto aspect-square w-full max-w-[500px] transition-[translate] duration-600 ease-out"
       >
         <div
@@ -241,31 +241,36 @@ export function ServicesOrbit({ stageRef }: ServicesOrbitProps) {
             <i className="absolute -right-[4px] -bottom-[4px] h-[7px] w-[7px] border border-cyan bg-[#06102F]" />
           </div>
 
-          {/* Center Navaan Logo Core + Chromatic Snap Ghosts */}
+          {/* Center WestMount Solutions Animated Logo Core + Chromatic Snap Ghosts */}
           <div className="hero-core pointer-events-none absolute top-1/2 left-1/2 z-[3] aspect-square w-[25%] -translate-x-1/2 -translate-y-1/2 rounded-[24%] shadow-[0_0_0_10px_rgba(255,255,255,0.05),0_0_60px_rgba(60,203,240,0.35),0_24px_50px_-14px_rgba(0,0,0,0.6)]">
-            <span
+            <div
               aria-hidden="true"
-              className="hero-ghost-1 absolute inset-0 rounded-[inherit] bg-cover bg-center opacity-0 mix-blend-screen"
+              className="hero-ghost-1 absolute inset-0 rounded-[inherit] opacity-0 mix-blend-screen"
               style={{
-                backgroundImage: "url('/images/navaan-logo.jpg')",
                 filter: "hue-rotate(-35deg) saturate(2) brightness(1.5)",
               }}
-            />
-            <span
+            >
+              <LogoMark
+                animated={false}
+                className="h-full w-full rounded-[inherit]"
+              />
+            </div>
+            <div
               aria-hidden="true"
-              className="hero-ghost-2 absolute inset-0 rounded-[inherit] bg-cover bg-center opacity-0 mix-blend-screen"
+              className="hero-ghost-2 absolute inset-0 rounded-[inherit] opacity-0 mix-blend-screen"
               style={{
-                backgroundImage: "url('/images/navaan-logo.jpg')",
                 filter: "hue-rotate(45deg) saturate(2) brightness(1.5)",
               }}
-            />
-            <Image
-              src="/images/navaan-logo.jpg"
-              alt="Navaan mark"
-              width={160}
-              height={160}
-              priority
-              className="block h-full w-full rounded-[inherit] object-cover"
+            >
+              <LogoMark
+                animated={false}
+                className="h-full w-full rounded-[inherit]"
+              />
+            </div>
+            <LogoMark
+              animated
+              drawIntro
+              className="h-full w-full rounded-[inherit]"
             />
           </div>
         </div>

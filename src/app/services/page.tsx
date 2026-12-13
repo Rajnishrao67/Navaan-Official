@@ -14,7 +14,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Services",
   description:
-    "Explore Navaan's seven integrated growth, brand, and marketing services: Personal Branding, Social Media Management, Performance Marketing, Brand Design, Enterprise Branding, Website Creation, and Email Marketing.",
+    "Explore WestMount Solutions' seven integrated growth, brand, and marketing services: Personal Branding, Social Media Management, Performance Marketing, Brand Design, Enterprise Branding, Website Creation, and Email Marketing.",
   path: "/services",
 });
 
@@ -31,7 +31,7 @@ export default function ServicesPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "CollectionPage",
-          name: "NAVAAN Services",
+          name: "WestMount Solutions Services",
           url: `${siteConfig.siteUrl}/services`,
           mainEntity: {
             "@type": "ItemList",

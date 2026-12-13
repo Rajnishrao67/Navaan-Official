@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "Privacy Policy for Navaan, a U.S.-registered growth, brand, and marketing firm.",
+    "Privacy Policy for WestMount Solutions, a U.S.-registered growth, brand, and marketing firm.",
   path: "/privacy-policy",
 });
 
@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
       eyebrow="Legal & Compliance"
       title="Privacy Policy"
       effectiveDate="2026 (TODO: Confirm exact date & legal review)"
-      summary="Navaan respects the privacy of founders, clients, and visitors interacting with our digital properties. TODO: Have legal counsel finalize jurisdiction-specific clauses prior to launch."
+      summary="WestMount Solutions respects the privacy of founders, clients, and visitors interacting with our digital properties. TODO: Have legal counsel finalize jurisdiction-specific clauses prior to launch."
       sections={[
         {
           heading: "Information We Collect",

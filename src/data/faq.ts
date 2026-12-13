@@ -6,29 +6,29 @@ export interface FaqItem {
 
 export const homeFaqs: FaqItem[] = [
   {
-    question: "What does Navaan do?",
+    question: "What does WestMount Solutions do?",
     answer:
-      "Navaan is a founder-focused growth firm, registered in the USA, helping startups and consulting businesses scale through growth marketing, founder personal branding, B2B outbound and lead generation, brand design and web, operated as one integrated system rather than separate vendor relationships.",
+      "WestMount Solutions is a founder-focused growth firm, registered in the USA, helping startups and consulting businesses scale through growth marketing, founder personal branding, B2B outbound and lead generation, brand design and web, operated as one integrated system rather than separate vendor relationships.",
   },
   {
-    question: "Who does Navaan typically work with?",
+    question: "Who does WestMount Solutions typically work with?",
     answer:
       "Founders and leadership teams at startups, consulting businesses and growing companies that want brand, marketing and growth handled with structure and accountability.",
   },
   {
-    question: "What makes Navaan different from a marketing agency?",
+    question: "What makes WestMount Solutions different from a marketing agency?",
     answer:
       "We work as one integrated system with founder-level involvement, and tie every deliverable to a measurable outcome instead of a list of disconnected tasks.",
   },
   {
-    question: "Can we engage Navaan for a single service?",
+    question: "Can we engage WestMount Solutions for a single service?",
     answer:
       "Yes. You can start with one service and add others as your needs grow.",
   },
   {
-    question: "Where is Navaan based?",
+    question: "Where is WestMount Solutions based?",
     answer:
-      "Navaan is registered in the USA and serves founders worldwide, with an operations team in Delhi, India.",
+      "WestMount Solutions is registered in the USA and serves founders worldwide, with an operations desk at K-27, Kalkaji New Delhi, 110019.",
   },
   {
     question: "How do we get started?",
@@ -58,7 +58,7 @@ export const contactFaqs: FaqItem[] = [
   {
     question: "Do you work with international clients?",
     answer:
-      "Yes. Registered in the USA with an operations team in Delhi, India, Navaan actively serves founders across North America, Europe, the Middle East, and Asia-Pacific.",
+      "Yes. Registered in the USA with operations at K-27, Kalkaji New Delhi, 110019, WestMount Solutions actively serves founders across North America, Europe, the Middle East, and Asia-Pacific.",
   },
   {
     question: "Will you sign an NDA?",
@@ -67,7 +67,7 @@ export const contactFaqs: FaqItem[] = [
     isTodo: true,
   },
   {
-    question: "What if Navaan is not the right fit?",
+    question: "What if WestMount Solutions is not the right fit?",
     answer:
       "We believe in transparent counsel — if your current stage or channel needs fall outside our core capabilities, we will tell you directly on the discovery call.",
   },

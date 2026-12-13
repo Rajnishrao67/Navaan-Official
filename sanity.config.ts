@@ -7,7 +7,7 @@ import { schemaTypes } from "./src/sanity/schemaTypes";
  */
 const sanityConfig = {
   name: "default",
-  title: "Navaan Editorial Studio",
+  title: "WestMount Solutions Editorial Studio",
   projectId: sanityEnv.projectId || "your-project-id",
   dataset: sanityEnv.dataset,
   basePath: "/studio",

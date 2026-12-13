@@ -103,7 +103,7 @@ export function AdminLoginPanel({
               href="/blog"
               className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-ivory hover:text-cyan"
             >
-              Open Navaan Journal
+              Open WestMount Solutions Journal
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
@@ -123,7 +123,7 @@ export function AdminLoginPanel({
           Login to Admin
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-mist">
-          Sign in with your Navaan Admin ID to manage editorial Sanity CMS
+          Sign in with your WestMount Solutions Admin ID to manage editorial Sanity CMS
           configuration and publication status.
         </p>
       </div>
@@ -143,7 +143,7 @@ export function AdminLoginPanel({
             autoComplete="username"
             value={loginId}
             onChange={(e) => setLoginId(e.target.value)}
-            placeholder="admin@navaan.co"
+            placeholder="admin@westmountsolutions.com"
             className="w-full rounded-[10px] border border-line bg-ink/85 px-4 py-3 text-sm text-ivory placeholder:text-mist/50 focus:border-cyan focus:outline-none"
           />
         </div>

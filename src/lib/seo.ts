@@ -23,7 +23,9 @@ export function buildPageMetadata({
   noIndex = false,
 }: PageMetadataOptions): Metadata {
   const canonicalUrl = path === "/" ? "/" : path;
-  const fullTitle = title.includes("NAVAAN") ? title : `${title} | NAVAAN`;
+  const fullTitle = title.includes("WestMount Solutions")
+    ? title
+    : `${title} | WestMount Solutions`;
 
   return {
     title,
@@ -36,7 +38,7 @@ export function buildPageMetadata({
       type,
       locale: "en_US",
       url: `${siteConfig.siteUrl}${path === "/" ? "" : path}`,
-      siteName: "NAVAAN",
+      siteName: "WestMount Solutions",
       title: fullTitle,
       description,
       ...(publishedTime ? { publishedTime } : {}),

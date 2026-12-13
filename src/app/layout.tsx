@@ -32,14 +32,14 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  applicationName: "NAVAAN",
+  applicationName: "WestMount Solutions",
   title: {
-    default: "NAVAAN | Built to Scale. Designed to Execute.",
-    template: "%s | NAVAAN",
+    default: "WestMount Solutions | Built to Scale. Designed to Execute.",
+    template: "%s | WestMount Solutions",
   },
   description: siteConfig.description,
   keywords: [
-    "Navaan",
+    "WestMount Solutions",
     "growth firm",
     "founder branding",
     "personal branding",
@@ -51,9 +51,9 @@ export const metadata: Metadata = {
     "email marketing",
     "U.S. registered marketing consultancy",
   ],
-  authors: [{ name: "NAVAAN", url: siteConfig.siteUrl }],
-  creator: "NAVAAN",
-  publisher: "NAVAAN",
+  authors: [{ name: "WestMount Solutions", url: siteConfig.siteUrl }],
+  creator: "WestMount Solutions",
+  publisher: "WestMount Solutions",
   category: "Marketing & Growth Consultancy",
   formatDetection: {
     email: false,
@@ -74,13 +74,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteConfig.siteUrl,
-    siteName: "NAVAAN",
-    title: "NAVAAN | Built to Scale. Designed to Execute.",
+    siteName: "WestMount Solutions",
+    title: "WestMount Solutions | Built to Scale. Designed to Execute.",
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "NAVAAN | Built to Scale. Designed to Execute.",
+    title: "WestMount Solutions | Built to Scale. Designed to Execute.",
     description: siteConfig.description,
   },
   robots: {

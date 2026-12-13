@@ -39,10 +39,10 @@ export function IntegratedApproach() {
             </ScrollReveal>
             <ScrollReveal delay={0.1}>
               <p className="mt-5 text-base leading-relaxed text-body2 sm:text-lg">
-                At Navaan, growth is strategy, execution and alignment working
-                together. We help companies move forward with clarity, whether
-                that means a sharper brand, marketing systems that perform, or a
-                founder voice people trust.
+                At WestMount Solutions, growth is strategy, execution and
+                alignment working together. We help companies move forward with
+                clarity, whether that means a sharper brand, marketing systems
+                that perform, or a founder voice people trust.
               </p>
             </ScrollReveal>
             <ScrollReveal delay={0.18}>

@@ -11,7 +11,11 @@ export function Footer() {
         <ScrollReveal delay={0}>
           <div className="grid grid-cols-1 gap-10 border-b border-line pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Link href="/" aria-label="Navaan home" className="inline-block">
+            <Link
+              href="/"
+              aria-label="WestMount Solutions home"
+              className="inline-block"
+            >
               <Logo size={36} />
             </Link>
             <p className="mt-4 max-w-[340px] text-[15px] leading-relaxed text-mist">
@@ -23,7 +27,7 @@ export function Footer() {
                 href={siteConfig.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Navaan on LinkedIn"
+                aria-label="WestMount Solutions on LinkedIn"
                 className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-line bg-white/[0.03] text-mist transition-all duration-300 hover:border-cyan/50 hover:bg-white/[0.08] hover:text-cyan"
               >
                 <LinkedInIcon className="h-4 w-4" />
@@ -32,7 +36,7 @@ export function Footer() {
                 href={siteConfig.socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Navaan on Instagram"
+                aria-label="WestMount Solutions on Instagram"
                 className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-line bg-white/[0.03] text-mist transition-all duration-300 hover:border-cyan/50 hover:bg-white/[0.08] hover:text-cyan"
               >
                 <InstagramIcon className="h-4 w-4" />
@@ -131,7 +135,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-6 text-sm text-mist">
-          <span>© 2026 Navaan. All rights reserved.</span>
+          <span>© 2026 WestMount Solutions. All rights reserved.</span>
           <span>{siteConfig.usRegistration.footerLine}</span>
         </div>
         </ScrollReveal>

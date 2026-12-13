@@ -15,7 +15,7 @@ export const teamMembers: TeamMember[] = [
     role: "Founder, Partner & CEO",
     initials: "KG",
     photoUrl: "/images/team/kunal-garg.jpg",
-    bio: "From a Delhi business family to IHM Gwalior, Kunal leads with poise and precision. He handles operations, teams, and finances with calm confidence and keeps Navaan running smooth and sharp.",
+    bio: "From a Delhi business family to IHM Gwalior, Kunal leads with poise and precision. He handles operations, teams, and finances with calm confidence and keeps WestMount Solutions running smooth and sharp.",
     highlights: [
       "Strategy & Firm Governance",
       "Client Partnerships",

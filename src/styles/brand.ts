@@ -1,5 +1,5 @@
 /**
- * NAVAAN — Locked Brand Kit (Deep Navy, Royal Blue & Cyan Frosted Glass)
+ * WestMount Solutions — Locked Brand Kit (Deep Navy, Royal Blue & Cyan Frosted Glass)
  */
 
 export const brandColors = {

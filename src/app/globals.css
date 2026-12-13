@@ -501,6 +501,59 @@ body {
   animation: navaan-float-chip 8s ease-in-out infinite;
 }
 
+@keyframes wm-beacon-pulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes wm-sheen-sweep {
+  0%,
+  55% {
+    transform: translateX(-140%) rotate(22deg);
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.36;
+  }
+  100% {
+    transform: translateX(180%) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes wm-crest-draw {
+  from {
+    stroke-dashoffset: 120;
+    opacity: 0.35;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.wm-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wm-beacon-pulse 3.2s ease-in-out infinite;
+}
+
+.wm-sheen {
+  animation: wm-sheen-sweep 5.5s ease-in-out infinite;
+}
+
+.wm-crest-animate {
+  stroke-dasharray: 120;
+  animation: wm-crest-draw 1.15s var(--ease-navaan) 0.15s both;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -538,7 +591,10 @@ body {
   .hero-chip-spin,
   .hero-tile,
   .hero-chip-label,
-  .animate-chip-float {
+  .animate-chip-float,
+  .wm-beacon,
+  .wm-sheen,
+  .wm-crest-animate {
     animation: none !important;
   }
 

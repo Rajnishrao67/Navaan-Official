@@ -16,7 +16,7 @@ export const testimonials: TestimonialItem[] = [
   {
     id: "t-1",
     quote:
-      "TODO: Replace with verified client quote. Navaan unified our founder positioning, enterprise web presence, and paid demand pipeline into a single cadence — elevating how institutional buyers perceive our firm.",
+      "TODO: Replace with verified client quote. WestMount Solutions unified our founder positioning, enterprise web presence, and paid demand pipeline into a single cadence — elevating how institutional buyers perceive our firm.",
     author: "Managing Partner [Placeholder]",
     role: "B2B Advisory Practice",
     company: "North America",
@@ -36,7 +36,7 @@ export const testimonials: TestimonialItem[] = [
   {
     id: "t-3",
     quote:
-      "TODO: Replace with verified client quote. From our visual identity overhaul to executive LinkedIn growth and lifecycle email systems, Navaan executed like an embedded senior team from week one.",
+      "TODO: Replace with verified client quote. From our visual identity overhaul to executive LinkedIn growth and lifecycle email systems, WestMount Solutions executed like an embedded senior team from week one.",
     author: "Co-Founder [Placeholder]",
     role: "Global Consulting Group",
     company: "UAE & India",

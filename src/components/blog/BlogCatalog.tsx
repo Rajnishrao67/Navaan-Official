@@ -131,7 +131,7 @@ export function BlogCatalog({ posts }: { posts: BlogPost[] }) {
                 )}
                 <div>
                   <div className="text-sm font-semibold text-deep">
-                    {featuredPost.author?.name ?? "Navaan Editorial"}
+                    {featuredPost.author?.name ?? "WestMount Solutions Editorial"}
                   </div>
                   <div className="text-xs text-body2">
                     {formatDate(featuredPost.publishedAt)}
@@ -166,7 +166,7 @@ export function BlogCatalog({ posts }: { posts: BlogPost[] }) {
                 }}
               >
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan">
-                  NAVAAN JOURNAL
+                  WESTMOUNT SOLUTIONS JOURNAL
                 </span>
                 <div>
                   <p className="font-display text-2xl font-semibold leading-snug text-ivory">
@@ -224,7 +224,7 @@ export function BlogCatalog({ posts }: { posts: BlogPost[] }) {
               <div className="mt-6 flex items-center justify-between border-t border-deep/10 pt-4">
                 <div className="text-xs text-body2">
                   <span className="font-semibold text-deep">
-                    {post.author?.name ?? "Navaan Editorial"}
+                    {post.author?.name ?? "WestMount Solutions Editorial"}
                   </span>{" "}
                   · {formatDate(post.publishedAt)}
                 </div>

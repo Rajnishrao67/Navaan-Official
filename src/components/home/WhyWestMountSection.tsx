@@ -82,7 +82,7 @@ function AnimatedKpi({ item }: { item: KpiItem }) {
   );
 }
 
-export function WhyNavaanSection() {
+export function WhyWestMountSection() {
   return (
     <section
       id="why"
@@ -98,7 +98,7 @@ export function WhyNavaanSection() {
           <div>
             <ScrollReveal delay={0}>
               <h2 className="font-display text-[clamp(30px,4vw,50px)] font-semibold leading-[1.1] tracking-[-0.025em] text-ivory">
-                Why founders choose Navaan.
+                Why founders choose WestMount Solutions.
               </h2>
             </ScrollReveal>
             <ScrollReveal delay={0.1}>

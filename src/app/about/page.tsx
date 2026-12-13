@@ -13,7 +13,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
-    "Learn about Navaan, a U.S.-registered growth, brand, and marketing firm led by Kunal Garg and Kartik Sagar.",
+    "Learn about WestMount Solutions, a U.S.-registered growth, brand, and marketing firm led by Kunal Garg and Kartik Sagar.",
   path: "/about",
 });
 
@@ -30,7 +30,7 @@ export default function AboutPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "AboutPage",
-          name: "About NAVAAN",
+          name: "About WestMount Solutions",
           url: `${siteConfig.siteUrl}/about`,
           mainEntity: teamMembers.map((m) => ({
             "@type": "Person",
@@ -68,7 +68,7 @@ export default function AboutPage() {
           </ScrollReveal>
           <ScrollReveal immediate delay={0.08} y={24}>
             <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.04] tracking-[-0.03em] text-ivory sm:text-6xl lg:text-7xl">
-              About Navaan
+              About WestMount Solutions
             </h1>
           </ScrollReveal>
           <ScrollReveal immediate delay={0.18} y={20}>
@@ -100,7 +100,8 @@ export default function AboutPage() {
             <div className="space-y-6 text-base leading-relaxed text-body2 sm:text-lg lg:col-span-7">
               <ScrollReveal delay={0.08}>
                 <p>
-                  Navaan was founded on a straightforward observation: ambitious
+                  WestMount Solutions was founded on a straightforward
+                  observation: ambitious
                   companies rarely stall from a lack of ideas — they stall when
                   brand positioning, digital architecture, and performance growth
                   are scattered across disconnected vendors with competing
@@ -109,7 +110,8 @@ export default function AboutPage() {
               </ScrollReveal>
               <ScrollReveal delay={0.16}>
                 <p>
-                  We built Navaan as one integrated growth firm. From founder
+                  We built WestMount Solutions as one integrated growth firm.
+                  From founder
                   personal branding and enterprise design systems to
                   high-converting web platforms, performance campaigns, and
                   lifecycle email engines, every discipline operates under a
@@ -136,7 +138,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Leadership"
             title="Hands-on partners, accountable for every mandate."
-            description="Navaan is led directly by its founding leadership team — combining strategic governance with rigorous day-to-day operational fulfilment."
+            description="WestMount Solutions is led directly by its founding leadership team — combining strategic governance with rigorous day-to-day operational fulfilment."
           />
 
           <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">

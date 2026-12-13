@@ -15,7 +15,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Let's Connect",
   description:
-    "Talk to Navaan about turning strategy into measurable outcomes. Book a 30-minute discovery call or send us your brief.",
+    "Talk to WestMount Solutions about turning strategy into measurable outcomes. Book a 30-minute discovery call or send us your brief.",
   path: "/contact",
 });
 
@@ -33,7 +33,7 @@ export default function ContactPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: "Let's Connect | NAVAAN",
+          name: "Let's Connect | WestMount Solutions",
           url: `${siteConfig.siteUrl}/contact`,
         }}
       />

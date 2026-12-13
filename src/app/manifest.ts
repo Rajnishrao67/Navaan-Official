@@ -3,8 +3,8 @@ import { siteConfig } from "@/data/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "NAVAAN — Built to Scale. Designed to Execute.",
-    short_name: "NAVAAN",
+    name: "WestMount Solutions — Built to Scale. Designed to Execute.",
+    short_name: "WestMount Solutions",
     description: siteConfig.description,
     start_url: "/",
     display: "standalone",

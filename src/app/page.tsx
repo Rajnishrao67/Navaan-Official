@@ -4,7 +4,7 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { IntegratedApproach } from "@/components/home/IntegratedApproach";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { ServicesPreview } from "@/components/home/ServicesPreview";
-import { WhyNavaanSection } from "@/components/home/WhyNavaanSection";
+import { WhyWestMountSection } from "@/components/home/WhyWestMountSection";
 import { FaqJsonLd } from "@/components/seo/StructuredData";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { FloatingIcons } from "@/components/ui/FloatingIcons";
@@ -13,9 +13,9 @@ import { homeFaqs } from "@/data/faq";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "NAVAAN | Built to Scale. Designed to Execute.",
+  title: "WestMount Solutions | Built to Scale. Designed to Execute.",
   description:
-    "Navaan is a U.S.-registered founder-focused growth, brand, and 360° marketing firm helping ambitious businesses scale sustainably worldwide.",
+    "WestMount Solutions is a U.S.-registered founder-focused growth, brand, and 360° marketing firm helping ambitious businesses scale sustainably worldwide.",
   path: "/",
 });
 
@@ -27,7 +27,7 @@ export default function HomePage() {
       <IntegratedApproach />
       <ServicesPreview />
       <ProcessSection />
-      <WhyNavaanSection />
+      <WhyWestMountSection />
 
       {/* FAQ (Light stacked paper section) */}
       <section

@@ -75,7 +75,7 @@ export const fallbackBlogPosts: BlogPost[] = [
       name: "Kunal Garg",
       role: "Founder, Partner & CEO",
       localPhoto: "/images/team/kunal-garg.jpg",
-      bio: "Kunal leads firm governance, strategy, and client partnerships at Navaan.",
+      bio: "Kunal leads firm governance, strategy, and client partnerships at WestMount Solutions.",
     },
     categories: [
       { title: "Growth Strategy", slug: "growth-strategy" },
@@ -151,7 +151,7 @@ export const fallbackBlogPosts: BlogPost[] = [
           {
             _type: "span",
             _key: "s6",
-            text: "At Navaan, every engagement starts by locking the commercial narrative first, then translating that positioning simultaneously into founder authority, modular design assets, high-speed web pages, and performance campaigns. One sprint rhythm, one telemetry layer, and direct partner accountability.",
+            text: "At WestMount Solutions, every engagement starts by locking the commercial narrative first, then translating that positioning simultaneously into founder authority, modular design assets, high-speed web pages, and performance campaigns. One sprint rhythm, one telemetry layer, and direct partner accountability.",
           },
         ],
       },
@@ -170,7 +170,7 @@ export const fallbackBlogPosts: BlogPost[] = [
       name: "Kartik Sagar",
       role: "Founding Member & CBO",
       localPhoto: "/images/team/kartik-sagar.jpg",
-      bio: "Kartik drives growth fulfilment, commercial operations, and scalable execution systems at Navaan.",
+      bio: "Kartik drives growth fulfilment, commercial operations, and scalable execution systems at WestMount Solutions.",
     },
     categories: [
       { title: "Personal Branding", slug: "personal-branding" },

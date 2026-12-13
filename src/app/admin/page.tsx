@@ -10,14 +10,14 @@ import { isSanityConfigured, sanityEnv } from "@/sanity/env";
 export const metadata: Metadata = buildPageMetadata({
   title: "Admin Login",
   description:
-    "Authorized administration login for Navaan editorial and CMS operations.",
+    "Authorized administration login for WestMount Solutions editorial and CMS operations.",
   path: "/admin",
   noIndex: true,
 });
 
 async function AdminAuthContent() {
   const cookieStore = await cookies();
-  const sessionToken = cookieStore.get("navaan_admin_session")?.value;
+  const sessionToken = cookieStore.get("westmount_admin_session")?.value;
 
   let initialAuthenticated = false;
   const configuredId = process.env.ADMIN_LOGIN_ID;
@@ -73,7 +73,7 @@ export default function AdminPage() {
           <div className="lg:col-span-5">
             <UsaBadge className="mb-7" />
             <h1 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-ivory sm:text-5xl">
-              Navaan Admin Portal
+              WestMount Solutions Admin Portal
             </h1>
             <p className="mt-5 text-base leading-relaxed text-mist">
               Secure entry for leadership and editorial administrators to manage

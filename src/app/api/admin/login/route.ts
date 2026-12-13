@@ -58,7 +58,7 @@ export async function POST(request: Request) {
       .digest("hex");
 
     const cookieStore = await cookies();
-    cookieStore.set("navaan_admin_session", token, {
+    cookieStore.set("westmount_admin_session", token, {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
@@ -80,6 +80,6 @@ export async function POST(request: Request) {
 
 export async function DELETE() {
   const cookieStore = await cookies();
-  cookieStore.delete("navaan_admin_session");
+  cookieStore.delete("westmount_admin_session");
   return NextResponse.json({ ok: true });
 }

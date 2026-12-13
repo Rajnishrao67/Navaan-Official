@@ -39,15 +39,15 @@ export function Navbar() {
       >
         <Link
           href="/"
-          aria-label="Navaan home"
-          className="rounded-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan"
+          aria-label="WestMount Solutions home"
+          className="shrink-0 whitespace-nowrap rounded-[9px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan"
         >
           <Logo size={34} />
         </Link>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 text-[15px] text-mist lg:flex"
+          className="hidden items-center gap-0.5 text-[14px] text-mist lg:flex xl:gap-1 xl:text-[15px]"
         >
           {siteConfig.navLinks.map((item) => {
             const isActive =
@@ -59,7 +59,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`rounded-[9px] px-4 py-2 transition-colors duration-200 ${
+                className={`whitespace-nowrap rounded-[9px] px-3 py-2 transition-colors duration-200 xl:px-4 ${
                   isActive
                     ? "text-white"
                     : "text-mist hover:bg-white/[0.07] hover:text-white"
@@ -74,7 +74,7 @@ export function Navbar() {
             href={siteConfig.calendlyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-3 inline-flex items-center justify-center rounded-[11px] bg-brand-gradient px-[18px] py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_22px_-10px_rgba(26,63,209,0.8)] transition-all duration-200 hover:-translate-y-px hover:brightness-110"
+            className="ml-2 inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-[11px] bg-brand-gradient px-4 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_22px_-10px_rgba(26,63,209,0.8)] transition-all duration-200 hover:-translate-y-px hover:brightness-110 xl:ml-3 xl:px-[18px]"
           >
             Book a discovery call
           </a>

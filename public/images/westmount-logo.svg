@@ -1,0 +1,29 @@
+<svg width="512" height="512" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0C1C52"/>
+      <stop offset="0.52" stop-color="#081236"/>
+      <stop offset="1" stop-color="#050B21"/>
+    </linearGradient>
+    <linearGradient id="peak" x1="10" y1="14" x2="38" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3CCBF0"/>
+      <stop offset="0.48" stop-color="#F5F8FF"/>
+      <stop offset="1" stop-color="#2B7DF0"/>
+    </linearGradient>
+    <linearGradient id="crest" x1="15" y1="22" x2="33" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3CCBF0" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#1A3FD1" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="border" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3CCBF0" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#2B7DF0" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#8CB4FF" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="46" height="46" rx="11" fill="url(#bg)"/>
+  <circle cx="24" cy="11" r="18" fill="#2B7DF0" fill-opacity="0.24"/>
+  <path d="M14.5 34L24 22.5L33.5 34" stroke="url(#crest)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10.5 34L17.8 16.8L24 26.5L30.2 16.8L37.5 34" stroke="url(#peak)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 8.5L27.2 11.7L24 14.9L20.8 11.7Z" fill="#3CCBF0"/>
+  <rect x="1" y="1" width="46" height="46" rx="11" stroke="url(#border)" stroke-width="1.25"/>
+</svg>

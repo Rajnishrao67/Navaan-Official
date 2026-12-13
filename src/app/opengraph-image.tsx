@@ -1,17 +1,11 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "NAVAAN — Built to Scale. Designed to Execute.";
+export const alt =
+  "WestMount Solutions — Built to Scale. Designed to Execute.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const logoBuffer = await readFile(
-    path.join(process.cwd(), "public", "images", "navaan-logo.jpg")
-  );
-  const dataUri = `data:image/jpeg;base64,${logoBuffer.toString("base64")}`;
-
   return new ImageResponse(
     (
       <div
@@ -36,23 +30,49 @@ export default async function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={dataUri}
-              alt=""
-              width={56}
-              height={56}
-              style={{ borderRadius: "14px" }}
-            />
+            <svg
+              width="58"
+              height="58"
+              viewBox="0 0 48 48"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                x="1"
+                y="1"
+                width="46"
+                height="46"
+                rx="11"
+                fill="#081236"
+                stroke="#3CCBF0"
+                strokeOpacity="0.6"
+                strokeWidth="1.4"
+              />
+              <path
+                d="M14.5 34L24 22.5L33.5 34"
+                stroke="#2B7DF0"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M10.5 34L17.8 16.8L24 26.5L30.2 16.8L37.5 34"
+                stroke="#F5F8FF"
+                strokeWidth="3.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path d="M24 8.5L27.2 11.7L24 14.9L20.8 11.7Z" fill="#3CCBF0" />
+            </svg>
             <span
               style={{
-                fontSize: "24px",
+                fontSize: "26px",
                 fontWeight: 600,
-                letterSpacing: "0.26em",
+                letterSpacing: "-0.01em",
                 color: "#F5F8FF",
               }}
             >
-              NAVAAN
+              WestMount Solutions
             </span>
           </div>
 
@@ -111,8 +131,8 @@ export default async function OpenGraphImage() {
             color: "#3CCBF0",
           }}
         >
-          <span>GROWTH · BRAND · PERFORMANCE</span>
-          <span style={{ color: "#9DAAC8" }}>NAVAAN.CO</span>
+          <span>WESTMOUNT SOLUTIONS · GROWTH · BRAND · PERFORMANCE</span>
+          <span style={{ color: "#9DAAC8" }}>K-27, Kalkaji New Delhi, 110019</span>
         </div>
       </div>
     ),

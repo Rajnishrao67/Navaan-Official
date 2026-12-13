@@ -95,7 +95,7 @@ export function BlogPostingJsonLd({
         image: imageUrl ?? `${siteConfig.siteUrl}/opengraph-image`,
         author: {
           "@type": "Person",
-          name: post.author?.name ?? "Navaan Editorial",
+          name: post.author?.name ?? "WestMount Solutions Editorial",
           jobTitle: post.author?.role ?? "Leadership",
         },
         publisher: {

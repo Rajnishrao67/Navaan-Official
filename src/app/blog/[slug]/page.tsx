@@ -161,7 +161,7 @@ export default async function BlogPostPage({
               )}
               <div>
                 <div className="font-display text-base font-semibold text-ivory">
-                  {post.author?.name ?? "Navaan Editorial"}
+                  {post.author?.name ?? "WestMount Solutions Editorial"}
                 </div>
                 <div className="text-xs text-mist">
                   {post.author?.role ?? "Growth & Brand Practice"}
