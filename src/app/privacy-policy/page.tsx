@@ -40,7 +40,7 @@ export default function PrivacyPolicyPage() {
         {
           heading: "Contact Us",
           body: [
-            "Questions regarding this policy or requests to review, update, or delete your information may be sent to info@WestMountSolutions.in.",
+            "Questions regarding this policy or requests to review, update, or delete your information may be sent to info@westmountsolutions.in.",
           ],
         },
       ]}

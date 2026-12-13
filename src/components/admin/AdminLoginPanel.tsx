@@ -143,7 +143,7 @@ export function AdminLoginPanel({
             autoComplete="username"
             value={loginId}
             onChange={(e) => setLoginId(e.target.value)}
-            placeholder="admin@WestMountSolutions.in"
+            placeholder="admin@westmountsolutions.in"
             className="w-full rounded-[10px] border border-line bg-ink/85 px-4 py-3 text-sm text-ivory placeholder:text-mist/50 focus:border-cyan focus:outline-none"
           />
         </div>
