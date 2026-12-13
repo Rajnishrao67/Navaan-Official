@@ -159,7 +159,6 @@ export default function ContactPage() {
                   </p>
                   <MagneticButton
                     href={siteConfig.calendlyUrl}
-                    external
                     variant="primary"
                     className="w-full"
                   >

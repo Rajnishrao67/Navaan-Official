@@ -110,7 +110,6 @@ export default async function ServiceDetailPage({
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <MagneticButton
                   href={siteConfig.calendlyUrl}
-                  external
                   variant="primary"
                 >
                   Book a discovery call

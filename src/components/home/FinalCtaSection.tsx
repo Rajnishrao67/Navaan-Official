@@ -37,7 +37,6 @@ export function FinalCtaSection({
               <div className="flex flex-wrap items-center justify-center gap-3.5">
                 <MagneticButton
                   href={siteConfig.calendlyUrl}
-                  external
                   variant="primary"
                 >
                   Book a discovery call

@@ -107,8 +107,6 @@ export function Footer() {
               </a>
               <a
                 href={siteConfig.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="py-1 text-[15px] text-cyan transition-colors duration-300 hover:text-ivory"
               >
                 Book a discovery call

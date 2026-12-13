@@ -72,8 +72,6 @@ export function Navbar() {
 
           <a
             href={siteConfig.calendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="ml-2 inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-[11px] bg-brand-gradient px-4 py-2.5 text-[14px] font-semibold text-white shadow-[0_8px_22px_-10px_rgba(26,63,209,0.8)] transition-all duration-200 hover:-translate-y-px hover:brightness-110 xl:ml-3 xl:px-[18px]"
           >
             Book a discovery call
@@ -156,8 +154,7 @@ export function Navbar() {
 
               <a
                 href={siteConfig.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
                 className="mt-[18px] inline-flex items-center justify-center rounded-[11px] bg-brand-gradient px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_8px_22px_-10px_rgba(26,63,209,0.8)]"
               >
                 Book a discovery call

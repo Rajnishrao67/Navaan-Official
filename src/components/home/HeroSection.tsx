@@ -195,8 +195,6 @@ export function HeroSection() {
           <div className="hero-cta-in flex flex-wrap gap-[14px]">
             <a
               href={siteConfig.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex cursor-pointer items-center justify-center gap-[10px] rounded-[11px] border border-transparent px-[24px] py-[14px] text-[15px] font-semibold text-white shadow-[0_8px_22px_-10px_rgba(26,63,209,0.8)] transition-[background,border-color,transform] duration-200 hover:-translate-y-[1px] max-[520px]:w-full"
               style={{
                 background: "linear-gradient(135deg, #2D6CEA, #1A3FD1)",

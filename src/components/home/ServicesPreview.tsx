@@ -105,7 +105,6 @@ export function ServicesPreview() {
               <div className="mt-6">
                 <MagneticButton
                   href={siteConfig.calendlyUrl}
-                  external
                   variant="ghost"
                   size="sm"
                   className="border-white/30 bg-white/10 text-white hover:bg-white/20"

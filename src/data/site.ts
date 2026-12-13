@@ -14,7 +14,7 @@ export const siteConfig = {
   phoneHref: "tel:+919971973223",
   email: "info@westmountsolutions.co",
   emailHref: "mailto:info@westmountsolutions.co",
-  calendlyUrl: "https://calendly.com/navaan-marketing/30min",
+  calendlyUrl: "#",
   socials: {
     linkedin: "https://www.linkedin.com/company/navaan/",
     instagram: "https://www.instagram.com/navaan.co/",
