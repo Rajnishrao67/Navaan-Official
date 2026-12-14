@@ -9,21 +9,21 @@ export const siteConfig = {
   tagline: "Built to Scale. Designed to Execute.",
   description:
     "WestMount Solutions is a U.S.-registered, founder-focused growth, brand, and marketing firm helping startups and consulting businesses scale sustainably worldwide.",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://navaan.co",
-  phone: "+91 99719 73223",
-  phoneHref: "tel:+919971973223",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://westmountsolutions.co",
+  phone: "+91 93153 98995",
+  phoneHref: "tel:+919315398995",
   email: "info@westmountsolutions.co",
   emailHref: "mailto:info@westmountsolutions.co",
   calendlyUrl: "#",
   socials: {
-    linkedin: "#",
-    instagram: "#",
+    linkedin: "https://www.linkedin.com/company/107816740/",
+    instagram: "https://www.instagram.com/westmountsolutions.co/",
   },
   usRegistration: {
     badge: "Registered in the USA",
     footerLine: "Registered in the USA",
     entityName: "WestMount Solutions",
-    address: "K-27, Kalkaji New Delhi, 110019",
+    address: "3578, Kamla Nagar, New Delhi, 110007",
   },
   navLinks: [
     { label: "Home", href: "/" },

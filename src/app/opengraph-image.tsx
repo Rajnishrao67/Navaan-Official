@@ -132,7 +132,7 @@ export default async function OpenGraphImage() {
           }}
         >
           <span>WESTMOUNT SOLUTIONS · GROWTH · BRAND · PERFORMANCE</span>
-          <span style={{ color: "#9DAAC8" }}>K-27, Kalkaji New Delhi, 110019</span>
+          <span style={{ color: "#9DAAC8" }}>3578, Kamla Nagar, New Delhi, 110007</span>
         </div>
       </div>
     ),

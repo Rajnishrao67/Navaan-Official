@@ -136,7 +136,13 @@ export function WhyWestMountSection() {
               </ScrollReveal>
             ))}
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div
+              className={
+                teamMembers.length > 1
+                  ? "grid grid-cols-1 gap-4 sm:grid-cols-2"
+                  : "grid grid-cols-1 gap-4"
+              }
+            >
               {teamMembers.map((member, idx) => (
                 <ScrollReveal key={member.id} delay={0.28 + idx * 0.08}>
                   <Link

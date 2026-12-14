@@ -72,10 +72,10 @@ export const fallbackBlogPosts: BlogPost[] = [
     publishedAt: "2026-11-18T09:00:00Z",
     readTime: 6,
     author: {
-      name: "Kunal Garg",
-      role: "Founder, Partner & CEO",
-      localPhoto: "/images/team/kunal-garg.jpg",
-      bio: "Kunal leads firm governance, strategy, and client partnerships at WestMount Solutions.",
+      name: "Kartik Sagar",
+      role: "Founding Member & CBO",
+      localPhoto: "/images/team/kartik-sagar.jpg",
+      bio: "Kartik drives growth fulfilment, commercial operations, and scalable execution systems at WestMount Solutions.",
     },
     categories: [
       { title: "Growth Strategy", slug: "growth-strategy" },
@@ -284,9 +284,9 @@ export const fallbackBlogPosts: BlogPost[] = [
     publishedAt: "2026-10-08T09:00:00Z",
     readTime: 4,
     author: {
-      name: "Kunal Garg",
-      role: "Founder, Partner & CEO",
-      localPhoto: "/images/team/kunal-garg.jpg",
+      name: "Kartik Sagar",
+      role: "Founding Member & CBO",
+      localPhoto: "/images/team/kartik-sagar.jpg",
     },
     categories: [
       { title: "Email & Lifecycle", slug: "email-lifecycle" },

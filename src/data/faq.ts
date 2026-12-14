@@ -28,7 +28,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "Where is WestMount Solutions based?",
     answer:
-      "WestMount Solutions is registered in the USA and serves founders worldwide, with an operations desk at K-27, Kalkaji New Delhi, 110019.",
+      "WestMount Solutions is registered in the USA and serves founders worldwide, with an operations desk at 3578, Kamla Nagar, New Delhi, 110007.",
   },
   {
     question: "How do we get started?",
@@ -58,7 +58,7 @@ export const contactFaqs: FaqItem[] = [
   {
     question: "Do you work with international clients?",
     answer:
-      "Yes. Registered in the USA with operations at K-27, Kalkaji New Delhi, 110019, WestMount Solutions actively serves founders across North America, Europe, the Middle East, and Asia-Pacific.",
+      "Yes. Registered in the USA with operations at 3578, Kamla Nagar, New Delhi, 110007, WestMount Solutions actively serves founders across North America, Europe, the Middle East, and Asia-Pacific.",
   },
   {
     question: "Will you sign an NDA?",

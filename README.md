@@ -54,12 +54,12 @@ When your Sanity account is ready:
 ## Pre-Launch TODO Checklist
 
 1. **Entity & Address Details (`src/data/site.ts`)**
-   - Configured to `WestMount Solutions` (`K-27, Kalkaji New Delhi, 110019`). Review `Terms & Conditions` governing-law state once finalized.
+   - Configured to `WestMount Solutions` (`3578, Kamla Nagar, New Delhi, 110007`, phone `+91 93153 98995`). Review `Terms & Conditions` governing-law state once finalized.
 2. **Sanity CMS & Admin Env Vars (`.env.local`)**
    - Add `NEXT_PUBLIC_SANITY_PROJECT_ID`, `SANITY_API_READ_TOKEN`, `ADMIN_LOGIN_ID`, `ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET`.
 3. **Client Testimonials (`src/data/testimonials.ts`)**
    - Replace placeholder quotes marked `TODO` with approved client testimonials.
-4. **Contact FAQ & API Integration (`src/data/faq.ts`, `src/app/api/contact/route.ts`)**
-   - Confirm the 3 `TODO`-marked Contact FAQ answers and wire `/api/contact` to your email provider or CRM webhook.
+4. **Contact Form & Resend Email Delivery (`src/data/faq.ts`, `src/app/api/contact/route.ts`)**
+   - Set `RESEND_API_KEY` (and optional `RESEND_FROM_EMAIL` / `CONTACT_TO_EMAIL=westmountsolutionkk@gmail.com`) in `.env.local` and Vercel Environment Variables, and confirm the 3 `TODO`-marked Contact FAQ answers.
 5. **Legal Policies (`src/app/privacy-policy/`, `terms-and-conditions/`, `refund-policy/`)**
    - Have legal counsel finalize policy dates, governing state, and refund/notice clauses.

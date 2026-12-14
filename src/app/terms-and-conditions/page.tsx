@@ -32,7 +32,7 @@ export default function TermsAndConditionsPage() {
         {
           heading: "Governing Law",
           body: [
-            "Services are operated by WestMount Solutions (K-27, Kalkaji New Delhi, 110019). Governing law and jurisdiction are specified in each executed Master Services Agreement.",
+            "Services are operated by WestMount Solutions (3578, Kamla Nagar, New Delhi, 110007). Governing law and jurisdiction are specified in each executed Master Services Agreement.",
           ],
         },
       ]}

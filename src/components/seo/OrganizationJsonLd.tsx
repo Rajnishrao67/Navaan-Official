@@ -21,9 +21,9 @@ export function OrganizationJsonLd() {
         description: `${siteConfig.description} Registered in the USA.`,
         address: {
           "@type": "PostalAddress",
-          streetAddress: "K-27, Kalkaji",
+          streetAddress: "3578, Kamla Nagar",
           addressLocality: "New Delhi",
-          postalCode: "110019",
+          postalCode: "110007",
           addressCountry: "IN",
         },
         contactPoint: [
@@ -37,6 +37,10 @@ export function OrganizationJsonLd() {
           },
         ],
         areaServed: "Worldwide",
+        sameAs: [
+          siteConfig.socials.linkedin,
+          siteConfig.socials.instagram,
+        ],
       },
       {
         "@type": "WebSite",

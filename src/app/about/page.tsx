@@ -13,7 +13,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
-    "Learn about WestMount Solutions, a U.S.-registered growth, brand, and marketing firm led by Kunal Garg and Kartik Sagar.",
+    "Learn about WestMount Solutions, a U.S.-registered growth, brand, and marketing firm led by Kartik Sagar.",
   path: "/about",
 });
 
@@ -141,7 +141,13 @@ export default function AboutPage() {
             description="WestMount Solutions is led directly by its founding leadership team — combining strategic governance with rigorous day-to-day operational fulfilment."
           />
 
-          <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div
+            className={
+              teamMembers.length > 1
+                ? "mt-14 grid grid-cols-1 gap-8 md:grid-cols-2"
+                : "mt-14 max-w-2xl"
+            }
+          >
             {teamMembers.map((member, idx) => (
               <ScrollReveal key={member.id} delay={idx * 0.12}>
                 <article className="glass-card group h-full p-7 sm:p-9">
