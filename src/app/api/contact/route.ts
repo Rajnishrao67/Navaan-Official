@@ -5,7 +5,12 @@ import { z } from "zod";
 const serverContactSchema = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.string().trim().email().max(180),
-  subject: z.string().trim().min(3).max(200),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^[+\d\s().-]{7,25}$/),
+  company: z.string().trim().max(160).optional(),
+  services: z.array(z.string().trim().min(1).max(120)).min(1),
   message: z.string().trim().min(10).max(4000),
 });
 
@@ -27,7 +32,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           ok: false,
-          message: "Please check your inquiry fields and try again.",
+          message: "Please complete all required inquiry fields and try again.",
         },
         { status: 400 }
       );
@@ -51,10 +56,13 @@ export async function POST(request: Request) {
       process.env.RESEND_FROM_EMAIL?.trim() ||
       "WestMount Solutions <onboarding@resend.dev>";
 
-    const { name, email, subject, message } = parsed.data;
+    const { name, email, phone, company, services, message } = parsed.data;
+    const servicesList = services.join(", ");
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
-    const safeSubject = escapeHtml(subject);
+    const safePhone = escapeHtml(phone);
+    const safeCompany = company ? escapeHtml(company) : "";
+    const safeServices = escapeHtml(servicesList);
     const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
 
     const resend = new Resend(apiKey);
@@ -62,20 +70,28 @@ export async function POST(request: Request) {
       from: fromEmail,
       to: [toEmail],
       replyTo: email,
-      subject: `[WestMount Solutions Inquiry] ${subject}`,
+      subject: `[WestMount Solutions Inquiry] ${name} — ${servicesList}`,
       text: [
-        `New website inquiry from ${name} (${email})`,
-        `Subject: ${subject}`,
+        "New website inquiry — WestMount Solutions",
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Phone / WhatsApp: ${phone}`,
+        ...(company ? [`Company / Website: ${company}`] : []),
+        `Services Requested: ${servicesList}`,
         "",
+        "Project Details:",
         message,
       ].join("\n"),
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #0A1333;">
-          <h2 style="margin: 0 0 12px;">New Inquiry — WestMount Solutions</h2>
+          <h2 style="margin: 0 0 14px;">New Inquiry — WestMount Solutions</h2>
           <p style="margin: 4px 0;"><strong>Name:</strong> ${safeName}</p>
           <p style="margin: 4px 0;"><strong>Email:</strong> ${safeEmail}</p>
-          <p style="margin: 4px 0;"><strong>Subject:</strong> ${safeSubject}</p>
+          <p style="margin: 4px 0;"><strong>Phone / WhatsApp:</strong> ${safePhone}</p>
+          ${safeCompany ? `<p style="margin: 4px 0;"><strong>Company / Website:</strong> ${safeCompany}</p>` : ""}
+          <p style="margin: 4px 0;"><strong>Services Requested:</strong> ${safeServices}</p>
           <hr style="border: 0; border-top: 1px solid #dbe4f3; margin: 16px 0;" />
+          <p style="margin: 0 0 6px;"><strong>Project Details &amp; Goals:</strong></p>
           <p style="margin: 0; white-space: normal;">${safeMessage}</p>
         </div>
       `,

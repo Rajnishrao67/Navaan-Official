@@ -1,17 +1,30 @@
 "use client";
 
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Check, CheckCircle2 } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { z } from "zod";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { services as serviceCatalog } from "@/data/services";
+
+const serviceOptions = [
+  ...serviceCatalog.map((s) => s.title),
+  "Full Integrated Growth Retainer",
+] as const;
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your full name."),
   email: z.string().trim().email("Please enter a valid work email address."),
-  subject: z
+  phone: z
     .string()
     .trim()
-    .min(3, "Please provide a brief subject for your inquiry."),
+    .regex(
+      /^[+\d\s().-]{7,25}$/,
+      "Please enter a valid phone or WhatsApp number."
+    ),
+  company: z.string().trim().max(160).optional(),
+  services: z
+    .array(z.string().trim().min(1))
+    .min(1, "Please select at least one service you are interested in."),
   message: z
     .string()
     .trim()
@@ -29,21 +42,38 @@ interface ConnectFormProps {
   subtext?: string;
 }
 
+const initialValues: ContactFormValues = {
+  name: "",
+  email: "",
+  phone: "",
+  company: "",
+  services: [],
+  message: "",
+};
+
 export function ConnectForm({
   heading = "Start a conversation",
-  subtext = "Share your growth priorities, timeline, and current channels. A partner responds within one business day.",
+  subtext = "Share your contact details, required services, and goals. A partner responds within one business day.",
 }: ConnectFormProps) {
-  const [values, setValues] = useState<ContactFormValues>({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const [values, setValues] = useState<ContactFormValues>(initialValues);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [serverMessage, setServerMessage] = useState("");
+
+  const toggleService = (serviceTitle: string) => {
+    setValues((prev) => {
+      const exists = prev.services.includes(serviceTitle);
+      const nextServices = exists
+        ? prev.services.filter((s) => s !== serviceTitle)
+        : [...prev.services, serviceTitle];
+      return { ...prev, services: nextServices };
+    });
+    if (errors.services) {
+      setErrors((prev) => ({ ...prev, services: undefined }));
+    }
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -89,13 +119,13 @@ export function ConnectForm({
       setStatus("success");
       setServerMessage(
         payload.message ??
-          "Thank you. Your inquiry has been logged for partner review."
+          "Thank you. Your inquiry has been received for partner review."
       );
-      setValues({ name: "", email: "", subject: "", message: "" });
+      setValues(initialValues);
     } catch {
       setStatus("error");
       setServerMessage(
-        "Network interruption. Please email info@westmountsolutions.co or book directly via Calendly."
+        "Network interruption. Please email info@westmountsolutions.co or call +91 93153 98995."
       );
     }
   };
@@ -136,14 +166,15 @@ export function ConnectForm({
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        <form onSubmit={handleSubmit} noValidate className="space-y-6">
+          {/* Name & Work Email */}
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="connect-name"
                 className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ivory/90"
               >
-                Name
+                Full Name <span className="text-cyan">*</span>
               </label>
               <input
                 id="connect-name"
@@ -168,7 +199,7 @@ export function ConnectForm({
                 htmlFor="connect-email"
                 className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ivory/90"
               >
-                Email
+                Work Email <span className="text-cyan">*</span>
               </label>
               <input
                 id="connect-email"
@@ -189,46 +220,112 @@ export function ConnectForm({
             </div>
           </div>
 
-          <div>
-            <label
-              htmlFor="connect-subject"
-              className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ivory/90"
-            >
-              Subject
-            </label>
-            <input
-              id="connect-subject"
-              name="subject"
-              type="text"
-              value={values.subject}
-              onChange={(e) =>
-                setValues((v) => ({ ...v, subject: e.target.value }))
-              }
-              placeholder="e.g. Brand Strategy, Performance Growth, Website Rebuild"
-              aria-invalid={Boolean(errors.subject)}
-              className={inputBase}
-            />
-            {errors.subject && (
-              <p className="mt-1.5 text-xs text-cyan">{errors.subject}</p>
-            )}
+          {/* Phone Number & Company */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="connect-phone"
+                className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ivory/90"
+              >
+                Phone / WhatsApp <span className="text-cyan">*</span>
+              </label>
+              <input
+                id="connect-phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                value={values.phone}
+                onChange={(e) =>
+                  setValues((v) => ({ ...v, phone: e.target.value }))
+                }
+                placeholder="+91 98765 43210"
+                aria-invalid={Boolean(errors.phone)}
+                className={inputBase}
+              />
+              {errors.phone && (
+                <p className="mt-1.5 text-xs text-cyan">{errors.phone}</p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="connect-company"
+                className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ivory/90"
+              >
+                Company / Website
+              </label>
+              <input
+                id="connect-company"
+                name="company"
+                type="text"
+                autoComplete="organization"
+                value={values.company ?? ""}
+                onChange={(e) =>
+                  setValues((v) => ({ ...v, company: e.target.value }))
+                }
+                placeholder="Company name or URL (optional)"
+                className={inputBase}
+              />
+            </div>
           </div>
 
+          {/* Services Selection */}
+          <fieldset>
+            <legend className="mb-2.5 block text-xs font-semibold uppercase tracking-wider text-ivory/90">
+              Services You&apos;re Looking For{" "}
+              <span className="text-cyan">*</span>
+            </legend>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {serviceOptions.map((serviceTitle) => {
+                const selected = values.services.includes(serviceTitle);
+                return (
+                  <button
+                    key={serviceTitle}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => toggleService(serviceTitle)}
+                    className={`flex cursor-pointer items-center justify-between gap-2.5 rounded-[10px] border px-3.5 py-2.5 text-left text-xs font-medium transition-all duration-200 ${
+                      selected
+                        ? "border-cyan/70 bg-cyan/[0.14] text-ivory shadow-[0_0_20px_-8px_rgba(60,203,240,0.45)]"
+                        : "border-line bg-ink/70 text-mist hover:border-cyan/40 hover:text-ivory"
+                    }`}
+                  >
+                    <span className="leading-snug">{serviceTitle}</span>
+                    <span
+                      className={`grid h-4 w-4 shrink-0 place-items-center rounded-[4px] border transition-colors ${
+                        selected
+                          ? "border-cyan bg-cyan text-ink"
+                          : "border-mist/40 bg-transparent text-transparent"
+                      }`}
+                    >
+                      <Check className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            {errors.services && (
+              <p className="mt-2 text-xs text-cyan">{errors.services}</p>
+            )}
+          </fieldset>
+
+          {/* Project Goals / Details */}
           <div>
             <label
               htmlFor="connect-message"
               className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ivory/90"
             >
-              Message
+              Project Details &amp; Goals <span className="text-cyan">*</span>
             </label>
             <textarea
               id="connect-message"
               name="message"
-              rows={5}
+              rows={4}
               value={values.message}
               onChange={(e) =>
                 setValues((v) => ({ ...v, message: e.target.value }))
               }
-              placeholder="Outline your current stage, growth objectives, and target timeline."
+              placeholder="Outline your current stage, growth objectives, budget range, and target timeline."
               aria-invalid={Boolean(errors.message)}
               className={inputBase}
             />
@@ -246,7 +343,7 @@ export function ConnectForm({
             </p>
           )}
 
-          <div className="pt-2">
+          <div className="pt-1">
             <MagneticButton
               type="submit"
               variant="primary"

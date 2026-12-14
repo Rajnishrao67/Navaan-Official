@@ -222,7 +222,7 @@ export default function AboutPage() {
               <SectionHeading
                 eyebrow="Let's Connect"
                 title="Partner with our leadership desk."
-                description="Whether you are repositioning an established brand or building a full-funnel growth engine from the ground up, send us a brief or book directly on Calendly."
+                description="Whether you are repositioning an established brand or building a full-funnel growth engine from the ground up, send us a brief and our leadership desk will map out your growth priorities."
               />
             </div>
             <div className="lg:col-span-7">
