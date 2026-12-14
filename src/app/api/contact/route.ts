@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { Resend } from "resend";
 import { z } from "zod";
 
 const serverContactSchema = z.object({
@@ -56,39 +57,32 @@ export async function POST(request: Request) {
     const safeSubject = escapeHtml(subject);
     const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
 
-    const resendResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: email,
-        subject: `[WestMount Solutions Inquiry] ${subject}`,
-        text: [
-          `New website inquiry from ${name} (${email})`,
-          `Subject: ${subject}`,
-          "",
-          message,
-        ].join("\n"),
-        html: `
-          <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #0A1333;">
-            <h2 style="margin: 0 0 12px;">New Inquiry — WestMount Solutions</h2>
-            <p style="margin: 4px 0;"><strong>Name:</strong> ${safeName}</p>
-            <p style="margin: 4px 0;"><strong>Email:</strong> ${safeEmail}</p>
-            <p style="margin: 4px 0;"><strong>Subject:</strong> ${safeSubject}</p>
-            <hr style="border: 0; border-top: 1px solid #dbe4f3; margin: 16px 0;" />
-            <p style="margin: 0; white-space: normal;">${safeMessage}</p>
-          </div>
-        `,
-      }),
+    const resend = new Resend(apiKey);
+    const { data, error } = await resend.emails.send({
+      from: fromEmail,
+      to: [toEmail],
+      replyTo: email,
+      subject: `[WestMount Solutions Inquiry] ${subject}`,
+      text: [
+        `New website inquiry from ${name} (${email})`,
+        `Subject: ${subject}`,
+        "",
+        message,
+      ].join("\n"),
+      html: `
+        <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #0A1333;">
+          <h2 style="margin: 0 0 12px;">New Inquiry — WestMount Solutions</h2>
+          <p style="margin: 4px 0;"><strong>Name:</strong> ${safeName}</p>
+          <p style="margin: 4px 0;"><strong>Email:</strong> ${safeEmail}</p>
+          <p style="margin: 4px 0;"><strong>Subject:</strong> ${safeSubject}</p>
+          <hr style="border: 0; border-top: 1px solid #dbe4f3; margin: 16px 0;" />
+          <p style="margin: 0; white-space: normal;">${safeMessage}</p>
+        </div>
+      `,
     });
 
-    if (!resendResponse.ok) {
-      const errorText = await resendResponse.text().catch(() => "");
-      console.error("[WestMount Resend Error]", resendResponse.status, errorText);
+    if (error || !data?.id) {
+      console.error("[WestMount Resend Error]", error?.message ?? "Unknown");
       return NextResponse.json(
         {
           ok: false,
@@ -101,6 +95,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       ok: true,
+      id: data.id,
       message:
         "Thank you — your message has been sent. Our leadership desk will respond shortly.",
     });
