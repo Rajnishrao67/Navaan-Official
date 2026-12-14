@@ -37,10 +37,6 @@ export function OrganizationJsonLd() {
           },
         ],
         areaServed: "Worldwide",
-        sameAs: [
-          siteConfig.socials.linkedin,
-          siteConfig.socials.instagram,
-        ],
       },
       {
         "@type": "WebSite",

@@ -25,8 +25,6 @@ export function Footer() {
             <div className="mt-5 flex items-center gap-3">
               <a
                 href={siteConfig.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
                 aria-label="WestMount Solutions on LinkedIn"
                 className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-line bg-white/[0.03] text-mist transition-all duration-300 hover:border-cyan/50 hover:bg-white/[0.08] hover:text-cyan"
               >
@@ -34,8 +32,6 @@ export function Footer() {
               </a>
               <a
                 href={siteConfig.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
                 aria-label="WestMount Solutions on Instagram"
                 className="flex h-10 w-10 items-center justify-center rounded-[10px] border border-line bg-white/[0.03] text-mist transition-all duration-300 hover:border-cyan/50 hover:bg-white/[0.08] hover:text-cyan"
               >
@@ -91,16 +87,12 @@ export function Footer() {
               </a>
               <a
                 href={siteConfig.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
               >
                 LinkedIn
               </a>
               <a
                 href={siteConfig.socials.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="py-1 text-[15px] text-mist transition-colors duration-300 hover:text-cyan"
               >
                 Instagram

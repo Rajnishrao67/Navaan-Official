@@ -16,8 +16,8 @@ export const siteConfig = {
   emailHref: "mailto:info@westmountsolutions.co",
   calendlyUrl: "#",
   socials: {
-    linkedin: "https://www.linkedin.com/company/navaan/",
-    instagram: "https://www.instagram.com/navaan.co/",
+    linkedin: "#",
+    instagram: "#",
   },
   usRegistration: {
     badge: "Registered in the USA",

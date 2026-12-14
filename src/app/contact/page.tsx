@@ -123,8 +123,6 @@ export default function ContactPage() {
                   <div className="flex items-center gap-3 pt-2">
                     <a
                       href={siteConfig.socials.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-[10px] border border-line bg-ink/80 px-3.5 py-2 text-xs font-semibold text-ivory transition-colors hover:border-cyan/50 hover:text-cyan"
                     >
                       <LinkedInIcon className="h-3.5 w-3.5 text-cyan" />
@@ -132,8 +130,6 @@ export default function ContactPage() {
                     </a>
                     <a
                       href={siteConfig.socials.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-[10px] border border-line bg-ink/80 px-3.5 py-2 text-xs font-semibold text-ivory transition-colors hover:border-cyan/50 hover:text-cyan"
                     >
                       <InstagramIcon className="h-3.5 w-3.5 text-cyan" />
