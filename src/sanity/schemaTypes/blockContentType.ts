@@ -1,9 +1,11 @@
-export const blockContentType = {
+import { defineArrayMember, defineField, defineType } from "sanity";
+
+export const blockContentType = defineType({
   title: "Block Content",
   name: "blockContent",
   type: "array",
   of: [
-    {
+    defineArrayMember({
       title: "Block",
       type: "block",
       styles: [
@@ -29,31 +31,31 @@ export const blockContentType = {
             name: "link",
             type: "object",
             fields: [
-              {
+              defineField({
                 title: "URL",
                 name: "href",
                 type: "url",
-              },
+              }),
             ],
           },
         ],
       },
-    },
-    {
+    }),
+    defineArrayMember({
       type: "image",
       options: { hotspot: true },
       fields: [
-        {
+        defineField({
           name: "alt",
           type: "string",
           title: "Alternative Text",
-        },
-        {
+        }),
+        defineField({
           name: "caption",
           type: "string",
           title: "Caption",
-        },
+        }),
       ],
-    },
+    }),
   ],
-} as const;
+});

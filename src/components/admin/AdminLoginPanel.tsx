@@ -111,21 +111,31 @@ export function AdminLoginPanel({
 
         <div className="rounded-[10px] border border-cyan/30 bg-ink/80 p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-cyan">
-            Sanity Management Console
+            Sanity CMS &amp; Editorial Studio
           </p>
           <p className="mt-1.5 text-xs leading-relaxed text-mist">
-            Create, edit, and publish blog articles, authors, and categories in
-            Sanity project <code>kkbgjb6v</code>.
+            Write, edit, and publish blog articles, authors, and categories
+            directly inside your embedded Sanity Studio or manage project{" "}
+            <code>kkbgjb6v</code>.
           </p>
-          <a
-            href="https://www.sanity.io/manage/project/kkbgjb6v"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan hover:text-ivory"
-          >
-            Open Sanity Project (kkbgjb6v)
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            <Link
+              href="/studio"
+              className="inline-flex items-center gap-1.5 rounded-[10px] bg-brand-gradient px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_22px_-10px_rgba(26,63,209,0.8)] transition-all hover:brightness-110"
+            >
+              Open Editorial Studio (/studio)
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <a
+              href="https://www.sanity.io/manage/project/kkbgjb6v"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan hover:text-ivory"
+            >
+              Open Sanity Manage (kkbgjb6v)
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     );
