@@ -76,17 +76,16 @@ export default function AdminPage() {
               WestMount Solutions Admin Portal
             </h1>
             <p className="mt-5 text-base leading-relaxed text-mist">
-              Secure entry for leadership and editorial administrators to manage
-              Sanity CMS blog publishing and environment connectivity.
+              Secure entry for authorized leadership and editorial
+              administrators to manage CMS publishing and site operations.
             </p>
             <div className="mt-8 rounded-[12px] border border-line bg-navy/50 p-5 text-xs leading-relaxed text-mist">
               <p className="font-semibold uppercase tracking-wider text-cyan">
-                CMS Workspace
+                Restricted Access
               </p>
               <p className="mt-2">
-                Connected to Sanity project <code>{sanityEnv.projectId}</code>{" "}
-                (organization <code>{sanityEnv.organizationId}</code> · dataset{" "}
-                <code>{sanityEnv.dataset}</code>).
+                Sign in with your administrator credentials to view workspace
+                status, Sanity CMS controls, and publication shortcuts.
               </p>
             </div>
           </div>
