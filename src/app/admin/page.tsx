@@ -81,13 +81,12 @@ export default function AdminPage() {
             </p>
             <div className="mt-8 rounded-[12px] border border-line bg-navy/50 p-5 text-xs leading-relaxed text-mist">
               <p className="font-semibold uppercase tracking-wider text-cyan">
-                Environment Setup
+                CMS Workspace
               </p>
               <p className="mt-2">
-                Configure <code>ADMIN_LOGIN_ID</code>,{" "}
-                <code>ADMIN_PASSWORD</code>, and{" "}
-                <code>NEXT_PUBLIC_SANITY_PROJECT_ID</code> inside{" "}
-                <code>.env.local</code> (see <code>.env.example</code>).
+                Connected to Sanity project <code>{sanityEnv.projectId}</code>{" "}
+                (organization <code>{sanityEnv.organizationId}</code> · dataset{" "}
+                <code>{sanityEnv.dataset}</code>).
               </p>
             </div>
           </div>

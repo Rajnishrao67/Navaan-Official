@@ -23,7 +23,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         message:
-          "Admin credentials are not configured yet. Set ADMIN_LOGIN_ID and ADMIN_PASSWORD in .env.local.",
+          "Admin credentials are not configured yet. Set ADMIN_LOGIN_ID and ADMIN_PASSWORD in environment variables.",
       },
       { status: 503 }
     );

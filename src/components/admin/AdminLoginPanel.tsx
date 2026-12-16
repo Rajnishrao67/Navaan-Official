@@ -108,6 +108,25 @@ export function AdminLoginPanel({
             </Link>
           </div>
         </div>
+
+        <div className="rounded-[10px] border border-cyan/30 bg-ink/80 p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-cyan">
+            Sanity Management Console
+          </p>
+          <p className="mt-1.5 text-xs leading-relaxed text-mist">
+            Create, edit, and publish blog articles, authors, and categories in
+            Sanity project <code>kkbgjb6v</code>.
+          </p>
+          <a
+            href="https://www.sanity.io/manage/project/kkbgjb6v"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan hover:text-ivory"
+          >
+            Open Sanity Project (kkbgjb6v)
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     );
   }
