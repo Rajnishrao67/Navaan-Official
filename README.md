@@ -37,9 +37,9 @@ All Sanity schemas, GROQ queries, CDN image helpers, and starter editorial artic
 - `src/app/blog/page.tsx` & `src/app/blog/[slug]/page.tsx` — Editorial Journal index (with category filters + featured essay) and article detail view
 - `src/app/api/revalidate/route.ts` — Webhook endpoint for instant cache revalidation on Sanity publish (`x-sanity-secret` header)
 
-When your Sanity account is ready:
-1. Create a Sanity project (`npx sanity@latest init` or at `sanity.io/manage`) and copy your **Project ID** and **Dataset** (`production`) into `.env.local`.
-2. Deploy or run Sanity Studio using `sanity.config.ts` and publish your `author`, `category`, and `post` documents.
+When managing content in Sanity (`projectId: kkbgjb6v`, `organizationId: oaunn52g9`):
+1. Sign in at `sanity.io/manage` and open project `kkbgjb6v` (`production` dataset).
+2. Publish `author`, `category`, and `post` documents (optional read token `SANITY_API_READ_TOKEN` for draft/private reads).
 3. Optional: point a Sanity webhook to `/api/revalidate` with `SANITY_REVALIDATE_SECRET`.
 
 ---
