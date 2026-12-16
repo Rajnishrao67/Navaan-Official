@@ -5,7 +5,7 @@ import { StudioClient } from "./StudioClient";
 
 export const metadata: Metadata = {
   title: "Editorial Studio | WestMount Solutions",
-  referrer: "same-origin",
+  referrer: "origin-when-cross-origin",
   robots: { index: false, follow: false },
 };
 
