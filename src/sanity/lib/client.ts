@@ -20,17 +20,23 @@ async function sanityFetch<T>(
     url.searchParams.set(`$${key}`, JSON.stringify(value));
   }
 
-  const headers: Record<string, string> = {
-    Accept: "application/json",
-  };
-  if (sanityEnv.readToken) {
-    headers.Authorization = `Bearer ${sanityEnv.readToken}`;
-  }
-
-  const response = await fetch(url.toString(), {
-    headers,
+  let response = await fetch(url.toString(), {
+    headers: { Accept: "application/json" },
     next: { revalidate: 60, tags: ["sanity-post"] },
   });
+
+  if (
+    (response.status === 401 || response.status === 403) &&
+    sanityEnv.readToken
+  ) {
+    response = await fetch(url.toString(), {
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${sanityEnv.readToken}`,
+      },
+      next: { revalidate: 60, tags: ["sanity-post"] },
+    });
+  }
 
   if (!response.ok) {
     throw new Error(`Sanity query failed (${response.status})`);
